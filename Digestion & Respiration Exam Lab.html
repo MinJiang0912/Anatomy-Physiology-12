@@ -393,7 +393,7 @@ th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 
 <!-- ============ STUDY GUIDE KEY ============ -->
 <section id="v-guide" hidden>
-  <div class="panel"><span class="tag d">Digestion</span><h2>Digestion study guide: answer key</h2><p class="hint">Cover the answer, say yours, then check.</p><div id="guideKey"></div></div>
+  <div class="panel"><span class="tag d">Digestion</span><h2>Digestion study guide: answer key</h2><p class="hint">Every question from his Digestion Study Guide, worded as on the sheet. Read the question, say your answer out loud, then tap it to check. (The sheet skips number 15.)</p><div id="guideKey"></div></div>
 </section>
 
 <!-- ============ FLASHCARDS ============ -->
@@ -534,10 +534,30 @@ const G=[["1","a) <b>Digestion</b>: breaking food down into molecules small enou
 ["14","<b>Mouth:</b> takes in food, chews it and starts starch digestion. <b>Pharynx:</b> passage where food and air cross; swallowing. <b>Epiglottis:</b> covers the glottis so food doesn't enter the larynx. <b>Cardiac sphincter:</b> lets food into the stomach and stops backflow. <b>Esophagus:</b> moves food to the stomach by peristalsis. <b>Pepsinogen:</b> inactive form of pepsin, activated by HCl."],
 ["16","The <b>small intestine</b>."],
 ["17","Folds covered in <b>villi</b>; each villus is lined with columnar cells bearing <b>microvilli</b> (brush border with brush-border enzymes). Inside each villus: <b>blood capillaries</b> (sugars, amino acids) and a <b>lacteal</b> (fats). Huge surface area for absorption."],
-["Basics 1–4","1. Small intestine. 2. About 6 m. 3. Duodenum, jejunum, ileum. 4. About 25 cm."],
-["Basics 5–7","5. The pyloric sphincter. 6. Chyme. 7. Receives bile and pancreatic juice; neutralizes chyme; digestion of all foods continues."],
-["Basics 8–12","8. Liver and pancreas. 9. Bile. 10. Bile pigments from the breakdown of hemoglobin. 11. Gallbladder. 12. Sodium bicarbonate (NaHCO₃): neutralizes acidic chyme so intestinal enzymes can work."]];
-$("guideKey").innerHTML=G.map(([n,a])=>`<details style="border-bottom:1px solid var(--line);padding:.5rem 0"><summary style="cursor:pointer;font-weight:700">Question ${n}</summary><p style="margin:.4rem 0 0">${a}</p></details>`).join("");
+["B1","The <b>small intestine</b>."],["B2","About <b>6 m</b> (18 ft)."],["B3","<b>Duodenum, jejunum, ileum</b>."],["B4","About <b>25 cm</b>."],["B5","The <b>pyloric sphincter</b>."],["B6","<b>Chyme</b>."],
+["B7","It receives <b>bile</b> (from the liver, via the gallbladder) and <b>pancreatic juice</b>; the acidic chyme is neutralized and digestion of all foods continues there."],["B8","The <b>liver</b> and the <b>pancreas</b>."],["B9","<b>Bile</b>."],
+["B10","It contains <b>bile pigments</b> made from the breakdown of <b>hemoglobin</b> from old red blood cells."],["B11","In the <b>gallbladder</b>."],["B12","<b>Sodium bicarbonate (NaHCO₃)</b>. It neutralizes the acidic chyme, making the small intestine slightly basic so the pancreatic and intestinal enzymes can work."]];
+const QT={"1":"a) What is digestion? b) What is the difference between digestion and absorption? c) Between chemical and mechanical digestion?",
+"2":"Compare the composition of the food we eat with the molecules that our cells actually use.",
+"3":"Use your tongue to locate at least one of the salivary ducts on the inside of your mouth. How many pairs of salivary glands do you have?",
+"4":"a) What is a hydrolytic enzyme? b) What is the enzyme in saliva?",
+"5":"a) What is the substrate of the enzyme in saliva? b) What are the products? c) Write the overall reaction as a chemical equation.",
+"6":"Differentiate between what gets mechanically digested in the mouth and what gets chemically digested.",
+"7":"List the three main events that occur during swallowing. Help your explanation by using a labelled diagram.",
+"8":"Describe the process of peristalsis in the esophagus. How can a combination of circular and longitudinal muscles cause this action?",
+"9":"What are the functions of the stomach? Be specific!",
+"10":"a) What is gastric juice? b) Where exactly is it produced? c) List the three main ingredients of gastric juice. d) How is it activated?",
+"11":"What is the function of the following in digestion: a) pepsin b) water",
+"12":"a) How come, if your stomach is full of acid and protein-digesting enzymes, doesn't it digest itself? b) What is an ulcer, and what causes them?",
+"13":"How is the structure of the stomach related to its function?",
+"14":"Give a one-sentence description, in your own words, of the function of: mouth, pharynx, epiglottis, cardiac sphincter, esophagus, pepsinogen.",
+"16":"Where does the majority of digestion take place?",
+"17":"Describe the structure of the small intestine (villi, microvilli, lacteal, capillaries).",
+"B1":"Majority of digestion takes place in this organ.","B2":"Length of this organ.","B3":"Three parts of this organ are called:","B4":"How long is the duodenum?",
+"B5":"What controls flow of material into the duodenum?","B6":"What is this material that enters the duodenum called?","B7":"What is the main role of the duodenum in digestion?",
+"B8":"What two organs produce secretions that end up in the duodenum?","B9":"The liver produces what substance to aid in digestion?","B10":"Why is it greenish in colour?","B11":"Where is this substance stored?","B12":"What sodium compound does pancreatic juice contain? What does this substance do?"};
+$("guideKey").innerHTML=`<div class="row" style="margin:.5rem 0"><button id="gAll" class="chip" aria-pressed="false">Show all answers</button></div>`+G.map(([n,a],i)=>`${n==="B1"?'<h3>Digestion basics table</h3>':''}<details style="border-bottom:1px solid var(--line);padding:.6rem 0"><summary style="cursor:pointer"><span class="tag d">${n.startsWith("B")?"Basics "+n.slice(1):"Question "+n}</span><br><b>${QT[n]}</b></summary><p style="margin:.5rem 0 0;padding:.5rem .7rem;background:var(--bg);border-radius:8px">${a}</p></details>`).join("");
+$("gAll").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Hide all answers":"Show all answers";document.querySelectorAll("#guideKey details").forEach(d=>d.open=on)};
 
 /* ---------- FLASHCARDS ---------- */
 const C=(t,n,f,x="")=>({t,n,f,x});
