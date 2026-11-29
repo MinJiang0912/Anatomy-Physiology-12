@@ -1,0 +1,732 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Digestion &amp; Respiration Exam Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: one study column with a sticky mode bar. Two unit colours: warm --dig for digestion, cool --res for respiration. */
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --ink:#1f1d1a; --muted:#625e57; --line:#e2ded6;
+  --dig:#b4532a; --dig-soft:#f8e4d9; --res:#2f63a8; --res-soft:#e2ecf8;
+  --good:#1f7a4d; --good-soft:#e1f2e8; --bad:#b3261e; --bad-soft:#fbe5e3;
+  --o2:#c2412d; --co2:#2f63a8; --skin:#f1e2d6; --tis:#eaa7a3; --tisd:#ad4f55; --liver:#9a5a3c; --gb:#5e8c3a; --panc:#e3c06b; --sal:#e0a85a; --gut:#e9b8a6; --colon:#c99572; --cart:#dfe6ee;
+  --display:"Lexend",ui-sans-serif,system-ui,sans-serif; --body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15140f; --surface:#1f1d18; --ink:#efebe3; --muted:#a8a296; --line:#34312a;
+  --dig:#f0a07a; --dig-soft:#3d2619; --res:#86aee8; --res-soft:#1c2a3e;
+  --good:#6fd39c; --good-soft:#173326; --bad:#f2948c; --bad-soft:#3a1e1c;
+  --o2:#f08a74; --co2:#86aee8; --skin:#3a2f28; --tis:#7f4549; --tisd:#e39a9e; --liver:#8a5a43; --gb:#6e9a4a; --panc:#8f7a3e; --sal:#8c6a38; --gut:#6d4a40; --colon:#7a5a44; --cart:#36435a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15140f; --surface:#1f1d18; --ink:#efebe3; --muted:#a8a296; --line:#34312a;
+  --dig:#f0a07a; --dig-soft:#3d2619; --res:#86aee8; --res-soft:#1c2a3e;
+  --good:#6fd39c; --good-soft:#173326; --bad:#f2948c; --bad-soft:#3a1e1c;
+  --o2:#f08a74; --co2:#86aee8; --skin:#3a2f28; --tis:#7f4549; --tisd:#e39a9e; --liver:#8a5a43; --gb:#6e9a4a; --panc:#8f7a3e; --sal:#8c6a38; --gut:#6d4a40; --colon:#7a5a44; --cart:#36435a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:820px;margin:0 auto}
+header{padding-block:2rem 1rem}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.12;margin:.3rem 0 .5rem;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.28rem;margin:0 0 .4rem;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.02rem;margin:1rem 0 .3rem}
+.lede{color:var(--muted);margin:0;max-width:62ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:.6rem;border-bottom:1px solid var(--line);margin-bottom:1.25rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.88rem;padding:.42rem .75rem;border-radius:999px;border:1px solid transparent}
+.tabs a[aria-current="page"]{color:var(--ink);background:var(--surface);border-color:var(--line)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--res);outline-offset:2px}
+section{display:grid;gap:1rem}
+.hint{color:var(--muted);font-size:.92rem;margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;min-width:0}
+.panel p{margin:.3rem 0;max-width:68ch}
+.panel ul,.panel ol{margin:.3rem 0;padding-left:1.2rem;display:grid;gap:.25rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .5rem;border-radius:6px;margin-bottom:.3rem}
+.tag.d{background:var(--dig-soft);color:var(--dig)} .tag.r{background:var(--res-soft);color:var(--res)} .tag.s{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.55rem .9rem}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.85rem;padding:.35rem .7rem;border-radius:999px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.figwrap{overflow-x:auto} .figwrap svg{display:block;width:100%;min-width:520px;height:auto}
+.callout{border-left:3px solid var(--res);background:var(--res-soft);padding:.6rem .8rem;margin:.6rem 0;border-radius:0}
+.callout.d{border-left-color:var(--dig);background:var(--dig-soft)}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;overflow-x:auto;white-space:nowrap}
+.check{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.check input{width:20px;height:20px;margin-top:.15rem;flex:none}
+.check a{color:var(--res);font-weight:700;font-size:.85rem;text-decoration:none;margin-left:auto;flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow .box{background:var(--res-soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:.9rem;font-weight:700}
+.flow .ar{color:var(--muted);font-weight:700}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:.6rem}
+.readout div{background:var(--bg);border-radius:10px;padding:.5rem .7rem}
+.readout small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.readout b{font-size:.98rem}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.stat{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{min-height:220px;display:grid;align-content:center;gap:.6rem;text-align:left;width:100%;border-radius:16px;padding:1.4rem;background:var(--surface);border:1px solid var(--line);font-weight:400}
+.card .ctag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card .front{font-family:var(--display);font-size:clamp(1.25rem,5vw,1.75rem);font-weight:600;line-height:1.25}
+.card dl{margin:0;display:grid;gap:.45rem} .card dt{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700} .card dd{margin:0}
+.card .flipnote{font-size:.85rem;color:var(--muted)}
+.qnum{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font-size:1.1rem;font-weight:700;margin:.2rem 0 .8rem}
+.scenario{background:var(--res-soft);border-radius:10px;padding:.7rem .9rem;margin:0 0 .6rem}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font-weight:400;padding:.7rem .9rem;line-height:1.4}
+.opt.right{background:var(--good-soft);border-color:var(--good)} .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{border-left:3px solid var(--good);padding:.4rem .8rem;margin-top:.9rem;background:var(--bg);border-radius:0}
+.explain.miss{border-left-color:var(--bad)} .explain b{display:block;margin-bottom:.2rem}
+.missed{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.5rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{font-size:1.15rem;font-weight:700;margin:0 0 .8rem}
+.info .nm{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.info dt{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700} .info dd{margin:0 0 .3rem} .info dl{margin:.3rem 0 0}
+/* svg */
+.sk{fill:var(--skin)} .t1{fill:var(--ink);font:700 13px var(--body)} .t2{fill:var(--muted);font:12px var(--body)}
+.ln{stroke:var(--muted);stroke-width:1;fill:none}
+.part,.lbl,.band{cursor:pointer;transition:opacity .25s}
+.dg.focus .part:not(.on){opacity:.28} .dg.focus .lbl:not(.on){opacity:.4}
+.lbl.on text{fill:var(--dig)} .lbl.on line{stroke:var(--dig);stroke-width:2}
+#food{transition:transform .9s ease}
+.br .flex{transition:opacity .6s} .br #dDome{opacity:1} .br #dFlat{opacity:0} .br.in #dDome{opacity:0} .br.in #dFlat{opacity:1}
+.br #lungsG,.br #ribsG{transition:transform 1.2s ease;transform-origin:320px 210px}
+.br.in #lungsG{transform:scale(1.09)} .br.in #ribsG{transform:translateY(-8px) scaleX(1.05)}
+.br .airIn{opacity:0;transition:opacity .4s} .br .airOut{opacity:1;transition:opacity .4s}
+.br.in .airIn{opacity:1} .br.in .airOut{opacity:0}
+.vg.focus .band:not(.on){opacity:.35}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Anatomy &amp; Physiology 12 · Unit test review</p>
+  <h1>Digestion &amp; Respiration Exam Lab</h1>
+  <p class="lede">Built from the unit test outline and the digestion study guide. Work through the exam checklist, then drill each topic until every box is ticked.</p>
+</header>
+<nav aria-label="Study modes"><div class="tabs">
+  <a href="#exam">Exam checklist</a><a href="#digestive">Digestive system</a><a href="#enzymes">Enzymes &amp; hormones</a><a href="#breathing">Breathing</a><a href="#gases">Gases &amp; control</a><a href="#conditions">Conditions</a><a href="#guide">Study guide key</a><a href="#cards">Flashcards</a><a href="#knowledge">Knowledge quiz</a><a href="#apply">Application quiz</a><a href="#mixups">Mix-ups</a>
+</div></nav>
+
+<main>
+<!-- ============ EXAM CHECKLIST ============ -->
+<section id="v-exam">
+  <div class="panel">
+    <h2>What's on the test</h2>
+    <p class="hint">Straight from the unit test outline. Tick an item when he can explain it out loud without notes. Ticks are saved on this device.</p>
+    <div id="checklist" style="margin-top:.5rem"></div>
+    <p class="stat" id="checkStat" style="margin-top:.6rem"></p>
+  </div>
+  <div class="panel">
+    <span class="tag s">Note on sources</span>
+    <p>Anything from textbook pages we photographed (Ch. 12 pp. 214–219, Ch. 15 pp. 282–284) matches the book. Topics after those pages (accessory organs, hormones, large intestine, breathing mechanics, lung volumes, gas transport, control of breathing, disorders) use standard A&amp;P 12 content and are marked <span class="tag s" style="margin:0">standard</span>. Check numbers like lung volumes against the textbook's figures.</p>
+  </div>
+</section>
+
+<!-- ============ DIGESTIVE SYSTEM ============ -->
+<section id="v-digestive" hidden>
+  <div><span class="tag d">Digestion</span><h2>Parts of the digestive system</h2><p class="hint">Tap any part or label. Quiz mode hides the names. Then press Follow the food to watch a meal travel through, with every gland, enzyme and hormone at the right step.</p></div>
+  <div class="row"><button id="hideBtn" class="chip" aria-pressed="false">Quiz mode: hide labels</button><button id="clearBtn" class="chip">Show everything</button></div>
+  <div class="panel figwrap">
+  <svg id="dg" class="dg" viewBox="0 0 640 780" role="img" aria-labelledby="dgT">
+    <title id="dgT">Labelled diagram of the digestive system from the mouth to the anus</title>
+    <ellipse cx="320" cy="84" rx="62" ry="70" class="sk" stroke="var(--muted)"/>
+    <rect x="296" y="148" width="48" height="34" class="sk"/>
+    <path class="sk" d="M180 178 Q320 160 460 178 L478 760 L162 760 Z" stroke="var(--muted)"/>
+    <g class="part" data-k="salivary"><g fill="var(--sal)" stroke="var(--muted)"><ellipse cx="270" cy="100" rx="10" ry="17"/><ellipse cx="370" cy="100" rx="10" ry="17"/><ellipse cx="294" cy="142" rx="13" ry="6"/><ellipse cx="346" cy="142" rx="13" ry="6"/><ellipse cx="320" cy="134" rx="9" ry="4"/></g></g>
+    <g class="part" data-k="mouth"><ellipse cx="320" cy="116" rx="22" ry="8" fill="var(--tisd)"/></g>
+    <g class="part" data-k="pharynx"><rect x="312" y="124" width="16" height="48" rx="6" fill="var(--tis)" stroke="var(--tisd)"/></g>
+    <g class="part" data-k="esophagus"><rect x="313" y="172" width="14" height="130" rx="6" fill="var(--gut)" stroke="var(--tisd)"/></g>
+    <g class="part" data-k="diaphragm"><path d="M168 300 Q320 262 472 300" stroke="var(--tisd)" stroke-width="6" fill="none" opacity=".75"/></g>
+    <g class="part" data-k="liver"><path d="M176 300 Q250 282 336 292 L328 320 Q280 372 196 392 Q168 360 176 300 Z" fill="var(--liver)" stroke="var(--muted)"/></g>
+    <g class="part" data-k="gallbladder"><ellipse cx="286" cy="374" rx="12" ry="9" fill="var(--gb)" stroke="var(--muted)"/></g>
+    <g class="part" data-k="stomach"><path d="M327 304 C370 290 432 300 436 350 C440 410 388 446 348 432 L340 414 C376 418 400 392 398 356 C396 330 362 320 327 318 Z" fill="var(--gut)" stroke="var(--tisd)"/></g>
+    <g class="part" data-k="cardiac"><rect x="314" y="298" width="18" height="7" rx="2" fill="var(--ink)"/></g>
+    <g class="part" data-k="pyloric"><circle cx="340" cy="424" r="6" fill="var(--ink)"/></g>
+    <g class="part" data-k="small"><path d="M310 494 L300 530 C250 535 252 562 300 562 C352 562 404 548 402 578 C400 606 330 594 290 604 C252 614 256 646 300 644 C338 642 352 652 240 652" stroke="var(--gut)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M310 494 L300 530 C250 535 252 562 300 562 C352 562 404 548 402 578 C400 606 330 594 290 604 C252 614 256 646 300 644 C338 642 352 652 240 652" stroke="var(--tisd)" stroke-width="1" fill="none"/></g>
+    <g class="part" data-k="duodenum"><path d="M336 428 Q298 432 293 462 Q290 492 312 494" stroke="var(--gut)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M336 428 Q298 432 293 462 Q290 492 312 494" stroke="var(--tisd)" stroke-width="1" fill="none"/></g>
+    <g class="part" data-k="pancreas"><path d="M304 468 Q330 450 380 452 Q430 452 452 440 Q458 452 440 462 Q400 474 340 476 Q314 480 304 468 Z" fill="var(--panc)" stroke="var(--muted)"/></g>
+    <g class="part" data-k="large"><path d="M222 640 L222 506 L436 506 L436 630" stroke="var(--colon)" stroke-width="24" fill="none" stroke-linejoin="round"/><path d="M436 630 Q436 676 376 682 L340 688" stroke="var(--colon)" stroke-width="20" fill="none" stroke-linecap="round"/></g>
+    <g class="part" data-k="cecum"><ellipse cx="222" cy="652" rx="17" ry="15" fill="var(--colon)" stroke="var(--muted)"/></g>
+    <g class="part" data-k="appendix"><path d="M214 664 Q206 680 210 696" stroke="var(--colon)" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+    <g class="part" data-k="rectum"><rect x="326" y="684" width="20" height="44" rx="6" fill="var(--colon)" stroke="var(--muted)"/></g>
+    <g class="part" data-k="anus"><ellipse cx="336" cy="736" rx="7" ry="5" fill="var(--ink)"/></g>
+    <g id="food" style="transform:translate(320px,116px)" opacity="0"><circle r="11" fill="var(--dig)" stroke="var(--surface)" stroke-width="3"/></g>
+
+    <g class="lbl" data-k="salivary"><line class="ln" x1="154" y1="96" x2="258" y2="100"/><text class="t1" x="150" y="100" text-anchor="end" data-name="Salivary glands">Salivary glands</text></g>
+    <g class="lbl" data-k="mouth"><line class="ln" x1="154" y1="124" x2="298" y2="118"/><text class="t1" x="150" y="128" text-anchor="end" data-name="Mouth">Mouth</text></g>
+    <g class="lbl" data-k="pharynx"><line class="ln" x1="154" y1="156" x2="312" y2="156"/><text class="t1" x="150" y="160" text-anchor="end" data-name="Pharynx">Pharynx</text></g>
+    <g class="lbl" data-k="liver"><line class="ln" x1="154" y1="330" x2="204" y2="330"/><text class="t1" x="150" y="334" text-anchor="end" data-name="Liver">Liver</text></g>
+    <g class="lbl" data-k="gallbladder"><line class="ln" x1="154" y1="390" x2="274" y2="376"/><text class="t1" x="150" y="394" text-anchor="end" data-name="Gallbladder">Gallbladder</text></g>
+    <g class="lbl" data-k="duodenum"><line class="ln" x1="154" y1="458" x2="290" y2="462"/><text class="t1" x="150" y="462" text-anchor="end" data-name="Duodenum">Duodenum</text></g>
+    <g class="lbl" data-k="large"><line class="ln" x1="154" y1="566" x2="210" y2="566"/><text class="t1" x="150" y="570" text-anchor="end" data-name="Ascending colon">Ascending colon</text></g>
+    <g class="lbl" data-k="cecum"><line class="ln" x1="154" y1="640" x2="206" y2="648"/><text class="t1" x="150" y="644" text-anchor="end" data-name="Cecum">Cecum</text></g>
+    <g class="lbl" data-k="appendix"><line class="ln" x1="154" y1="692" x2="206" y2="692"/><text class="t1" x="150" y="696" text-anchor="end" data-name="Appendix">Appendix</text></g>
+    <g class="lbl" data-k="esophagus"><line class="ln" x1="486" y1="222" x2="328" y2="222"/><text class="t1" x="490" y="226" data-name="Esophagus">Esophagus</text></g>
+    <g class="lbl" data-k="diaphragm"><line class="ln" x1="486" y1="264" x2="446" y2="290"/><text class="t1" x="490" y="268" data-name="Diaphragm">Diaphragm</text></g>
+    <g class="lbl" data-k="cardiac"><line class="ln" x1="486" y1="296" x2="334" y2="301"/><text class="t1" x="490" y="300" data-name="Cardiac sphincter">Cardiac sphincter</text></g>
+    <g class="lbl" data-k="stomach"><line class="ln" x1="486" y1="350" x2="436" y2="350"/><text class="t1" x="490" y="354" data-name="Stomach">Stomach</text></g>
+    <g class="lbl" data-k="pyloric"><line class="ln" x1="486" y1="404" x2="346" y2="422"/><text class="t1" x="490" y="408" data-name="Pyloric sphincter">Pyloric sphincter</text></g>
+    <g class="lbl" data-k="pancreas"><line class="ln" x1="486" y1="446" x2="454" y2="446"/><text class="t1" x="490" y="450" data-name="Pancreas">Pancreas</text></g>
+    <g class="lbl" data-k="large"><line class="ln" x1="486" y1="496" x2="420" y2="502"/><text class="t1" x="490" y="500" data-name="Transverse colon">Transverse colon</text></g>
+    <g class="lbl" data-k="small"><line class="ln" x1="486" y1="572" x2="404" y2="578"/><text class="t1" x="490" y="576" data-name="Small intestine">Small intestine</text></g>
+    <g class="lbl" data-k="large"><line class="ln" x1="486" y1="610" x2="448" y2="610"/><text class="t1" x="490" y="614" data-name="Descending colon">Descending colon</text></g>
+    <g class="lbl" data-k="large"><line class="ln" x1="486" y1="660" x2="420" y2="674"/><text class="t1" x="490" y="664" data-name="Sigmoid colon">Sigmoid colon</text></g>
+    <g class="lbl" data-k="rectum"><line class="ln" x1="486" y1="704" x2="346" y2="704"/><text class="t1" x="490" y="708" data-name="Rectum">Rectum</text></g>
+    <g class="lbl" data-k="anus"><line class="ln" x1="486" y1="740" x2="344" y2="737"/><text class="t1" x="490" y="744" data-name="Anus">Anus</text></g>
+  </svg>
+  </div>
+  <div class="panel info" id="dgInfo" aria-live="polite"></div>
+  <div class="panel">
+    <h2>Follow the food</h2>
+    <div class="row"><button id="fPrev">◀ Back</button><button id="fPlay" class="primary">Play</button><button id="fNext">Next ▶</button><span class="stat" id="fCount" style="margin-left:auto"></span></div>
+    <div id="fCap" aria-live="polite" style="margin-top:.6rem"></div>
+  </div>
+  <div class="panel">
+    <h2>Function of the major digestive organs</h2>
+    <div class="tablewrap"><table><thead><tr><th>Organ</th><th>Main job in digestion</th></tr></thead><tbody id="organTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ ENZYMES & HORMONES ============ -->
+<section id="v-enzymes" hidden>
+  <div class="panel">
+    <span class="tag d">Digestion</span><h2>Digestive enzymes: produced → used → substrate → product</h2>
+    <p class="hint">Every digestive enzyme is <b>hydrolytic</b>: it breaks a bond by adding water. Learn each row left to right.</p>
+    <div class="tablewrap"><table><thead><tr><th>Food</th><th>Enzyme</th><th>Produced by</th><th>Used in</th><th>Reaction</th></tr></thead><tbody id="enzTable"></tbody></table></div>
+    <p class="callout d"><b>Bile is not an enzyme.</b> The liver makes it and the gallbladder stores it. It <b>emulsifies</b> fat into tiny droplets so lipase has more surface to work on. <b>Pepsin</b> is secreted as inactive <b>pepsinogen</b> and activated by <b>HCl</b>; it works best at <b>pH 2</b>. Pancreatic and intestinal enzymes work best at the <b>slightly basic</b> pH made by sodium bicarbonate.</p>
+    <h3>Where each food is finished</h3>
+    <div class="eq">Starch → (salivary/pancreatic amylase) → maltose → (maltase) → glucose</div>
+    <div class="eq">Protein → (pepsin, trypsin) → peptides → (peptidases) → amino acids</div>
+    <div class="eq">Fat → (bile emulsifies) → fat droplets → (lipase) → glycerol + fatty acids</div>
+    <div class="eq">DNA/RNA → (nuclease) → nucleotides → (nucleosidases) → sugar + base + phosphate</div>
+  </div>
+  <div class="panel">
+    <span class="tag d">Digestion</span> <span class="tag s">standard</span><h2>Digestive hormones</h2>
+    <p class="hint">Hormones travel in the blood and control when the digestive juices are released.</p>
+    <div class="tablewrap"><table><thead><tr><th>Hormone</th><th>Made by</th><th>Released when</th><th>Effect</th></tr></thead><tbody>
+      <tr><td><b>Gastrin</b></td><td>Stomach</td><td>Food, especially protein, enters the stomach</td><td>Gastric glands secrete more gastric juice (HCl, pepsinogen)</td></tr>
+      <tr><td><b>Secretin</b></td><td>Duodenum</td><td>Acidic chyme enters the duodenum</td><td>Pancreas releases pancreatic juice rich in <b>sodium bicarbonate</b></td></tr>
+      <tr><td><b>CCK</b> (cholecystokinin)</td><td>Duodenum</td><td>Fat and protein enter the duodenum</td><td>Pancreas releases <b>digestive enzymes</b>; <b>gallbladder contracts</b> and releases bile</td></tr>
+      <tr><td><b>GIP</b> (gastric inhibitory peptide)</td><td>Duodenum</td><td>Fat and sugar in the duodenum</td><td><b>Slows</b> stomach secretion and emptying</td></tr>
+    </tbody></table></div>
+    <p class="callout d">Memory trick: <b>Gastrin = Go, stomach.</b> <b>Secretin = Soda</b> (bicarbonate). <b>CCK = Cut the fat</b> (bile + enzymes). <b>GIP = Give It a Pause.</b></p>
+  </div>
+  <div class="panel">
+    <h2>Enzyme drill</h2>
+    <p class="hint">Rapid questions on every enzyme: where it is produced, where it is used, its substrate and its product.</p>
+    <div id="enzQuiz"></div>
+  </div>
+</section>
+
+<!-- ============ BREATHING ============ -->
+<section id="v-breathing" hidden>
+  <div class="panel">
+    <span class="tag r">Respiration</span><h2>Parts and functions of the lung system</h2>
+    <p class="hint">For the full illustrated version, use the Airway Study Lab. Path of air: nostrils → nasal cavities → pharynx → glottis → larynx → trachea → bronchi → bronchioles → alveoli.</p>
+    <div class="tablewrap"><table><thead><tr><th>Part</th><th>Function</th></tr></thead><tbody>
+      <tr><td><b>Nasal cavities</b></td><td>Filter, warm and moisten air (hairs, cilia, mucus, blood vessels); odor receptors</td></tr>
+      <tr><td><b>Pharynx</b></td><td>Throat; air and food paths cross. Nasopharynx, oropharynx, laryngopharynx</td></tr>
+      <tr><td><b>Glottis / epiglottis</b></td><td>Opening into the larynx / flap that covers it during swallowing</td></tr>
+      <tr><td><b>Larynx</b></td><td>Voice box; vocal cords vibrate to make sound (pitch = tension, loudness = amplitude)</td></tr>
+      <tr><td><b>Trachea</b></td><td>Windpipe to the bronchi; C-shaped cartilage rings hold it open; cilia and goblet cells clean it</td></tr>
+      <tr><td><b>Bronchi, bronchioles</b></td><td>Carry air into each lung and to each alveolus</td></tr>
+      <tr><td><b>Alveoli</b></td><td>Air sacs where gas exchange happens</td></tr>
+      <tr><td><b>Pleura</b> <span class="tag s" style="margin:0">standard</span></td><td>Serous membranes around each lung; the fluid between them makes the lungs cling to the chest wall</td></tr>
+      <tr><td><b>Diaphragm, intercostal muscles</b></td><td>Change the size of the chest to move air</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="panel">
+    <span class="tag r">Respiration</span><h2>Types of respiration</h2>
+    <div class="tablewrap"><table><thead><tr><th>#</th><th>Type</th><th>What happens</th><th>Where</th></tr></thead><tbody>
+      <tr><td>1</td><td><b>Breathing</b> (ventilation)</td><td>Air moves into and out of the lungs</td><td>Airways, lungs</td></tr>
+      <tr><td>2</td><td><b>External respiration</b></td><td>Gas exchange between air and blood</td><td>Alveoli and their capillaries</td></tr>
+      <tr><td>3</td><td><b>Internal respiration</b></td><td>Gas exchange between blood and tissue fluid</td><td>Capillaries in body tissues</td></tr>
+      <tr><td>4</td><td><b>Cellular respiration</b></td><td>Cells use O₂ to make ATP, producing CO₂</td><td>Mitochondria in cells</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="panel">
+    <span class="tag r">Respiration</span> <span class="tag s">standard</span><h2>Mechanism of breathing</h2>
+    <div class="row"><button id="bIn" class="chip" aria-pressed="false">Inhale</button><button id="bOut" class="chip" aria-pressed="true">Exhale</button><button id="bAuto" class="chip" aria-pressed="false">Auto-play</button></div>
+    <div class="figwrap" style="margin-top:.6rem"><svg id="brFig" class="br" viewBox="0 0 640 380" role="img" aria-label="Chest during breathing: diaphragm, ribs and lungs">
+      <defs><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--res)"/></marker></defs>
+      <path d="M170 60 Q320 30 470 60 L490 340 L150 340 Z" class="sk" stroke="var(--muted)"/>
+      <rect x="310" y="16" width="20" height="78" rx="4" fill="var(--cart)" stroke="var(--muted)"/>
+      <g id="lungsG"><path d="M300 96 C246 92 206 150 202 222 C200 270 226 290 266 290 L304 280 C312 220 312 140 300 96 Z" fill="var(--tis)" fill-opacity=".55" stroke="var(--tisd)" stroke-width="1.5"/><path d="M340 96 C394 92 434 150 438 222 C440 270 414 290 374 290 L336 280 C328 220 328 140 340 96 Z" fill="var(--tis)" fill-opacity=".55" stroke="var(--tisd)" stroke-width="1.5"/></g>
+      <g id="ribsG" stroke="var(--muted)" stroke-width="3" fill="none" opacity=".7"><path d="M186 110 Q320 86 454 110"/><path d="M182 146 Q320 122 458 146"/><path d="M180 182 Q320 158 460 182"/><path d="M180 218 Q320 194 460 218"/><path d="M182 254 Q320 230 458 254"/></g>
+      <path id="dDome" class="flex" d="M160 312 Q320 236 480 312" stroke="var(--tisd)" stroke-width="8" fill="none"/>
+      <path id="dFlat" class="flex" d="M160 318 Q320 290 480 318" stroke="var(--tisd)" stroke-width="8" fill="none"/>
+      <g class="airIn"><line x1="320" y1="0" x2="320" y2="80" stroke="var(--res)" stroke-width="4" marker-end="url(#arB)"/><text class="t1" x="340" y="34">Air flows IN</text></g>
+      <g class="airOut"><line x1="320" y1="84" x2="320" y2="6" stroke="var(--res)" stroke-width="4" marker-end="url(#arB)"/><text class="t1" x="340" y="34">Air flows OUT</text></g>
+      <text class="t2" x="500" y="150">Ribs and</text><text class="t2" x="500" y="164">intercostal muscles</text>
+      <text class="t2" x="500" y="310">Diaphragm</text>
+      <text class="t2" x="40" y="200">Lungs</text><line class="ln" x1="80" y1="196" x2="204" y2="210"/>
+    </svg></div>
+    <div class="readout" id="brRead"></div>
+    <h3>The rules</h3>
+    <ul>
+      <li><b>Air moves from high pressure to low pressure.</b> Bigger chest = lower pressure in the lungs = air rushes in. Smaller chest = higher pressure = air pushed out.</li>
+      <li><b>Inspiration is active.</b> The respiratory center sends impulses down the <b>phrenic nerve</b> to the <b>diaphragm</b> (contracts, flattens, moves down) and the <b>intercostal nerves</b> to the <b>external intercostal muscles</b> (lift the ribs up and out).</li>
+      <li><b>Normal expiration is passive.</b> The muscles relax, the diaphragm domes up, the ribs fall, and the stretched <b>elastic</b> lungs recoil.</li>
+      <li><b>Forced expiration</b> (blowing hard, coughing) is active: <b>internal intercostals</b> pull the ribs down and <b>abdominal muscles</b> push the diaphragm up.</li>
+      <li><b>Why the lungs follow the chest:</b> the pleural membranes are held together by a thin film of fluid, and the pressure between them is lower than in the lungs. If air gets in (a puncture), the lung collapses: a <b>pneumothorax</b>.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <span class="tag r">Respiration</span> <span class="tag s">standard</span><h2>Portions of lung volume</h2>
+    <p class="hint">A spirometer trace: normal breaths, then the deepest breath in, then the hardest breath out. Tap a band. Values are typical adult numbers; use your textbook's figure if it differs.</p>
+    <div class="figwrap"><svg id="vg" class="vg" viewBox="0 0 700 420" role="img" aria-label="Spirometer trace showing lung volumes">
+      <g class="band" data-v="irv"><rect x="40" y="61" width="520" height="165" fill="var(--res-soft)"/></g>
+      <g class="band" data-v="tv"><rect x="40" y="226" width="520" height="27.5" fill="var(--good-soft)"/></g>
+      <g class="band" data-v="erv"><rect x="40" y="253.5" width="520" height="60.5" fill="var(--dig-soft)"/></g>
+      <g class="band" data-v="rv"><rect x="40" y="314" width="520" height="66" fill="var(--bg)" stroke="var(--line)"/></g>
+      <path id="trace" d="" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+      <line x1="40" y1="380" x2="560" y2="380" stroke="var(--muted)"/><line x1="40" y1="40" x2="40" y2="380" stroke="var(--muted)"/>
+      <text class="t2" x="34" y="384" text-anchor="end">0</text><text class="t2" x="34" y="219" text-anchor="end">3000</text><text class="t2" x="34" y="65" text-anchor="end">5800</text>
+      <text class="t2" x="44" y="404">Time →</text><text class="t2" x="44" y="34">Volume (mL)</text>
+      <g class="band" data-v="irv"><text class="t1" x="568" y="148">IRV 3000</text></g>
+      <g class="band" data-v="tv"><text class="t1" x="568" y="244">TV 500</text></g>
+      <g class="band" data-v="erv"><text class="t1" x="568" y="288">ERV 1100</text></g>
+      <g class="band" data-v="rv"><text class="t1" x="568" y="352">RV 1200</text></g>
+      <g class="band" data-v="vc"><line x1="655" y1="61" x2="655" y2="314" stroke="var(--res)" stroke-width="3"/><text class="t1" x="662" y="190">VC</text></g>
+      <g class="band" data-v="tlc"><line x1="690" y1="61" x2="690" y2="380" stroke="var(--dig)" stroke-width="3"/><text class="t1" x="664" y="400">TLC</text></g>
+    </svg></div>
+    <div class="panel info" id="vgInfo" style="background:var(--bg)"></div>
+    <div class="tablewrap"><table><thead><tr><th>Volume</th><th>Meaning</th><th>Typical</th></tr></thead><tbody>
+      <tr><td><b>Tidal volume (TV)</b></td><td>Air moved in or out in one normal, quiet breath</td><td>~500 mL</td></tr>
+      <tr><td><b>Inspiratory reserve volume (IRV)</b></td><td>Extra air you can force IN after a normal breath in</td><td>~3000 mL</td></tr>
+      <tr><td><b>Expiratory reserve volume (ERV)</b></td><td>Extra air you can force OUT after a normal breath out</td><td>~1100 mL</td></tr>
+      <tr><td><b>Residual volume (RV)</b></td><td>Air that always stays in the lungs, even after the hardest exhale</td><td>~1200 mL</td></tr>
+      <tr><td><b>Vital capacity (VC)</b></td><td>Most air you can move in one breath: <b>TV + IRV + ERV</b></td><td>~4600 mL</td></tr>
+      <tr><td><b>Total lung capacity (TLC)</b></td><td>VC + RV</td><td>~5800 mL</td></tr>
+      <tr><td><b>Dead air space</b></td><td>Part of each breath that fills the airways (nose to bronchioles) and never reaches the alveoli</td><td>~150 mL</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="panel">
+    <span class="tag r">Respiration</span><h2>Functions of the alveoli</h2>
+    <ul>
+      <li><b>Site of gas exchange</b> (external respiration): O₂ diffuses from the air into the blood; CO₂ diffuses from the blood into the air.</li>
+      <li><b>Built for diffusion:</b> walls of <b>simple squamous epithelium</b>, one cell thick, wrapped in a <b>capillary network</b>, so the gases cross a very short distance.</li>
+      <li><b>Huge surface area:</b> millions of alveoli.</li>
+      <li><b>Moist lining:</b> gases dissolve in the film of fluid before diffusing. <span class="tag s" style="margin:0">standard</span> A lipoprotein called <b>surfactant</b> lowers surface tension so the alveoli don't collapse; premature babies can lack it (infant respiratory distress syndrome).</li>
+      <li><b>Elastic:</b> they stretch on inhale and recoil on exhale. Emphysema destroys this.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GASES & CONTROL ============ -->
+<section id="v-gases" hidden>
+  <div class="panel">
+    <span class="tag r">Respiration</span> <span class="tag s">standard</span><h2>How gases are carried in the body</h2>
+    <p>Gases always <b>diffuse from where they are more concentrated (higher pressure) to where they are less</b>. Blood carries them between the lungs and the tissues.</p>
+    <div class="two">
+      <div class="panel" style="background:var(--bg)"><h3 style="margin-top:0;color:var(--o2)">Oxygen (O₂)</h3>
+        <ul><li>About <b>98%</b> rides on <b>hemoglobin</b> inside red blood cells as <b>oxyhemoglobin (HbO₂)</b>.</li><li>A little is dissolved in plasma.</li></ul>
+        <div class="eq">Lungs:&nbsp; Hb + O₂ → HbO₂</div><div class="eq">Tissues: HbO₂ → Hb + O₂</div>
+        <p class="hint">Hemoglobin gives up O₂ more easily where it's warmer and more acidic: exactly the conditions in busy tissues.</p></div>
+      <div class="panel" style="background:var(--bg)"><h3 style="margin-top:0;color:var(--co2)">Carbon dioxide (CO₂)</h3>
+        <ul><li>About <b>70%</b> as <b>bicarbonate ions (HCO₃⁻)</b> in plasma.</li><li>About <b>20–25%</b> bound to hemoglobin (<b>carbaminohemoglobin</b>).</li><li>About <b>7–10%</b> dissolved in plasma.</li></ul>
+        <p class="hint">The enzyme <b>carbonic anhydrase</b> in red blood cells speeds up the bicarbonate reaction.</p></div>
+    </div>
+    <h3>At the tissues (internal respiration)</h3>
+    <div class="eq">CO₂ + H₂O → H₂CO₃ (carbonic acid) → H⁺ + HCO₃⁻</div>
+    <ul><li>CO₂ from cells enters the red blood cell; carbonic anhydrase turns it into carbonic acid, which splits.</li><li><b>HCO₃⁻</b> moves out into the plasma to be carried.</li><li><b>H⁺</b> is picked up by hemoglobin (<b>HHb</b>, reduced hemoglobin), so the blood doesn't become too acidic: hemoglobin acts as a <b>buffer</b>.</li><li>Meanwhile HbO₂ releases O₂, which diffuses into tissue fluid and cells.</li></ul>
+    <h3>At the lungs (external respiration)</h3>
+    <div class="eq">H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O</div>
+    <ul><li>Everything runs in reverse: HCO₃⁻ and H⁺ rejoin, CO₂ is released and diffuses into the alveoli to be exhaled.</li><li>Hemoglobin picks up O₂ again: Hb + O₂ → HbO₂.</li></ul>
+    <p class="callout"><b>Carbon monoxide (CO)</b> binds hemoglobin far more tightly than O₂ does, so hemoglobin can't carry oxygen. That's why CO poisoning is deadly even though breathing continues.</p>
+  </div>
+  <div class="panel">
+    <span class="tag r">Respiration</span> <span class="tag s">standard</span><h2>Control of breathing</h2>
+    <p>Breathing is automatic. The <b>respiratory center</b> in the <b>medulla oblongata</b> (brain stem) sends rhythmic impulses through the <b>phrenic nerve</b> (diaphragm) and <b>intercostal nerves</b> (rib muscles). You can override it briefly (holding your breath, talking), but not for long.</p>
+    <h3>The main trigger is CO₂, not O₂</h3>
+    <div class="flow"><span class="box">CO₂ rises in blood</span><span class="ar">→</span><span class="box">More H⁺ (blood more acidic)</span><span class="ar">→</span><span class="box">Chemoreceptors detect it</span><span class="ar">→</span><span class="box">Respiratory center speeds up</span><span class="ar">→</span><span class="box">Faster, deeper breathing</span><span class="ar">→</span><span class="box">CO₂ falls back to normal</span></div>
+    <ul style="margin-top:.6rem">
+      <li><b>Chemoreceptors in the medulla</b> are sensitive to H⁺ (made from CO₂).</li>
+      <li><b>Carotid bodies</b> (in the carotid arteries) and <b>aortic bodies</b> (in the aorta) sense CO₂/H⁺ and also respond when <b>O₂ gets very low</b>.</li>
+      <li><b>Stretch receptors</b> in the bronchioles signal the respiratory center when the lungs are full, which ends inspiration and prevents over-inflation.</li>
+      <li>This is <b>negative feedback</b>: the response cancels the change (links to homeostasis).</li>
+    </ul>
+    <p class="callout">Exam favourites: holding your breath ends because <b>CO₂ builds up</b>; breathing into a paper bag raises CO₂; exercise makes breathing faster because muscles make more CO₂.</p>
+  </div>
+</section>
+
+<!-- ============ CONDITIONS ============ -->
+<section id="v-conditions" hidden>
+  <div class="panel">
+    <span class="tag r">Respiration</span> <span class="tag s">standard</span><h2>Respiratory conditions: think it through</h2>
+    <p class="hint">For each condition, ask: <b>which part</b> is damaged, <b>which type of respiration</b> fails, and <b>which lung volume</b> changes.</p>
+    <div class="tablewrap"><table><thead><tr><th>Condition</th><th>What happens</th><th>Think-it-through link</th></tr></thead><tbody>
+      <tr><td colspan="3"><b>Upper respiratory tract</b></td></tr>
+      <tr><td><b>Strep throat</b></td><td>Bacterial (Streptococcus) infection of the pharynx; very sore throat, fever</td><td>Treated with antibiotics</td></tr>
+      <tr><td><b>Sinusitis</b></td><td>Sinuses infected; blocked ducts trap mucus</td><td>Sinus headache (Ch. 15.1)</td></tr>
+      <tr><td><b>Otitis media</b></td><td>Middle-ear infection</td><td>Spreads from the nasopharynx through the <b>auditory tubes</b></td></tr>
+      <tr><td><b>Tonsillitis</b></td><td>Inflamed tonsils; may be removed (tonsillectomy)</td><td>Tonsils are lymphoid tissue</td></tr>
+      <tr><td><b>Laryngitis</b></td><td>Inflamed larynx; hoarse voice or no voice</td><td>Vocal cords can't vibrate normally</td></tr>
+      <tr><td colspan="3"><b>Lower respiratory tract</b></td></tr>
+      <tr><td><b>Pneumonia</b></td><td>Bacterial or viral infection; bronchi and alveoli fill with thick fluid</td><td>Less surface for gas exchange → <b>external respiration</b> fails</td></tr>
+      <tr><td><b>Tuberculosis</b></td><td>Bacterium <i>Mycobacterium tuberculosis</i>; walled-off capsules (tubercles) form in the lungs</td><td>Scarred tissue reduces exchange</td></tr>
+      <tr><td><b>Acute bronchitis</b></td><td>Infection of the bronchi; coughing up mucus</td><td>Usually clears</td></tr>
+      <tr><td><b>Chronic bronchitis</b></td><td>Airways inflamed and scarred, usually from smoking; cilia destroyed; mucus builds up; constant cough</td><td>Nothing sweeps mucus out</td></tr>
+      <tr><td><b>Asthma</b></td><td>Bronchioles go into spasm (constrict) and swell with mucus, often triggered by allergens; wheezing</td><td>Hard to move air, especially out; inhalers relax the bronchioles</td></tr>
+      <tr><td><b>Emphysema</b></td><td>Alveolar walls break down and lose elasticity, usually from smoking; air gets trapped; "barrel chest"</td><td>Less surface area; exhaling is hard → <b>residual volume ↑, vital capacity ↓</b></td></tr>
+      <tr><td><b>Pulmonary fibrosis</b></td><td>Fibrous connective tissue builds up in the lungs from inhaled particles (asbestos, silica, coal dust)</td><td>Lungs can't stretch → <b>vital capacity ↓</b></td></tr>
+      <tr><td><b>Lung cancer</b></td><td>Usually from smoking: cilia lost, cells thicken, then become cancerous (carcinoma); can spread</td><td>Links to cancer types (Ch. 11)</td></tr>
+      <tr><td colspan="3"><b>Other application favourites</b></td></tr>
+      <tr><td><b>Pneumothorax</b></td><td>Air enters the pleural space (e.g. a stab wound); the lung collapses</td><td>Breaking the pleural seal</td></tr>
+      <tr><td><b>Carbon monoxide poisoning</b></td><td>CO binds hemoglobin instead of O₂</td><td>Gas <b>transport</b> fails, not breathing</td></tr>
+      <tr><td><b>Choking</b></td><td>Food blocks the trachea; Heimlich maneuver pushes air up to force it out</td><td>Epiglottis didn't cover the glottis</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ STUDY GUIDE KEY ============ -->
+<section id="v-guide" hidden>
+  <div class="panel"><span class="tag d">Digestion</span><h2>Digestion study guide: answer key</h2><p class="hint">Cover the answer, say yours, then check.</p><div id="guideKey"></div></div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section id="v-cards" hidden>
+  <div><h2>Flashcards</h2><p class="hint">Say the answer out loud before you flip. Mark "Got it" only if you said every part.</p></div>
+  <div class="chips" id="topicChips"></div>
+  <div class="row"><button id="dirBtn" class="chip" aria-pressed="false">Show answer side first</button><span class="stat" id="cardStat"></span></div>
+  <div class="meter" aria-hidden="true"><i id="cardMeter"></i></div>
+  <button class="card" id="card" aria-live="polite"></button>
+  <div class="row"><button id="againBtn">Again</button><button id="gotBtn" class="primary">Got it</button><button id="resetCards" style="margin-left:auto">Reset progress</button></div>
+</section>
+<section id="v-knowledge" hidden><div><h2>Knowledge quiz</h2><p class="hint">Both units. Read every explanation.</p></div><div class="panel" id="kQuiz"></div></section>
+<section id="v-apply" hidden><div><h2>Application quiz</h2><p class="hint">Critical-thinking scenarios like the test's last outline item.</p></div><div class="panel" id="aQuiz"></div></section>
+<section id="v-mixups" hidden><div><h2>Mix-ups</h2><p class="hint">Pairs students confuse on tests.</p></div><div class="panel" id="mixBox"></div></section>
+</main>
+</div>
+
+<script>
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- EXAM CHECKLIST ---------- */
+const CHECK=[["d","Parts of the digestive system (from the diagram)","digestive"],["d","Function of the major digestive organs","digestive"],["d","Digestive enzymes: where they are produced","enzymes"],["d","Digestive enzymes: where they are used","enzymes"],["d","Digestive enzymes: substrate → product","enzymes"],["d","Digestive hormones","enzymes"],["d","Digestion study guide questions","guide"],
+["r","Parts and functions of the lung system","breathing"],["r","Types of respiration","breathing"],["r","Mechanism of breathing","breathing"],["r","Functions of alveoli","breathing"],["r","Portions of lung volume","breathing"],["r","How gases are carried in the body","gases"],["r","Control of breathing","gases"],["r","Application: thinking critically about respiratory conditions","conditions"]];
+let ticks=store.get("drx-ticks",{});
+function drawChecks(){$("checklist").innerHTML=CHECK.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${ticks[i]?"checked":""}><span><span class="tag ${c[0]}">${c[0]==="d"?"Digestion":"Respiration"}</span><br>${c[1]}</span><a href="#${c[2]}">Study →</a></label>`).join("");
+  const n=Object.values(ticks).filter(Boolean).length;$("checkStat").textContent=`${n} of ${CHECK.length} ready`;
+  $("checklist").querySelectorAll("input").forEach(x=>x.onchange=()=>{ticks[x.dataset.i]=x.checked;store.set("drx-ticks",ticks);drawChecks()})}
+drawChecks();
+
+/* ---------- DIGESTIVE DIAGRAM ---------- */
+const ORG={
+ mouth:["Mouth (oral cavity)","Receives food. Teeth chew it (mechanical digestion); the tongue mixes it with saliva and forms a bolus.","Chemical digestion of starch starts here (salivary amylase)."],
+ salivary:["Salivary glands (3 pairs)","Send saliva through ducts into the mouth. Saliva contains salivary amylase: starch → maltose.","One pair in front of and below the ears (swells with mumps; duct opens by the 2nd upper molar), one beneath the tongue, one beneath the floor of the mouth."],
+ pharynx:["Pharynx","Passageway where food and air cross; swallowing is a reflex here.","Soft palate closes the nasopharynx; the epiglottis covers the glottis."],
+ esophagus:["Esophagus","Muscular tube that moves the bolus from the pharynx to the stomach by peristalsis.","No digestion happens here."],
+ diaphragm:["Diaphragm","Muscle separating the thoracic and abdominal cavities; the esophagus passes through it.","Also the main breathing muscle."],
+ cardiac:["Cardiac (lower esophageal) sphincter","Ring of muscle at the entrance to the stomach. Relaxes to let the bolus in; contracts to stop backflow.","When stomach acid escapes into the esophagus you feel heartburn."],
+ stomach:["Stomach","Stores food (about 1 L), churns it with gastric juice, starts protein digestion, kills bacteria with HCl, makes chyme, absorbs alcohol.","Gastric glands: HCl, pepsinogen → pepsin (protein → peptides), mucus. Empties in 2–6 hours."],
+ pyloric:["Pyloric sphincter","Ring of muscle between the stomach and duodenum; opens and closes to let chyme into the duodenum in squirts.",""],
+ liver:["Liver","Makes bile (emulsifies fat). Also detoxifies blood, stores glycogen, iron and vitamins, makes plasma proteins, breaks down old hemoglobin, makes urea.","Bile is greenish because of bile pigments from broken-down hemoglobin."],
+ gallbladder:["Gallbladder","Stores and concentrates bile; releases it into the duodenum when CCK signals.","It makes nothing; the liver makes bile."],
+ pancreas:["Pancreas","Exocrine: pancreatic juice into the duodenum: sodium bicarbonate (neutralizes chyme) + amylase, trypsin, lipase, nuclease. Endocrine: insulin into the blood.","Secretin triggers bicarbonate; CCK triggers enzymes."],
+ duodenum:["Duodenum","First ~25 cm of the small intestine. Receives chyme, bile and pancreatic juice; chyme is neutralized and digestion of all foods continues.","Makes secretin, CCK and GIP."],
+ small:["Small intestine (duodenum, jejunum, ileum)","About 6 m long. Where most digestion is completed and most nutrients are absorbed.","Villi and microvilli give a surface area about the size of a tennis court. Sugars and amino acids → capillaries; glycerol and fatty acids → lacteals."],
+ large:["Large intestine (colon)","About 1.5 m. Ascending, transverse, descending and sigmoid colon. Absorbs water, salts and some vitamins; bacteria make vitamin K; stores indigestible remains as feces.","Too little water absorbed = diarrhea; too much = constipation."],
+ cecum:["Cecum","Pouch at the start of the large intestine, where the small intestine (ileum) joins.","The appendix hangs from it."],
+ appendix:["Appendix","Small projection from the cecum; contains lymphoid tissue.","If inflamed it can burst, causing peritonitis."],
+ rectum:["Rectum","Last part of the large intestine; holds feces before defecation.",""],
+ anus:["Anus","Opening through which feces leave the body (defecation).",""]
+};
+const dg=$("dg");let hideMode=false;
+function dgShow(k){dg.classList.add("focus");dg.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("on",e.dataset.k===k));const [n,f,x]=ORG[k],box=$("dgInfo");
+  const html=`<span class="nm">${n}</span><dl><dt>Function</dt><dd>${f}</dd>${x?`<dt>Remember</dt><dd>${x}</dd>`:""}</dl>`;
+  if(hideMode){box.innerHTML=`<span class="nm">Which part is this?</span><p class="hint">Name it and its job out loud, then check.</p><button class="primary" id="revealBtn">Check answer</button>`;$("revealBtn").onclick=()=>box.innerHTML=html}else box.innerHTML=html}
+function dgClear(){dg.classList.remove("focus");dg.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));$("dgInfo").innerHTML=`<span class="nm">Tap a part</span><p class="hint">Start at the mouth and follow the food to the anus.</p>`}
+dg.querySelectorAll("[data-k]").forEach(e=>e.addEventListener("click",()=>dgShow(e.dataset.k)));
+$("hideBtn").onclick=e=>{hideMode=!hideMode;e.currentTarget.setAttribute("aria-pressed",hideMode);dg.querySelectorAll(".lbl text").forEach(t=>t.textContent=hideMode?"?":t.dataset.name);dgClear()};
+$("clearBtn").onclick=dgClear;dgClear();
+$("organTable").innerHTML=["mouth","salivary","pharynx","esophagus","stomach","liver","gallbladder","pancreas","small","large"].map(k=>`<tr><td><b>${ORG[k][0]}</b></td><td>${ORG[k][1]}</td></tr>`).join("");
+
+/* food journey */
+const STEPS=[
+ {k:["mouth","salivary"],at:[320,116],t:"1. Mouth",x:"Teeth chew food into small pieces (mechanical digestion) and the tongue forms a bolus. Saliva from 3 pairs of salivary glands adds <b>salivary amylase</b>: starch → maltose (chemical digestion of starch only)."},
+ {k:["pharynx"],at:[320,150],t:"2. Pharynx: swallowing",x:"Swallowing is a reflex. The <b>soft palate</b> closes the nasopharynx, the larynx rises so the <b>epiglottis</b> covers the glottis, and the bolus enters the esophagus. You can't breathe while swallowing."},
+ {k:["esophagus"],at:[320,230],t:"3. Esophagus: peristalsis",x:"Waves of muscle contraction push the bolus down: <b>circular</b> muscle squeezes behind it, <b>longitudinal</b> muscle shortens the tube ahead of it. No digestion here."},
+ {k:["cardiac"],at:[323,302],t:"4. Cardiac sphincter",x:"Relaxes to let the bolus into the stomach, then contracts so acid can't back up (heartburn when it does)."},
+ {k:["stomach"],at:[388,356],t:"5. Stomach",x:"<b>Gastrin</b> tells the gastric glands to release gastric juice: <b>HCl</b> (pH 2, kills bacteria, activates pepsinogen), <b>pepsin</b> (protein → peptides) and <b>mucus</b> (protects the wall). Muscles churn food into <b>chyme</b>. Alcohol is absorbed here."},
+ {k:["pyloric"],at:[340,424],t:"6. Pyloric sphincter",x:"Lets acidic chyme into the duodenum a little at a time."},
+ {k:["duodenum","pancreas","liver","gallbladder"],at:[296,466],t:"7. Duodenum: the juices arrive",x:"Acid chyme triggers <b>secretin</b> → pancreas releases <b>sodium bicarbonate</b> to neutralize it. Fat and protein trigger <b>CCK</b> → pancreas releases <b>amylase, trypsin, lipase, nuclease</b>, and the <b>gallbladder</b> releases bile (made by the liver) to emulsify fat. <b>GIP</b> slows the stomach down."},
+ {k:["small"],at:[352,566],t:"8. Small intestine (jejunum, ileum)",x:"Intestinal enzymes finish the job: <b>maltase</b> (maltose → glucose), <b>peptidases</b> (peptides → amino acids), <b>lactase</b>, <b>nucleosidases</b>. <b>Villi</b> and <b>microvilli</b> absorb: sugars and amino acids into <b>blood capillaries</b>; glycerol and fatty acids into <b>lacteals</b>."},
+ {k:["cecum","appendix"],at:[222,652],t:"9. Cecum",x:"What's left enters the large intestine at the cecum. The appendix hangs here."},
+ {k:["large"],at:[330,506],t:"10. Colon",x:"Ascending → transverse → descending → sigmoid colon. Water, salts and some vitamins are absorbed; bacteria make <b>vitamin K</b>. Remains become feces."},
+ {k:["rectum","anus"],at:[336,720],t:"11. Rectum and anus",x:"Feces are stored in the rectum and leave through the anus (defecation)."}];
+let fi=-1,fTimer=null;
+function fGo(i){fi=(i+STEPS.length)%STEPS.length;const s=STEPS[fi];dg.classList.add("focus");dg.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("on",s.k.includes(e.dataset.k)));
+  const f=$("food");f.setAttribute("opacity",1);f.style.transform=`translate(${s.at[0]}px,${s.at[1]}px)`;
+  $("fCount").textContent=`Step ${fi+1} of ${STEPS.length}`;$("fCap").innerHTML=`<h3 style="margin:0 0 .2rem">${s.t}</h3><p style="margin:0">${s.x}</p>`;}
+$("fNext").onclick=()=>fGo(fi+1);$("fPrev").onclick=()=>fGo(fi-1);
+$("fPlay").onclick=()=>{if(fTimer){clearInterval(fTimer);fTimer=null;$("fPlay").textContent="Play"}else{fGo(fi+1);fTimer=setInterval(()=>fGo(fi+1),5000);$("fPlay").textContent="Pause";dg.scrollIntoView({behavior:"smooth",block:"start"})}};
+$("fCap").innerHTML=`<p class="hint" style="margin:0">Press Play or Next to start at the mouth.</p>`;
+
+/* ---------- ENZYMES ---------- */
+const ENZ=[["Carbohydrate","Salivary amylase","Salivary glands","Mouth","Starch","Maltose"],
+["Carbohydrate","Pancreatic amylase","Pancreas","Small intestine","Starch","Maltose"],
+["Carbohydrate","Maltase","Small intestine (intestinal cells)","Small intestine","Maltose","Glucose"],
+["Carbohydrate","Lactase","Small intestine (intestinal cells)","Small intestine","Lactose","Glucose + galactose"],
+["Protein","Pepsin","Gastric glands (stomach)","Stomach","Protein","Peptides"],
+["Protein","Trypsin","Pancreas","Small intestine","Protein","Peptides"],
+["Protein","Peptidases","Small intestine (intestinal cells)","Small intestine","Peptides","Amino acids"],
+["Fat","Lipase","Pancreas","Small intestine","Fat (emulsified droplets)","Glycerol + fatty acids"],
+["Nucleic acid","Nuclease","Pancreas","Small intestine","DNA and RNA","Nucleotides"],
+["Nucleic acid","Nucleosidases","Small intestine (intestinal cells)","Small intestine","Nucleotides","Sugar + base + phosphate"]];
+$("enzTable").innerHTML=ENZ.map(e=>`<tr><td>${e[0]}</td><td><b>${e[1]}</b></td><td>${e[2]}</td><td>${e[3]}</td><td>${e[4]} + H₂O → ${e[5]}</td></tr>`).join("");
+const pick=(ans,pool)=>[ans,...shuffle([...new Set(pool)].filter(p=>p!==ans)).slice(0,3)];
+const PROD=[...new Set(ENZ.map(e=>e[2]))].concat(["Liver","Gallbladder"]),USED=["Mouth","Stomach","Small intestine","Large intestine"],SUB=[...new Set(ENZ.map(e=>e[4]))],PRO=[...new Set(ENZ.map(e=>e[5]))];
+const ENZQ=[];ENZ.forEach(e=>{ENZQ.push({q:`Where is ${e[1].toLowerCase()} produced?`,o:pick(e[2],PROD),e:`${e[1]}: made by ${e[2]}, used in ${e[3]}.`});
+ ENZQ.push({q:`Where does ${e[1].toLowerCase()} work?`,o:pick(e[3],USED),e:`${e[1]} works in the ${e[3].toLowerCase()}.`});
+ ENZQ.push({q:`What is the substrate of ${e[1].toLowerCase()}?`,o:pick(e[4],SUB),e:`${e[4]} + H₂O → ${e[5]}.`});
+ ENZQ.push({q:`What does ${e[1].toLowerCase()} produce?`,o:pick(e[5],PRO),e:`${e[4]} + H₂O → ${e[5]}.`})});
+ENZQ.push({q:"Which digestive juice ingredient is NOT an enzyme?",o:["Bile","Lipase","Trypsin","Pepsin"],e:"Bile emulsifies fat but breaks no bonds."},
+ {q:"What activates pepsinogen?",o:["HCl in the stomach","Bile","Sodium bicarbonate","Secretin"],e:"HCl converts inactive pepsinogen into active pepsin."},
+ {q:"What do all digestive enzymes have in common?",o:["They are hydrolytic: they add water to break bonds","They all work at pH 2","They are all made by the pancreas","They all digest protein"],e:"Hydrolysis = splitting with water."});
+
+/* ---------- BREATHING SIM ---------- */
+const BR={in:[["Diaphragm","Contracts, flattens, moves down"],["External intercostals","Contract: ribs up and out"],["Chest volume","Increases"],["Pressure in lungs","Drops below air pressure"],["Air","Flows IN"],["Type","Active (uses muscle energy)"]],
+ out:[["Diaphragm","Relaxes, domes up"],["External intercostals","Relax: ribs down and in"],["Chest volume","Decreases"],["Pressure in lungs","Rises above air pressure"],["Air","Flows OUT"],["Type","Passive (elastic recoil)"]]};
+let brAuto=null;
+function brSet(s){$("brFig").classList.toggle("in",s==="in");$("bIn").setAttribute("aria-pressed",s==="in");$("bOut").setAttribute("aria-pressed",s==="out");
+  $("brRead").innerHTML=BR[s].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join("")}
+$("bIn").onclick=()=>brSet("in");$("bOut").onclick=()=>brSet("out");
+$("bAuto").onclick=e=>{if(brAuto){clearInterval(brAuto);brAuto=null;e.currentTarget.setAttribute("aria-pressed",false)}else{let s="in";brSet(s);brAuto=setInterval(()=>{s=s==="in"?"out":"in";brSet(s)},2600);e.currentTarget.setAttribute("aria-pressed",true)}};
+brSet("out");
+
+/* ---------- LUNG VOLUMES ---------- */
+(function(){const Y=v=>380-v*0.055;let d=`M40 ${Y(2300)}`;let x=40,up=true;while(x<240){x+=25;d+=` C${x-12.5} ${Y(up?2300:2800)} ${x-12.5} ${Y(up?2800:2300)} ${x} ${Y(up?2800:2300)}`;up=!up}
+ d+=` C270 ${Y(2800)} 280 ${Y(5800)} 300 ${Y(5800)} C320 ${Y(5800)} 335 ${Y(1200)} 360 ${Y(1200)} C380 ${Y(1200)} 390 ${Y(2300)} 400 ${Y(2300)}`;x=400;up=true;while(x<560){x+=25;d+=` C${x-12.5} ${Y(up?2300:2800)} ${x-12.5} ${Y(up?2800:2300)} ${x} ${Y(up?2800:2300)}`;up=!up}
+ $("trace").setAttribute("d",d)})();
+const VOL={tv:["Tidal volume (TV) ~500 mL","The air moved in or out with each normal, quiet breath (the small waves)."],irv:["Inspiratory reserve volume (IRV) ~3000 mL","The extra air you can force in after a normal inhale (the big peak)."],erv:["Expiratory reserve volume (ERV) ~1100 mL","The extra air you can force out after a normal exhale (the big dip)."],rv:["Residual volume (RV) ~1200 mL","Air that always remains in the lungs; it can never be breathed out. It keeps the alveoli open. Emphysema increases it."],vc:["Vital capacity (VC) ~4600 mL","The maximum air moved in one breath: TV + IRV + ERV. From the deepest inhale to the hardest exhale. Reduced by emphysema and pulmonary fibrosis."],tlc:["Total lung capacity (TLC) ~5800 mL","Vital capacity + residual volume: all the air the lungs can hold."]};
+const vg=$("vg");vg.querySelectorAll(".band").forEach(b=>b.addEventListener("click",()=>{vg.classList.add("focus");vg.querySelectorAll(".band").forEach(x=>x.classList.toggle("on",x.dataset.v===b.dataset.v));$("vgInfo").innerHTML=`<span class="nm">${VOL[b.dataset.v][0]}</span><p>${VOL[b.dataset.v][1]}</p>`}));
+$("vgInfo").innerHTML=`<span class="nm">Tap a band</span><p class="hint">Vital capacity = TV + IRV + ERV. Total lung capacity = VC + RV.</p>`;
+
+/* ---------- STUDY GUIDE KEY ---------- */
+const G=[["1","a) <b>Digestion</b>: breaking food down into molecules small enough to be absorbed. b) <b>Absorption</b>: those molecules passing through the intestinal wall into the blood or lymph. c) <b>Mechanical</b>: physically breaking food into smaller pieces (chewing, churning). <b>Chemical</b>: enzymes break chemical bonds into small molecules."],
+["2","Food contains large molecules (macromolecules); cells use their building blocks: starch → glucose, protein → amino acids, fat → glycerol + fatty acids, nucleic acids → nucleotides."],
+["3","Feel the small flaps (duct openings) inside the cheek by the second upper molar and under the tongue. <b>3 pairs</b> of salivary glands (6 glands)."],
+["4","a) A <b>hydrolytic enzyme</b> breaks a bond by adding water (hydrolysis). b) <b>Salivary amylase</b>."],
+["5","a) <b>Starch</b>. b) <b>Maltose</b>. c) starch + H₂O → maltose (salivary amylase over the arrow)."],
+["6","Mechanical in the mouth: all food is chewed and mixed into a bolus. Chemical in the mouth: only <b>starch</b> (by salivary amylase)."],
+["7","1. The soft palate moves back and closes the nasopharynx. 2. The larynx/trachea moves up under the epiglottis, which covers the glottis. 3. The bolus enters the esophagus (breathing stops briefly). Use the Airway Study Lab's swallowing drawing as the labelled diagram."],
+["8","Peristalsis = rhythmic waves of contraction moving the bolus. <b>Circular</b> muscle contracts behind the bolus, squeezing it forward; <b>longitudinal</b> muscle contracts ahead of it, shortening and widening the tube to receive it."],
+["9","Stores food (~1 L), churns it with gastric juice, starts protein digestion, kills bacteria with HCl, forms chyme, absorbs alcohol, releases chyme slowly (2–6 h)."],
+["10","a) The digestive juice made by the stomach. b) In the <b>gastric glands</b> at the bottom of the gastric pits in the stomach's mucosa. c) <b>Pepsinogen/pepsin, HCl, mucus</b>. d) <b>HCl</b> converts inactive pepsinogen into active pepsin."],
+["11","a) Pepsin digests protein → peptides. b) Water is a reactant in every hydrolysis reaction, and it dissolves and moistens food."],
+["12","a) A thick layer of <b>mucus</b> protects the wall, and pepsin is secreted inactive (pepsinogen). b) An <b>ulcer</b> is an open sore where the wall has broken down; most are caused by <i>Helicobacter pylori</i> bacteria, which impair mucus production."],
+["13","Thick muscular wall (with an extra oblique layer) → churning. Deep folds → expands to ~1 L. Gastric pits and glands → gastric juice. Mucus cells → protection. Sphincters → hold food in."],
+["14","<b>Mouth:</b> takes in food, chews it and starts starch digestion. <b>Pharynx:</b> passage where food and air cross; swallowing. <b>Epiglottis:</b> covers the glottis so food doesn't enter the larynx. <b>Cardiac sphincter:</b> lets food into the stomach and stops backflow. <b>Esophagus:</b> moves food to the stomach by peristalsis. <b>Pepsinogen:</b> inactive form of pepsin, activated by HCl."],
+["16","The <b>small intestine</b>."],
+["17","Folds covered in <b>villi</b>; each villus is lined with columnar cells bearing <b>microvilli</b> (brush border with brush-border enzymes). Inside each villus: <b>blood capillaries</b> (sugars, amino acids) and a <b>lacteal</b> (fats). Huge surface area for absorption."],
+["Basics 1–4","1. Small intestine. 2. About 6 m. 3. Duodenum, jejunum, ileum. 4. About 25 cm."],
+["Basics 5–7","5. The pyloric sphincter. 6. Chyme. 7. Receives bile and pancreatic juice; neutralizes chyme; digestion of all foods continues."],
+["Basics 8–12","8. Liver and pancreas. 9. Bile. 10. Bile pigments from the breakdown of hemoglobin. 11. Gallbladder. 12. Sodium bicarbonate (NaHCO₃): neutralizes acidic chyme so intestinal enzymes can work."]];
+$("guideKey").innerHTML=G.map(([n,a])=>`<details style="border-bottom:1px solid var(--line);padding:.5rem 0"><summary style="cursor:pointer;font-weight:700">Question ${n}</summary><p style="margin:.4rem 0 0">${a}</p></details>`).join("");
+
+/* ---------- FLASHCARDS ---------- */
+const C=(t,n,f,x="")=>({t,n,f,x});
+const CARDS=[
+C("Basics","Digestion","Breaking food into molecules small enough to absorb."),C("Basics","Absorption","Small molecules passing into the blood or lymph."),
+C("Basics","Mechanical vs chemical digestion","Mechanical: physical breakdown (chewing, churning). Chemical: enzymes break bonds."),
+C("Basics","Hydrolytic enzyme","Breaks a bond by adding water. All digestive enzymes are hydrolytic."),
+C("Basics","Bolus","Ball of chewed food formed by the tongue for swallowing."),C("Basics","Chyme","Thick, soupy, acidic liquid that leaves the stomach."),
+C("Basics","Peristalsis","Waves of muscle contraction that push food along the tract.","Circular muscle squeezes behind; longitudinal shortens ahead."),
+C("Organs","Salivary glands","3 pairs; saliva with salivary amylase through ducts into the mouth."),
+C("Organs","Pharynx","Throat where food and air cross; swallowing reflex."),
+C("Organs","Three events of swallowing","Soft palate closes nasopharynx; epiglottis covers glottis (larynx rises); bolus enters esophagus."),
+C("Organs","Esophagus","Muscular tube; peristalsis carries the bolus to the stomach; no digestion."),
+C("Organs","Cardiac sphincter","Muscle ring at the stomach entrance; prevents backflow (heartburn)."),
+C("Organs","Stomach functions","Stores, churns, starts protein digestion, kills bacteria, forms chyme, absorbs alcohol."),
+C("Organs","Gastric glands","Make gastric juice: HCl, pepsinogen, mucus. At the bottom of gastric pits."),
+C("Organs","HCl jobs","pH 2, kills bacteria, breaks down connective tissue of meat, activates pepsinogen."),
+C("Organs","Why the stomach doesn't digest itself","Thick mucus layer; pepsin secreted inactive as pepsinogen."),
+C("Organs","Ulcer","Open sore in the wall; usually caused by Helicobacter pylori."),
+C("Organs","Pyloric sphincter","Muscle ring between stomach and duodenum; releases chyme in squirts."),
+C("Organs","Small intestine","~6 m; duodenum, jejunum, ileum; most digestion and absorption."),
+C("Organs","Duodenum","First ~25 cm; receives chyme, bile and pancreatic juice."),
+C("Organs","Villi and microvilli","Folds → villi → microvilli: enormous surface area for absorption."),
+C("Organs","Lacteal","Lymph capillary in a villus; absorbs fats (glycerol + fatty acids)."),
+C("Organs","Liver (digestion)","Makes bile to emulsify fat.","Also detoxifies, stores glycogen, makes plasma proteins, makes urea."),
+C("Organs","Why bile is greenish","Bile pigments from the breakdown of hemoglobin."),
+C("Organs","Gallbladder","Stores and concentrates bile; releases it when CCK signals."),
+C("Organs","Pancreas","Exocrine: bicarbonate + amylase, trypsin, lipase, nuclease. Endocrine: insulin."),
+C("Organs","Sodium bicarbonate","From the pancreas; neutralizes acidic chyme; small intestine becomes slightly basic."),
+C("Organs","Large intestine","~1.5 m; absorbs water, salts, vitamins; bacteria make vitamin K; forms feces."),
+C("Organs","Parts of the colon","Cecum → ascending → transverse → descending → sigmoid → rectum → anus."),
+C("Organs","Appendix","Projection from the cecum; inflamed = appendicitis; bursts → peritonitis."),
+...ENZ.map(e=>C("Enzymes",e[1],`Made by: ${e[2]}. Used in: ${e[3]}. ${e[4]} → ${e[5]}.`)),
+C("Enzymes","Bile","NOT an enzyme. Emulsifies fat into droplets for lipase."),
+C("Hormones","Gastrin","Stomach → stimulates gastric glands to secrete gastric juice."),
+C("Hormones","Secretin","Duodenum, triggered by acid → pancreas releases sodium bicarbonate."),
+C("Hormones","CCK","Duodenum, triggered by fat/protein → pancreas releases enzymes; gallbladder releases bile."),
+C("Hormones","GIP","Duodenum → slows stomach secretion and emptying."),
+C("Lungs","Path of air","Nostrils → nasal cavities → pharynx → glottis → larynx → trachea → bronchi → bronchioles → alveoli."),
+C("Lungs","Trachea","Windpipe; C-shaped cartilage rings; cilia and goblet cells sweep mucus up."),
+C("Lungs","Alveoli functions","Gas exchange; thin simple squamous walls; capillary network; huge surface area; moist; elastic."),
+C("Lungs","Surfactant","Lipoprotein that keeps alveoli from collapsing.","Missing in some premature babies."),
+C("Lungs","Pleura","Membranes around the lungs; fluid between them holds lungs to the chest wall."),
+C("Respiration","Four types of respiration","Breathing, external respiration, internal respiration, cellular respiration."),
+C("Respiration","External respiration","Gas exchange between air in the alveoli and blood."),
+C("Respiration","Internal respiration","Gas exchange between blood and tissue fluid."),
+C("Breathing","Inspiration","Active: diaphragm contracts (down), external intercostals lift ribs; volume ↑, pressure ↓, air in."),
+C("Breathing","Expiration","Normally passive: muscles relax, lungs recoil; volume ↓, pressure ↑, air out."),
+C("Breathing","Forced expiration","Internal intercostals and abdominal muscles actively push air out."),
+C("Breathing","Phrenic nerve","Carries impulses from the respiratory center to the diaphragm."),
+C("Breathing","Pneumothorax","Air in the pleural space; the lung collapses."),
+C("Volumes","Tidal volume","Air in one normal breath (~500 mL)."),C("Volumes","Inspiratory reserve volume","Extra air forced in after a normal inhale."),
+C("Volumes","Expiratory reserve volume","Extra air forced out after a normal exhale."),C("Volumes","Residual volume","Air that always stays in the lungs."),
+C("Volumes","Vital capacity","TV + IRV + ERV: the most air moved in one breath."),C("Volumes","Dead air space","Air that fills the airways but never reaches the alveoli (~150 mL)."),
+C("Gases","How O₂ is carried","Mostly as oxyhemoglobin (HbO₂) in red blood cells."),
+C("Gases","How CO₂ is carried","Mostly as bicarbonate ions (HCO₃⁻) in plasma; some on hemoglobin; a little dissolved."),
+C("Gases","Carbonic anhydrase","Enzyme in red blood cells: CO₂ + H₂O ⇌ H₂CO₃."),
+C("Gases","Tissue reaction","CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻; Hb picks up H⁺ (HHb)."),
+C("Gases","Lung reaction","H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O; CO₂ exhaled."),
+C("Gases","Carbon monoxide","Binds hemoglobin more tightly than O₂, blocking O₂ transport."),
+C("Control","Respiratory center","In the medulla oblongata; sets the breathing rhythm automatically."),
+C("Control","Main trigger to breathe","Rising CO₂ (and H⁺), not falling O₂."),
+C("Control","Chemoreceptors","Medulla (H⁺/CO₂); carotid and aortic bodies (CO₂, H⁺, very low O₂)."),
+C("Control","Stretch receptors","In the bronchioles; signal when lungs are full to stop inspiration."),
+C("Conditions","Emphysema","Alveolar walls break down, lose elasticity; air trapped; RV ↑, VC ↓."),
+C("Conditions","Asthma","Bronchioles spasm and swell with mucus; wheezing."),
+C("Conditions","Pneumonia","Alveoli fill with fluid from infection; less gas exchange."),
+C("Conditions","Pulmonary fibrosis","Fibrous tissue from inhaled particles; lungs can't stretch; VC ↓."),
+C("Conditions","Chronic bronchitis","Smoking-damaged airways; no cilia; mucus and cough."),
+C("Conditions","Tuberculosis","Mycobacterium tuberculosis; tubercles in the lungs."),
+C("Conditions","Otitis media","Middle-ear infection spread through the auditory tubes.")];
+const TOPICS=["All",...new Set(CARDS.map(c=>c.t))];
+let topic="All",reverse=false,mastered=new Set(store.get("drx-mastered",[])),deck=[],idx=0,flipped=false;
+function buildDeck(){deck=shuffle(CARDS.filter(c=>(topic==="All"||c.t===topic)&&!mastered.has(c.n)));idx=0;flipped=false;drawCard()}
+function drawCard(){const pool=CARDS.filter(c=>topic==="All"||c.t===topic),done=pool.filter(c=>mastered.has(c.n)).length;$("cardStat").textContent=`${done} of ${pool.length} mastered`;$("cardMeter").style.width=(pool.length?done/pool.length*100:0)+"%";const card=$("card");
+  if(!deck.length){card.innerHTML=`<span class="ctag">${topic}</span><span class="front">All cards mastered.</span><span class="flipnote">Pick another topic or reset.</span>`;return}
+  const c=deck[idx%deck.length];card.innerHTML=!flipped?`<span class="ctag">${c.t}</span><span class="front">${reverse?c.f:c.n}</span><span class="flipnote">Tap to flip</span>`:`<span class="ctag">${c.t}</span><dl><dt>Term</dt><dd><b>${c.n}</b></dd><dt>Answer</dt><dd>${c.f}</dd>${c.x?`<dt>Remember</dt><dd>${c.x}</dd>`:""}</dl>`}
+$("card").onclick=()=>{flipped=!flipped;drawCard()};
+$("gotBtn").onclick=()=>{if(!deck.length)return;mastered.add(deck[idx%deck.length].n);store.set("drx-mastered",[...mastered]);deck.splice(idx%deck.length,1);flipped=false;drawCard()};
+$("againBtn").onclick=()=>{if(!deck.length)return;idx++;flipped=false;drawCard()};
+$("resetCards").onclick=()=>{mastered.clear();store.set("drx-mastered",[]);buildDeck()};
+$("dirBtn").onclick=e=>{reverse=!reverse;e.currentTarget.setAttribute("aria-pressed",reverse);flipped=false;drawCard()};
+TOPICS.forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.setAttribute("aria-pressed",t===topic);b.onclick=()=>{topic=t;document.querySelectorAll("#topicChips .chip").forEach(x=>x.setAttribute("aria-pressed",x.textContent===t));buildDeck()};$("topicChips").append(b)});
+buildDeck();
+
+/* ---------- QUIZ ENGINE ---------- */
+function makeQuiz(el,qs,key){let order,i,score,missed;
+  function start(list){order=shuffle(list);i=0;score=0;missed=[];show()}
+  function show(){if(i>=order.length)return finish();const q=order[i];const opts=shuffle(q.o.map((t,k)=>({t,ok:k===0})));
+    el.innerHTML=`<div class="qnum">Question ${i+1} of ${order.length} · Score ${score}</div>${q.s?`<p class="scenario">${q.s}</p>`:""}<p class="qtext">${q.q}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    const box=el.querySelector(".opts");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;b.onclick=()=>answer(b,o,opts,q);box.append(b)})}
+  function answer(btn,o,opts,q){el.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(opts[k].ok)b.classList.add("right")});if(o.ok)score++;else{btn.classList.add("wrong");missed.push(q)}
+    el.querySelector(".fb").innerHTML=`<div class="explain ${o.ok?"":"miss"}"><b>${o.ok?"Correct.":"Not quite. Answer: "+q.o[0]}</b>${q.e}</div><div class="row" style="margin-top:.9rem"><button class="primary nx">${i+1<order.length?"Next question":"See results"}</button></div>`;
+    const nx=el.querySelector(".nx");nx.onclick=()=>{i++;show()};nx.focus()}
+  function finish(){const best=store.get(key,0);if(score>best)store.set(key,score);
+    el.innerHTML=`<h2>${score} / ${order.length}</h2><p class="hint">Best: ${Math.max(score,best)} / ${qs.length}</p>${missed.length?`<p style="margin:.8rem 0 0"><b>Review these:</b></p><ol class="missed">${missed.map(q=>`<li>${q.q}<br><span class="hint">Answer: <b>${q.o[0]}</b>. ${q.e}</span></li>`).join("")}</ol>`:"<p>Every question right.</p>"}<div class="row" style="margin-top:1rem">${missed.length?'<button class="primary rm">Retry the ones I missed</button>':""}<button class="ra">Restart all</button></div>`;
+    const rm=el.querySelector(".rm");if(rm)rm.onclick=()=>start(missed);el.querySelector(".ra").onclick=()=>start(qs)}
+  start(qs)}
+makeQuiz($("enzQuiz"),ENZQ,"drx-best-enz");
+
+const Q=(q,o,e)=>({q,o,e});
+const KNOW=[
+Q("What is the difference between digestion and absorption?",["Digestion breaks food down; absorption moves the small molecules into blood or lymph","They are the same process","Absorption happens in the mouth","Digestion only happens in the stomach"],"Digestion first, absorption after."),
+Q("Which food does the mouth chemically digest?",["Starch only","Protein only","Fat only","All foods"],"Salivary amylase acts on starch; everything is chewed mechanically."),
+Q("What is the product of salivary amylase?",["Maltose","Glucose","Peptides","Glycerol"],"starch + H₂O → maltose."),
+Q("During swallowing, what covers the glottis?",["Epiglottis","Soft palate","Uvula","Cardiac sphincter"],"The soft palate closes the nasopharynx."),
+Q("In peristalsis, which muscle squeezes behind the bolus?",["Circular muscle","Longitudinal muscle","Skeletal muscle","Cardiac muscle"],"Longitudinal muscle shortens the tube ahead."),
+Q("What are the three main ingredients of gastric juice?",["Pepsinogen/pepsin, HCl, mucus","Bile, lipase, amylase","Bicarbonate, trypsin, nuclease","Saliva, mucus, water"],"Made by the gastric glands."),
+Q("What converts pepsinogen into pepsin?",["HCl","Bile","Sodium bicarbonate","Secretin"],"Pepsin then digests protein to peptides."),
+Q("What separates the stomach from the duodenum?",["Pyloric sphincter","Cardiac sphincter","Epiglottis","Ileocecal valve"],"The cardiac sphincter is at the top of the stomach."),
+Q("Where does most digestion take place?",["Small intestine","Stomach","Mouth","Large intestine"],"Mainly starting in the duodenum."),
+Q("What are the three parts of the small intestine, in order?",["Duodenum, jejunum, ileum","Ileum, jejunum, duodenum","Cecum, colon, rectum","Jejunum, duodenum, ileum"],"Duodenum is first (~25 cm)."),
+Q("Which organ makes bile?",["Liver","Gallbladder","Pancreas","Duodenum"],"The gallbladder only stores it."),
+Q("Why is bile greenish?",["It contains pigments from broken-down hemoglobin","It contains chlorophyll from food","It contains lipase","It contains copper"],"Old red blood cells are broken down in the liver."),
+Q("What does sodium bicarbonate do in the duodenum?",["Neutralizes acidic chyme","Digests starch","Emulsifies fat","Activates pepsin"],"Makes the small intestine slightly basic."),
+Q("Trypsin is produced by the ___ and works in the ___.",["Pancreas; small intestine","Stomach; stomach","Liver; duodenum","Salivary glands; mouth"],"Protein → peptides."),
+Q("Which enzyme turns peptides into amino acids?",["Peptidases","Pepsin","Trypsin","Maltase"],"Pepsin and trypsin stop at peptides."),
+Q("Lipase digests fat into:",["Glycerol and fatty acids","Amino acids","Maltose","Nucleotides"],"Bile first emulsifies the fat."),
+Q("Which hormone makes the gallbladder release bile?",["CCK","Gastrin","Secretin","Insulin"],"CCK also triggers pancreatic enzymes."),
+Q("Which hormone makes the pancreas release sodium bicarbonate?",["Secretin","CCK","Gastrin","GIP"],"Released when acidic chyme enters the duodenum."),
+Q("Where is gastrin made?",["Stomach","Duodenum","Pancreas","Liver"],"It tells the gastric glands to release gastric juice."),
+Q("Fats are absorbed into the ___ of a villus.",["Lacteal","Blood capillary","Microvilli","Goblet cell"],"Sugars and amino acids go into blood capillaries."),
+Q("Which is a main job of the large intestine?",["Absorbing water and salts","Digesting protein","Making bile","Producing insulin"],"Bacteria there also make vitamin K."),
+Q("Which part of respiration is gas exchange between blood and tissue fluid?",["Internal respiration","External respiration","Breathing","Cellular respiration"],"External = lungs; internal = tissues."),
+Q("During inspiration, the diaphragm:",["Contracts, flattens and moves down","Relaxes and domes up","Pushes air out","Stays still"],"This enlarges the chest."),
+Q("Why does air flow into the lungs?",["Lung pressure drops below air pressure","Lung pressure rises above air pressure","The trachea pumps it","The alveoli suck it in actively"],"Air moves from high to low pressure."),
+Q("Normal, quiet expiration is:",["Passive: muscles relax and lungs recoil","Active: diaphragm contracts","Caused by the phrenic nerve firing harder","Caused by the alveoli contracting"],"Forced expiration is active."),
+Q("Which nerve carries signals to the diaphragm?",["Phrenic nerve","Vagus nerve","Intercostal nerve","Optic nerve"],"Intercostal nerves go to the rib muscles."),
+Q("Vital capacity equals:",["TV + IRV + ERV","TV + RV","IRV + RV","TLC + RV"],"TLC = VC + RV."),
+Q("Which volume can never be exhaled?",["Residual volume","Tidal volume","Expiratory reserve volume","Vital capacity"],"It keeps the alveoli open."),
+Q("Tidal volume is:",["The air in one normal breath","The most air you can exhale","The air left after a full exhale","The air in the airways only"],"About 500 mL."),
+Q("Dead air space is:",["Air in the airways that never reaches the alveoli","Air left in the lungs after exhaling","Air in the stomach","Air in the pleural space"],"About 150 mL."),
+Q("How is most oxygen carried in the blood?",["As oxyhemoglobin in red blood cells","Dissolved in plasma","As bicarbonate","On white blood cells"],"About 98%."),
+Q("How is most CO₂ carried in the blood?",["As bicarbonate ions in plasma","As oxyhemoglobin","As carbon monoxide","As glucose"],"About 70%."),
+Q("Which enzyme speeds up CO₂ + H₂O → H₂CO₃ in red blood cells?",["Carbonic anhydrase","Lipase","Amylase","Pepsin"],"It works in both directions."),
+Q("Where is the respiratory center?",["Medulla oblongata","Cerebrum","Cerebellum","Lungs"],"In the brain stem."),
+Q("What is the main chemical trigger to breathe?",["Rising CO₂ and H⁺","Rising O₂","Falling CO₂","Rising glucose"],"Very low O₂ is a backup trigger."),
+Q("Which receptors sense blood chemistry in the arteries?",["Carotid and aortic bodies","Stretch receptors","Odor receptors","Taste buds"],"Also chemoreceptors in the medulla."),
+Q("What keeps alveoli from collapsing?",["Surfactant","Mucus","Bile","Cilia"],"A lipoprotein film."),
+Q("Why are alveoli good at gas exchange?",["Thin walls, huge surface area, capillary network, moist","Thick walls and few capillaries","They are lined with cilia","They are made of cartilage"],"Simple squamous epithelium."),
+Q("Which disease destroys alveolar walls and elasticity?",["Emphysema","Asthma","Laryngitis","Strep throat"],"Usually from smoking."),
+Q("Otitis media spreads from the throat through the:",["Auditory tubes","Trachea","Esophagus","Bronchi"],"They link the nasopharynx to the middle ear.")];
+
+const APPLY=[
+{s:"After his gallbladder is removed, a patient gets cramps after fatty meals.",q:"Why?",o:["Bile isn't stored and released in large amounts to emulsify fat","He can't make lipase","His stomach makes no acid","He has no amylase"],e:"The liver still makes bile, but it trickles out instead of arriving in a burst with the meal."},
+{s:"A patient's pancreatic duct is blocked.",q:"Which two problems follow in the duodenum?",o:["Chyme stays acidic, and starch, protein and fat aren't fully digested","Bile can't be made","Water isn't absorbed","Saliva stops"],e:"No bicarbonate and no amylase, trypsin, lipase or nuclease."},
+{s:"A lactose-intolerant student drinks milk and gets bloating and gas.",q:"Which enzyme is missing, and where should it work?",o:["Lactase; small intestine","Pepsin; stomach","Amylase; mouth","Lipase; large intestine"],e:"Undigested lactose is fermented by bacteria in the colon."},
+{s:"A person takes antacids that make the stomach much less acidic.",q:"Which digestion slows down the most?",o:["Protein digestion by pepsin","Starch digestion by salivary amylase","Fat digestion by lipase","Water absorption"],e:"Pepsinogen needs HCl to become pepsin, and pepsin works at pH 2."},
+{s:"A person's stomach lining develops an open sore.",q:"What is it, and what usually causes it?",o:["An ulcer; Helicobacter pylori","Heartburn; too much bile","Appendicitis; the cecum","Gallstones; the liver"],e:"The bacteria weaken the mucus layer."},
+{s:"After a large meal, someone feels burning behind the breastbone.",q:"Which structure didn't stay closed?",o:["The cardiac sphincter","The pyloric sphincter","The epiglottis","The anal sphincter"],e:"Stomach acid escaped into the esophagus: heartburn."},
+{s:"A patient with a disease that flattens the villi loses weight even while eating normally.",q:"Why?",o:["Less surface area means fewer nutrients are absorbed","The stomach stops making acid","The liver stops making bile","Saliva stops being made"],e:"Villi and microvilli give the huge absorptive surface."},
+{s:"A patient on strong antibiotics develops a vitamin K deficiency.",q:"Why?",o:["The antibiotics killed the large-intestine bacteria that make vitamin K","The liver stopped storing vitamins","The stomach stopped absorbing vitamins","The pancreas stopped making vitamins"],e:"Bacteria in the colon produce vitamin K."},
+{s:"A student holds his breath as long as he can, then gasps.",q:"What forced him to breathe?",o:["Rising CO₂/H⁺ detected by chemoreceptors","Running out of O₂ in the lungs completely","His diaphragm tiring","The stretch receptors"],e:"CO₂ buildup is the main trigger."},
+{s:"A runner's breathing becomes fast and deep during a race.",q:"What is the main cause?",o:["Working muscles make more CO₂, raising blood H⁺","Her lungs grow larger","Her blood has too much O₂","Her phrenic nerve is cut"],e:"The respiratory center responds by speeding up breathing (negative feedback)."},
+{s:"A man is stabbed in the chest and one lung collapses.",q:"What happened?",o:["Air entered the pleural space (pneumothorax), breaking the seal that holds the lung to the chest wall","His diaphragm stopped","His trachea collapsed","His alveoli filled with fluid"],e:"Pressure between the pleural layers must stay low."},
+{s:"A family sleeps in a house with a faulty furnace and wakes confused and dizzy, though they were breathing normally.",q:"Which process failed?",o:["Oxygen transport: carbon monoxide bound their hemoglobin","Breathing","Cellular respiration only","Peristalsis"],e:"CO blocks hemoglobin from carrying O₂."},
+{s:"A long-time smoker has trouble breathing OUT; tests show a large residual volume and a small vital capacity.",q:"Which condition fits best?",o:["Emphysema","Pulmonary fibrosis","Strep throat","Otitis media"],e:"Destroyed, inelastic alveoli trap air."},
+{s:"A miner who worked years in coal dust has stiff lungs that can't expand fully.",q:"Which condition and which lung volume?",o:["Pulmonary fibrosis; vital capacity decreases","Asthma; tidal volume increases","Pneumonia; residual volume decreases","Laryngitis; vital capacity increases"],e:"Fibrous tissue makes the lungs stiff."},
+{s:"During an allergy attack a child wheezes; an inhaler helps within minutes.",q:"What is happening in her airways?",o:["Bronchioles constrict and fill with mucus (asthma); the inhaler relaxes them","Alveoli are breaking down","The trachea rings collapse","The epiglottis is stuck"],e:"Asthma is reversible bronchiole constriction."},
+{s:"A patient with pneumonia has normal breathing movements but low blood oxygen.",q:"Which type of respiration is affected?",o:["External respiration","Breathing","Cellular respiration","Internal respiration only"],e:"Fluid in the alveoli blocks gas exchange with the blood."},
+{s:"A premature baby struggles to keep its alveoli open.",q:"What is it probably missing?",o:["Surfactant","Hemoglobin","Cilia","Bile"],e:"Surfactant lowers surface tension so alveoli don't collapse."},
+{s:"A child with a cold develops a painful middle-ear infection.",q:"How did the infection get there?",o:["Through the auditory tube from the nasopharynx","Through the trachea","Through the blood only","Through the esophagus"],e:"This is otitis media."},
+{s:"A patient's blood becomes too acidic because she can't exhale CO₂ well.",q:"Which reaction is building up H⁺?",o:["CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻","HbO₂ → Hb + O₂","Starch → maltose","Fat → glycerol + fatty acids"],e:"Extra CO₂ makes extra carbonic acid."},
+{s:"An injury damages the medulla oblongata.",q:"Why is this life-threatening?",o:["The respiratory center there controls automatic breathing","It makes bile","It stores air","It digests food"],e:"Without it, breathing stops."},
+{s:"Someone breathes very shallowly: 150 mL per breath.",q:"Why does almost no fresh air reach the alveoli?",o:["About 150 mL is dead air space in the airways","Tidal volume is always 0","Residual volume blocks it","The diaphragm is moving the wrong way"],e:"Shallow breaths just move air back and forth in the airways."},
+{s:"A person eats bread and chews it for a long time.",q:"Why does it start to taste sweet?",o:["Salivary amylase breaks starch into maltose","Pepsin makes sugar","Bile sweetens it","Lipase makes glucose"],e:"Starch digestion begins in the mouth."}];
+makeQuiz($("kQuiz"),KNOW,"drx-best-k");makeQuiz($("aQuiz"),APPLY,"drx-best-a");
+
+/* ---------- MIX-UPS ---------- */
+const MIX=[["Makes bile","Liver","Gallbladder"],["Stores bile","Gallbladder","Liver"],["Top of the stomach","Cardiac sphincter","Pyloric sphincter"],["Bottom of the stomach","Pyloric sphincter","Cardiac sphincter"],
+["Protein → peptides in the stomach","Pepsin","Trypsin"],["Protein → peptides in the small intestine","Trypsin","Pepsin"],["Peptides → amino acids","Peptidases","Pepsin"],["Maltose → glucose","Maltase","Amylase"],
+["Triggers bicarbonate","Secretin","CCK"],["Triggers bile and enzymes","CCK","Secretin"],["Made in the stomach","Gastrin","Secretin"],["Absorbs fats","Lacteal","Blood capillary"],
+["Chewing","Mechanical digestion","Chemical digestion"],["Enzymes breaking bonds","Chemical digestion","Mechanical digestion"],["Food ball in the mouth","Bolus","Chyme"],["Acidic liquid leaving the stomach","Chyme","Bolus"],
+["Air ↔ blood","External respiration","Internal respiration"],["Blood ↔ tissue fluid","Internal respiration","External respiration"],["Active","Inspiration","Normal expiration"],["Diaphragm moves down","Inspiration","Expiration"],
+["One normal breath","Tidal volume","Vital capacity"],["TV + IRV + ERV","Vital capacity","Total lung capacity"],["Never exhaled","Residual volume","Expiratory reserve volume"],
+["Most O₂ travels as","Oxyhemoglobin","Bicarbonate"],["Most CO₂ travels as","Bicarbonate","Oxyhemoglobin"],["Main breathing trigger","Rising CO₂","Falling O₂"],["Respiratory center","Medulla oblongata","Cerebrum"],
+["Alveolar walls destroyed","Emphysema","Asthma"],["Bronchioles constrict","Asthma","Emphysema"],["Alveoli fill with fluid","Pneumonia","Pneumothorax"],["Lung collapses","Pneumothorax","Pneumonia"]];
+let mO,mi,mS,mM;function mixStart(){mO=shuffle(MIX);mi=0;mS=0;mM=[];mixShow()}
+function mixShow(){const box=$("mixBox");if(mi>=mO.length){box.innerHTML=`<h2>${mS} / ${mO.length}</h2>${mM.length?`<p style="margin:.6rem 0 .3rem"><b>Mixed up:</b></p><ul class="missed">${mM.map(m=>`<li>${m[0]}: <b>${m[1]}</b>, not ${m[2]}</li>`).join("")}</ul>`:"<p>No mix-ups.</p>"}<div class="row" style="margin-top:1rem"><button class="primary" id="mixAgain">Go again</button></div>`;$("mixAgain").onclick=mixStart;return}
+  const [clue,a,b]=mO[mi];box.innerHTML=`<div class="qnum">${mi+1} of ${mO.length} · Score ${mS}</div><p class="big">${clue}</p><div class="pair"></div><div class="fb"></div>`;const pair=box.querySelector(".pair");
+  shuffle([a,b]).forEach(t=>{const btn=document.createElement("button");btn.className="opt";btn.style.textAlign="center";btn.style.fontWeight="700";btn.textContent=t;btn.onclick=()=>{pair.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add("right")});if(t===a)mS++;else{btn.classList.add("wrong");mM.push(mO[mi])}
+    box.querySelector(".fb").innerHTML=`<div class="row" style="margin-top:.9rem"><button class="primary" id="mixNext">Next</button></div>`;$("mixNext").onclick=()=>{mi++;mixShow()};$("mixNext").focus()};pair.append(btn)})}
+mixStart();
+
+/* ---------- ROUTING ---------- */
+const VIEWS=["exam","digestive","enzymes","breathing","gases","conditions","guide","cards","knowledge","apply","mixups"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"exam";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+</script>
+
+</body></html>
