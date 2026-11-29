@@ -93,6 +93,11 @@ th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .big{font-size:1.15rem;font-weight:700;margin:0 0 .8rem}
 .info .nm{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.hl{outline:3px solid var(--dig);outline-offset:4px;border-radius:6px;background:var(--dig-soft)}
+tr.hl{outline:none;background:none} tr.hl>td{background:var(--dig-soft)} tr.hl>td:first-child{box-shadow:inset 5px 0 0 var(--dig)}
+@media (prefers-reduced-motion:no-preference){.hl{animation:hlp .9s ease 3}@keyframes hlp{50%{outline-color:transparent}}}
+.srcbtn{font-size:.88rem;padding:.45rem .8rem;color:var(--dig);border-color:var(--dig)}
+.backbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .info dt{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700} .info dd{margin:0 0 .3rem} .info dl{margin:.3rem 0 0}
 /* svg */
 .sk{fill:var(--skin)} .t1{fill:var(--ink);font:700 13px var(--body)} .t2{fill:var(--muted);font:12px var(--body)}
@@ -403,13 +408,14 @@ th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
   <div class="row"><button id="dirBtn" class="chip" aria-pressed="false">Show answer side first</button><span class="stat" id="cardStat"></span></div>
   <div class="meter" aria-hidden="true"><i id="cardMeter"></i></div>
   <button class="card" id="card" aria-live="polite"></button>
-  <div class="row"><button id="againBtn">Again</button><button id="gotBtn" class="primary">Got it</button><button id="resetCards" style="margin-left:auto">Reset progress</button></div>
+  <div class="row"><button id="againBtn">Again</button><button id="gotBtn" class="primary">Got it</button><button id="cardSrc" class="srcbtn" hidden>Show me where this is →</button><button id="resetCards" style="margin-left:auto">Reset progress</button></div>
 </section>
 <section id="v-knowledge" hidden><div><h2>Knowledge quiz</h2><p class="hint">Both units. Read every explanation.</p></div><div class="panel" id="kQuiz"></div></section>
 <section id="v-apply" hidden><div><h2>Application quiz</h2><p class="hint">Critical-thinking scenarios like the test's last outline item.</p></div><div class="panel" id="aQuiz"></div></section>
 <section id="v-mixups" hidden><div><h2>Mix-ups</h2><p class="hint">Pairs students confuse on tests.</p></div><div class="panel" id="mixBox"></div></section>
 </main>
 </div>
+<button id="backBtn" class="backbtn" hidden>← Back to where I was</button>
 
 <script>
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -454,7 +460,7 @@ function dgClear(){dg.classList.remove("focus");dg.querySelectorAll(".on").forEa
 dg.querySelectorAll("[data-k]").forEach(e=>e.addEventListener("click",()=>dgShow(e.dataset.k)));
 $("hideBtn").onclick=e=>{hideMode=!hideMode;e.currentTarget.setAttribute("aria-pressed",hideMode);dg.querySelectorAll(".lbl text").forEach(t=>t.textContent=hideMode?"?":t.dataset.name);dgClear()};
 $("clearBtn").onclick=dgClear;dgClear();
-$("organTable").innerHTML=["mouth","salivary","pharynx","esophagus","stomach","liver","gallbladder","pancreas","small","large"].map(k=>`<tr><td><b>${ORG[k][0]}</b></td><td>${ORG[k][1]}</td></tr>`).join("");
+$("organTable").innerHTML=["mouth","salivary","pharynx","esophagus","cardiac","stomach","pyloric","liver","gallbladder","pancreas","duodenum","small","large","cecum","appendix","rectum","anus"].map(k=>`<tr><td><b>${ORG[k][0]}</b></td><td>${ORG[k][1]}</td></tr>`).join("");
 
 /* food journey */
 const STEPS=[
@@ -635,6 +641,7 @@ function buildDeck(){deck=shuffle(CARDS.filter(c=>(topic==="All"||c.t===topic)&&
 function drawCard(){const pool=CARDS.filter(c=>topic==="All"||c.t===topic),done=pool.filter(c=>mastered.has(c.n)).length;$("cardStat").textContent=`${done} of ${pool.length} mastered`;$("cardMeter").style.width=(pool.length?done/pool.length*100:0)+"%";const card=$("card");
   if(!deck.length){card.innerHTML=`<span class="ctag">${topic}</span><span class="front">All cards mastered.</span><span class="flipnote">Pick another topic or reset.</span>`;return}
   const c=deck[idx%deck.length];card.innerHTML=!flipped?`<span class="ctag">${c.t}</span><span class="front">${reverse?c.f:c.n}</span><span class="flipnote">Tap to flip</span>`:`<span class="ctag">${c.t}</span><dl><dt>Term</dt><dd><b>${c.n}</b></dd><dt>Answer</dt><dd>${c.f}</dd>${c.x?`<dt>Remember</dt><dd>${c.x}</dd>`:""}</dl>`}
+const _dc=drawCard;drawCard=function(){_dc();const c=deck.length?deck[idx%deck.length]:null,r=c&&flipped?refOf({q:c.n,o:[c.f],e:c.x}):null;$("cardSrc").hidden=!r;$("cardSrc").onclick=()=>goTo(r)};
 $("card").onclick=()=>{flipped=!flipped;drawCard()};
 $("gotBtn").onclick=()=>{if(!deck.length)return;mastered.add(deck[idx%deck.length].n);store.set("drx-mastered",[...mastered]);deck.splice(idx%deck.length,1);flipped=false;drawCard()};
 $("againBtn").onclick=()=>{if(!deck.length)return;idx++;flipped=false;drawCard()};
@@ -650,10 +657,13 @@ function makeQuiz(el,qs,key){let order,i,score,missed;
     el.innerHTML=`<div class="qnum">Question ${i+1} of ${order.length} · Score ${score}</div>${q.s?`<p class="scenario">${q.s}</p>`:""}<p class="qtext">${q.q}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
     const box=el.querySelector(".opts");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;b.onclick=()=>answer(b,o,opts,q);box.append(b)})}
   function answer(btn,o,opts,q){el.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(opts[k].ok)b.classList.add("right")});if(o.ok)score++;else{btn.classList.add("wrong");missed.push(q)}
-    el.querySelector(".fb").innerHTML=`<div class="explain ${o.ok?"":"miss"}"><b>${o.ok?"Correct.":"Not quite. Answer: "+q.o[0]}</b>${q.e}</div><div class="row" style="margin-top:.9rem"><button class="primary nx">${i+1<order.length?"Next question":"See results"}</button></div>`;
+    const r=refOf(q);
+    el.querySelector(".fb").innerHTML=`<div class="explain ${o.ok?"":"miss"}"><b>${o.ok?"Correct.":"Not quite. Answer: "+q.o[0]}</b>${q.e}</div><div class="row" style="margin-top:.9rem"><button class="primary nx">${i+1<order.length?"Next question":"See results"}</button>${r?'<button class="srcbtn">Show me where this is →</button>':''}</div>`;
+    const sb=el.querySelector(".fb .srcbtn");if(sb)sb.onclick=()=>goTo(r);
     const nx=el.querySelector(".nx");nx.onclick=()=>{i++;show()};nx.focus()}
   function finish(){const best=store.get(key,0);if(score>best)store.set(key,score);
-    el.innerHTML=`<h2>${score} / ${order.length}</h2><p class="hint">Best: ${Math.max(score,best)} / ${qs.length}</p>${missed.length?`<p style="margin:.8rem 0 0"><b>Review these:</b></p><ol class="missed">${missed.map(q=>`<li>${q.q}<br><span class="hint">Answer: <b>${q.o[0]}</b>. ${q.e}</span></li>`).join("")}</ol>`:"<p>Every question right.</p>"}<div class="row" style="margin-top:1rem">${missed.length?'<button class="primary rm">Retry the ones I missed</button>':""}<button class="ra">Restart all</button></div>`;
+    el.innerHTML=`<h2>${score} / ${order.length}</h2><p class="hint">Best: ${Math.max(score,best)} / ${qs.length}</p>${missed.length?`<p style="margin:.8rem 0 0"><b>Review these:</b></p><ol class="missed">${missed.map((q,j)=>`<li>${q.q}<br><span class="hint">Answer: <b>${q.o[0]}</b>. ${q.e}</span>${refOf(q)?`<br><button class="srcbtn" data-j="${j}" style="margin-top:.3rem">Show me where this is →</button>`:""}</li>`).join("")}</ol>`:"<p>Every question right.</p>"}<div class="row" style="margin-top:1rem">${missed.length?'<button class="primary rm">Retry the ones I missed</button>':""}<button class="ra">Restart all</button></div>`;
+    el.querySelectorAll(".srcbtn[data-j]").forEach(b=>b.onclick=()=>goTo(refOf(missed[+b.dataset.j])));
     const rm=el.querySelector(".rm");if(rm)rm.onclick=()=>start(missed);el.querySelector(".ra").onclick=()=>start(qs)}
   start(qs)}
 makeQuiz($("enzQuiz"),ENZQ,"drx-best-enz");
@@ -739,8 +749,37 @@ let mO,mi,mS,mM;function mixStart(){mO=shuffle(MIX);mi=0;mS=0;mM=[];mixShow()}
 function mixShow(){const box=$("mixBox");if(mi>=mO.length){box.innerHTML=`<h2>${mS} / ${mO.length}</h2>${mM.length?`<p style="margin:.6rem 0 .3rem"><b>Mixed up:</b></p><ul class="missed">${mM.map(m=>`<li>${m[0]}: <b>${m[1]}</b>, not ${m[2]}</li>`).join("")}</ul>`:"<p>No mix-ups.</p>"}<div class="row" style="margin-top:1rem"><button class="primary" id="mixAgain">Go again</button></div>`;$("mixAgain").onclick=mixStart;return}
   const [clue,a,b]=mO[mi];box.innerHTML=`<div class="qnum">${mi+1} of ${mO.length} · Score ${mS}</div><p class="big">${clue}</p><div class="pair"></div><div class="fb"></div>`;const pair=box.querySelector(".pair");
   shuffle([a,b]).forEach(t=>{const btn=document.createElement("button");btn.className="opt";btn.style.textAlign="center";btn.style.fontWeight="700";btn.textContent=t;btn.onclick=()=>{pair.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add("right")});if(t===a)mS++;else{btn.classList.add("wrong");mM.push(mO[mi])}
-    box.querySelector(".fb").innerHTML=`<div class="row" style="margin-top:.9rem"><button class="primary" id="mixNext">Next</button></div>`;$("mixNext").onclick=()=>{mi++;mixShow()};$("mixNext").focus()};pair.append(btn)})}
+    const r=refOf({q:clue,o:[a],e:""});
+    box.querySelector(".fb").innerHTML=`<div class="row" style="margin-top:.9rem"><button class="primary" id="mixNext">Next</button>${r?'<button class="srcbtn" id="mixSrc">Show me where this is →</button>':''}</div>`;if(r)$("mixSrc").onclick=()=>goTo(r);$("mixNext").onclick=()=>{mi++;mixShow()};$("mixNext").focus()};pair.append(btn)})}
 mixStart();
+
+/* ---------- ANSWER LOCATOR ---------- */
+const R=[
+[/^ ?gallbladder/,"digestive","Gallbladder"],[/gallbladder is removed/,"digestive","Gallbladder"],[/^ ?pancreas/,"digestive","Pancreas"],[/duct is blocked/,"digestive","Pancreas"],[/^ ?duodenum/,"digestive","Duodenum"],[/^ ?stomach functions/,"digestive","Stomach"],[/^ ?small intestine|^ ?villi|^ ?lacteal/,"digestive","Small intestine"],[/^ ?pyloric|separates the stomach from the duodenum/,"digestive","Pyloric sphincter"],[/^ ?bile /,"enzymes","Bile is not an enzyme"],[/^ ?pepsin /,"enzymes","Pepsin"],[/^ ?salivary amylase/,"enzymes","Salivary amylase"],[/^ ?digestion /,"guide","Question 1"],[/^ ?path of air/,"breathing","Parts and functions"],[/^ ?inspiration |^ ?phrenic/,"breathing","Inspiration is active"],[/^ ?expiration /,"breathing","Normal expiration is passive"],[/^ ?chemoreceptors/,"gases","Chemoreceptors"],
+[/emphysema/,"conditions","Emphysema"],[/asthma|wheez|inhaler/,"conditions","Asthma"],[/pneumonia/,"conditions","Pneumonia"],[/fibrosis|coal|asbestos|miner/,"conditions","Pulmonary fibrosis"],[/tuberculosis/,"conditions","Tuberculosis"],[/chronic bronchitis/,"conditions","Chronic bronchitis"],[/otitis|middle-ear|middle ear/,"conditions","Otitis media"],[/pneumothorax|stab|lung collapses/,"conditions","Pneumothorax"],[/carbon monoxide|furnace/,"conditions","Carbon monoxide"],[/strep/,"conditions","Strep throat"],[/sinusitis/,"conditions","Sinusitis"],[/laryngitis/,"conditions","Laryngitis"],[/choking/,"conditions","Choking"],
+[/surfactant|premature/,"breathing","Moist lining"],
+[/carbonic|h₂co₃|hco₃|bicarbonate ion|most co₂|co₂ travels|too acidic/,"gases","At the tissues"],[/oxyhemoglobin|most oxygen|o₂ travels/,"gases","Oxygen"],
+[/dead air|150 ml/,"breathing","Dead air space"],[/vital capacity|tv \+ irv/,"breathing","Vital capacity"],[/residual/,"breathing","Residual volume"],[/tidal|normal breath/,"breathing","Tidal volume"],[/inspiratory reserve/,"breathing","Inspiratory reserve"],[/expiratory reserve/,"breathing","Expiratory reserve"],[/total lung/,"breathing","Total lung capacity"],
+[/stretch receptor/,"gases","Stretch receptors"],[/carotid|aortic/,"gases","Carotid bodies"],[/main .*trigger|breathing trigger|respiratory center|medulla|hold.*breath|holds his breath|runner|exercise|chemoreceptor/,"gases","Control of breathing"],
+[/lactase|lactose/,"enzymes","Lactase"],[/pairs of salivary|salivary gland/,"digestive","Salivary glands"],[/salivary amylase|saliva|taste sweet/,"enzymes","Salivary amylase"],[/pancreatic amylase/,"enzymes","Pancreatic amylase"],[/maltase|maltose → glucose/,"enzymes","Maltase"],[/nucleosidase/,"enzymes","Nucleosidases"],[/nuclease|dna/,"enzymes","Nuclease"],[/peptidase|peptides → amino/,"enzymes","Peptidases"],[/trypsin/,"enzymes","Trypsin"],[/gastrin/,"enzymes","Gastrin"],[/secretin/,"enzymes","Secretin"],[/\bcck\b|cholecystokinin/,"enzymes","CCK"],[/\bgip\b/,"enzymes","GIP"],
+[/makes bile|greenish/,"digestive","Liver"],[/gallbladder|stores bile/,"digestive","Gallbladder"],[/lipase|glycerol/,"enzymes","Lipase"],[/not an enzyme|emulsif/,"enzymes","Bile is not an enzyme"],[/hydrolytic/,"guide","Question 4"],
+[/ulcer|helicobacter|h\. ?pylori|digest itself/,"guide","Question 12"],[/gastric juice|gastric gland/,"guide","Question 10"],[/pepsin|hcl|antacid/,"enzymes","Pepsin"],[/heartburn|cardiac sphincter|burning behind|top of the stomach/,"digestive","Cardiac"],[/pyloric|bottom of the stomach/,"digestive","Pyloric sphincter"],[/peristalsis|circular muscle|longitudinal/,"guide","Question 8"],[/swallow|epiglottis|soft palate|glottis/,"guide","Question 7"],[/mechanical|chemical digestion|absorption|chewing/,"guide","Question 1"],
+[/vitamin k|large intestine|colon|water and salts/,"digestive","Large intestine"],[/appendix/,"digestive","Appendix"],[/majority of digestion|most digestion/,"digestive","Small intestine"],[/jejunum|ileum|villi|villus|lacteal|absorb/,"digestive","Small intestine"],[/bicarbonate|pancrea/,"digestive","Pancreas"],[/duodenum/,"digestive","Duodenum"],[/chyme|bolus|stomach/,"digestive","Stomach"],
+[/pleura/,"breathing","Pleura"],[/air flow|flow into|high pressure|low pressure|pressure/,"breathing","Air moves"],[/phrenic/,"breathing","Inspiration is active"],[/passive|quiet expiration|normal expiration|recoil/,"breathing","Normal expiration is passive"],[/forced/,"breathing","Forced expiration"],[/expiration|exhale/,"breathing","Normal expiration is passive"],[/diaphragm|inspiration|breathing in/,"breathing","Inspiration is active"],
+[/internal respiration|external respiration|tissue fluid|types? of respiration|air ↔ blood/,"breathing","Types of respiration"],[/alveol/,"breathing","Functions of the alveoli"],[/larynx|trachea|pharynx|path of air/,"breathing","Parts and functions"],[/mouth|chew|starch/,"digestive","Mouth"]];
+function refOf(q){const t=[q.s||"",q.q||"",(q.o||[])[0]||"",q.e||""].join(" ").toLowerCase();for(const [re,v,x] of R)if(re.test(t))return [v,x];return null}
+function findTarget(v,x){const root=$("v-"+v),t=x.toLowerCase();
+  for(const el of root.querySelectorAll("details,tr,li,p.callout,h2,h3")){let k;
+    if(el.matches("details")){k=(el.querySelector(".tag")||{}).textContent||"";if(k.trim().toLowerCase()===t)return el;continue}
+    k=el.matches("h2,h3")?el.textContent:((el.querySelector("b")||{}).textContent||"");if(k.trim().toLowerCase().startsWith(t))return el}return null}
+let backHash=null,backY=0;
+function goTo(r){if(!r)return;backHash=location.hash||"#exam";backY=window.scrollY;location.hash=r[0];
+  setTimeout(()=>{document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));let el=findTarget(r[0],r[1]);if(!el)return;let marks=[el];
+    if(el.matches("details"))el.open=true;
+    if(el.matches("h2")){el=el.closest(".panel");marks=[el]}
+    else if(el.matches("h3")){marks=[el];let s=el.nextElementSibling;for(let k=0;k<2&&s&&!s.matches("h3");k++,s=s.nextElementSibling)marks.push(s)}
+    marks.forEach(m=>m.classList.add("hl"));el.scrollIntoView({behavior:"smooth",block:"center"});$("backBtn").hidden=false},80)}
+$("backBtn").onclick=()=>{const h=backHash,y=backY;$("backBtn").hidden=true;document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));if(h&&h!==location.hash){location.hash=h;setTimeout(()=>window.scrollTo(0,y),80)}else window.scrollTo(0,y)};
 
 /* ---------- ROUTING ---------- */
 const VIEWS=["exam","digestive","enzymes","breathing","gases","conditions","guide","cards","knowledge","apply","mixups"];
