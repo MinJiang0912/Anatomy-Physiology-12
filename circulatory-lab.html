@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circulatory System Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: clear, encouraging study coach. IDEA: an anatomy lab bench of moving vessel models.
+   PICTURE: a full-body vessel map plus working models (capillary bed, valves, coronary bypass).
+   COLOUR/TYPE: artery red + vein blue on warm white; Outfit headings, Atkinson Hyperlegible body.
+   LAYOUT: one 860px study column, sticky mode tabs, one model per panel. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f7f4f1,#16110f);--surface:light-dark(#ffffff,#211a17);--ink:light-dark(#22191a,#f1e9e5);--muted:light-dark(#6a5d5a,#b3a6a1);--line:light-dark(#e6ddd8,#3a302c);
+ --art:light-dark(#b8322a,#f07a6e);--art-soft:light-dark(#f9e1de,#46211d);--ven:light-dark(#2f5ea8,#8fb4ee);--ven-soft:light-dark(#e2ebf8,#1d2a40);
+ --good:light-dark(#1f7a4d,#6fd39c);--good-soft:light-dark(#e1f2e8,#173326);--bad:light-dark(#b3261e,#f2948c);--bad-soft:light-dark(#fbe5e3,#3a1e1c);
+ --skin:light-dark(#f1e3d8,#3a2f29);--tis:light-dark(#e7a39d,#8a4a4c);--tisd:light-dark(#a8474e,#e7a3a6);--liver:light-dark(#9a5a3c,#8a5a43);--gut:light-dark(#efc9b8,#6d4a40);--wall:light-dark(#e8d3b5,#6a5843);--plaque:light-dark(#e6c34a,#c9a83a);--dead:light-dark(#6b5b55,#4a3f3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding:0 max(16px,env(safe-area-inset-right)) 4rem max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4rem}
+h1{font-size:clamp(32px,6vw,46px);font-weight:700}h2{font-size:22px;font-weight:600}h3{font-size:17px;font-weight:600;margin-top:1rem}
+.wrap{max-width:860px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<style>
+header{padding:2rem 0 1rem}.lede{color:var(--muted);margin:0;max-width:62ch}
+.eyebrow{font-size:14px;color:var(--muted);margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:15px;padding:.5rem .85rem;border-radius:999px;border:1px solid transparent;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--surface);border-color:var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--ven);outline-offset:2px}
+section{display:grid;gap:1rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.panel p{margin:.35rem 0;max-width:68ch}.panel ul,.panel ol{margin:.35rem 0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hint{color:var(--muted);font-size:15px;margin:0}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.55rem .9rem;min-height:44px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fig svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700}
+.info{background:var(--bg);border-radius:12px;padding:.8rem 1rem;margin-top:.8rem;min-height:4.5rem}
+.info b.nm{font-family:Outfit,sans-serif;font-size:19px;display:block;margin-bottom:.2rem}
+.callout{border-left:4px solid var(--art);background:var(--art-soft);padding:.6rem .8rem;margin:.6rem 0}
+.callout.v{border-color:var(--ven);background:var(--ven-soft)}
+.t1{fill:var(--ink);font:700 13px "Atkinson Hyperlegible",sans-serif}.t2{fill:var(--muted);font:12px "Atkinson Hyperlegible",sans-serif}
+.ln{stroke:var(--muted);stroke-width:1;fill:none}
+.sk{fill:var(--skin);stroke:var(--muted);stroke-width:1}
+.art{stroke:var(--art);fill:none;stroke-linecap:round;stroke-linejoin:round}.ven{stroke:var(--ven);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.part,.lbl,.ly{cursor:pointer;transition:opacity .25s}
+.map.focus .part:not(.on){opacity:.22}.map.focus .lbl:not(.on){opacity:.35}
+.lbl.on text{fill:var(--art)}.lbl.on line{stroke:var(--art);stroke-width:2}
+.hl{outline:3px solid var(--art);outline-offset:4px;border-radius:8px;background:var(--art-soft)}
+tr.hl{outline:none}tr.hl>td{background:var(--art-soft)}tr.hl>td:first-child{box-shadow:inset 5px 0 0 var(--art)}
+.srcbtn{font-size:15px;color:var(--art);border-color:var(--art)}
+.backbtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (max-width:600px){table{font-size:13px}}
+</style>
+<header>
+  <p class="eyebrow">Anatomy &amp; Physiology 12 · Circulatory system, part 2: blood vessels</p>
+  <h1>Circulatory System Lab</h1>
+  <p class="lede">Working models of every vessel in Zach's notes, a full-body vessel map to label, and a practice exam with answers you can check.</p>
+</header>
+<nav aria-label="Study modes"><div class="tabs">
+  <a href="#diagrams">Diagrams</a><a href="#notes">Notes</a><a href="#exam">Practice exam</a><a href="#cards">Flashcards</a><a href="#mixups">Mix-ups</a>
+</div></nav>
+
+<main>
+<!-- ================= DIAGRAMS ================= -->
+<style>
+.bed .capd{transition:opacity .4s}.bed.shut .capd{opacity:0}.bed.shut .capv{opacity:.25}.bed .capv{transition:opacity .4s}
+.bed .ring{transition:fill .3s}.bed.shut .ring{fill:var(--ink)}
+.vv .flap{transition:transform .5s ease;transform-box:view-box}
+.vv.sq .up .fl{transform:rotate(-42deg)}.vv.sq .up .fr{transform:rotate(42deg)}
+.vv:not(.sq) .lo .fl{transform:rotate(-42deg)}.vv:not(.sq) .lo .fr{transform:rotate(42deg)}
+.vv .mus{transition:transform .5s ease;transform-box:fill-box;transform-origin:center}
+.vv.sq .mus{transform:scaleX(1.25)}
+.vv .push,.vv .stop{transition:opacity .4s}.vv .push{opacity:0}.vv.sq .push{opacity:1}.vv.sq .stop{opacity:0}
+.cor .deadz{transition:fill .6s}.cor.block .deadz{fill:var(--dead)}.cor.block.by .deadz{fill:var(--tis)}
+.cor .after{transition:stroke .6s}.cor.block .after{stroke:var(--dead)}.cor.block.by .after{stroke:var(--art)}
+.cor .plq,.cor .graft{transition:opacity .5s;opacity:0}.cor.block .plq{opacity:1}.cor.by .graft{opacity:1}
+.meter{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--art);transition:width .3s}
+input[type=range]{width:100%;min-height:44px}
+#hs .hk{cursor:pointer}#hs .hk text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#hs .hk.on text{fill:var(--art)}#hs .hk.on line{stroke:var(--art);stroke-width:2}
+#hs .ch text{fill:var(--ink);font:700 13px "Atkinson Hyperlegible",sans-serif;paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.tl{position:relative;display:grid;grid-template-columns:15fr 30fr 40fr;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:13px;font-weight:700}
+.tl span{padding:.45rem .5rem;line-height:1.2}.tl .a{background:var(--ven-soft)}.tl .b{background:var(--art-soft)}.tl .c{background:var(--bg)}
+.tl i{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);left:0}
+.hstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:.7rem}
+.hstat div{background:var(--bg);border-radius:10px;padding:.45rem .7rem;font-size:14px}.hstat b{display:block;font-size:12px;color:var(--muted)}
+.hstat .open{color:var(--good)}.hstat .shut{color:var(--bad)}
+</style>
+<section id="v-diagrams">
+  <div class="panel" id="d-heart">
+    <h2>The heartbeat: chambers, valves and blood filling</h2>
+    <p class="hint">From textbook pp. 242–244. Front view, so the heart's <b>right</b> side is on <b>your left</b>. Blue = O₂-poor, red = O₂-rich. Watch the chambers fill and empty, the valves flip, and the yellow electrical signal spread from the SA node.</p>
+    <div class="row" style="margin:.6rem 0"><button id="hPlay" class="primary">Pause</button>
+      <button data-sp="1" aria-pressed="false">Real speed (70 bpm)</button><button data-sp="4" aria-pressed="true">Slow ×4</button><button data-sp="10" aria-pressed="false">Super slow ×10</button>
+      <button id="hStep">Next stage →</button><button id="hSnd" aria-pressed="false">Sound: off</button><button id="hHide" aria-pressed="false">Quiz: hide labels</button></div>
+    <div class="tl" aria-hidden="true"><span class="a">Atria contract<br>0.15 s</span><span class="b">Ventricles contract · 0.30 s</span><span class="c">Everything relaxes · 0.40 s</span><i id="hPH"></i></div>
+    <div class="fig scroll" style="margin-top:.6rem"><svg id="hs" viewBox="0 0 700 610" role="img" aria-label="Animated heart: four chambers filling and emptying, valves opening and closing, the conduction system firing, and blood flowing to the lungs and body">
+<defs><clipPath id="clRA"><path d="M228 202 H294 Q310 202 310 218 V272 Q310 288 294 288 H228 Q212 288 212 272 V218 Q212 202 228 202 Z"/></clipPath><clipPath id="clLA"><path d="M406 202 H476 Q492 202 492 218 V272 Q492 288 476 288 H406 Q390 288 390 272 V218 Q390 202 406 202 Z"/></clipPath><clipPath id="clRV"><path d="M214 302 H340 V440 Q300 446 262 420 Q214 386 214 340 Z"/></clipPath><clipPath id="clLV"><path d="M362 302 H476 V336 Q474 392 420 432 Q388 452 362 446 Z"/></clipPath><linearGradient id="gLung" x1="0" x2="1"><stop offset="0" stop-color="var(--ven)"/><stop offset="1" stop-color="var(--art)"/></linearGradient><linearGradient id="gBody" x1="1" x2="0"><stop offset="0" stop-color="var(--art)"/><stop offset="1" stop-color="var(--ven)"/></linearGradient></defs>
+<text class="t1" x="340" y="34" text-anchor="middle">LUNGS: pulmonary capillaries (CO₂ out, O₂ in)</text>
+<text class="t1" x="360" y="600" text-anchor="middle">BODY TISSUES: systemic capillaries (O₂ out, CO₂ in)</text>
+<path id="pLung" d="M150 95 C180 65 210 125 240 95 S300 65 330 95 S390 125 420 95 S480 65 530 95" stroke="url(#gLung)" stroke-opacity=".3" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path id="pBody" d="M660 545 C620 575 580 515 540 545 S460 575 420 545 S340 515 300 545 S220 575 180 545 S100 515 60 545" stroke="url(#gBody)" stroke-opacity=".3" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path id="pSVC" d="M20 225 H212" stroke="var(--ven)" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path id="pIVC" d="M60 545 V265 H212" stroke="var(--ven)" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path id="pPV" d="M530 95 V250 H492" stroke="var(--art)" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 205 Q200 190 215 190 H490 Q505 190 505 205 V330 Q500 420 400 475 Q370 487 340 472 Q210 420 200 330 Z" fill="var(--tis)" stroke="var(--tisd)" stroke-width="2"/>
+<rect x="226" y="284" width="73" height="22" fill="var(--bg)"/><rect x="400" y="284" width="72" height="22" fill="var(--bg)"/>
+<g id="gRA" class="cav"><path d="M228 202 H294 Q310 202 310 218 V272 Q310 288 294 288 H228 Q212 288 212 272 V218 Q212 202 228 202 Z" fill="var(--bg)" class="cw" stroke="var(--tisd)" stroke-width="1.5"/><rect id="fRA" clip-path="url(#clRA)" x="212" y="202" width="98" height="86" fill="var(--ven)" opacity=".85" data-y="202" data-h="86"/></g><g id="gLA" class="cav"><path d="M406 202 H476 Q492 202 492 218 V272 Q492 288 476 288 H406 Q390 288 390 272 V218 Q390 202 406 202 Z" fill="var(--bg)" class="cw" stroke="var(--tisd)" stroke-width="1.5"/><rect id="fLA" clip-path="url(#clLA)" x="390" y="202" width="102" height="86" fill="var(--art)" opacity=".85" data-y="202" data-h="86"/></g><g id="gRV" class="cav"><path d="M214 302 H340 V440 Q300 446 262 420 Q214 386 214 340 Z" fill="var(--bg)" class="cw" stroke="var(--tisd)" stroke-width="1.5"/><rect id="fRV" clip-path="url(#clRV)" x="214" y="302" width="126" height="144" fill="var(--ven)" opacity=".85" data-y="302" data-h="144"/></g><g id="gLV" class="cav"><path d="M362 302 H476 V336 Q474 392 420 432 Q388 452 362 446 Z" fill="var(--bg)" class="cw" stroke="var(--tisd)" stroke-width="1.5"/><rect id="fLV" clip-path="url(#clLV)" x="362" y="302" width="114" height="150" fill="var(--art)" opacity=".85" data-y="302" data-h="150"/></g>
+<path id="pPT" d="M326 302 V150 H150 V95" stroke="var(--ven)" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path id="pAo" d="M376 302 V175 Q376 160 391 160 H645 Q660 160 660 175 V545" stroke="var(--art)" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="pRAV" d="M262 250 V385" fill="none"/><path id="pLAV" d="M437 250 V385" fill="none"/>
+<path id="pROut" d="M268 420 Q326 404 326 302" fill="none"/><path id="pLOut" d="M428 418 Q376 400 376 302" fill="none"/>
+<g id="cond" fill="none" stroke-linecap="round">
+ <path id="cBund" d="M304 282 L351 300 V418" stroke-width="4"/>
+ <path id="cPurk" d="M351 418 Q300 440 252 410 Q216 372 216 322 M351 418 Q420 452 466 392 Q480 360 480 318 M300 432 L290 412 M420 438 L424 416" stroke-width="2.5"/>
+ <circle id="cSA" cx="226" cy="211" r="7" stroke-width="2"/><circle id="cAV" cx="304" cy="282" r="7" stroke-width="2"/>
+</g>
+<g id="valves" stroke="var(--ink)" stroke-width="4" stroke-linecap="round">
+ <line id="vT1" x1="226" y1="295" x2="262" y2="295"/><line id="vT2" x1="299" y1="295" x2="263" y2="295"/>
+ <line id="vM1" x1="400" y1="295" x2="436" y2="295"/><line id="vM2" x1="472" y1="295" x2="437" y2="295"/>
+ <line id="vP1" x1="317" y1="302" x2="326" y2="302"/><line id="vP2" x1="335" y1="302" x2="326" y2="302"/>
+ <line id="vA1" x1="367" y1="302" x2="376" y2="302"/><line id="vA2" x1="385" y1="302" x2="376" y2="302"/>
+</g>
+<g id="parts"></g>
+<g class="hk ch" data-k="ra"><text x="261" y="245" text-anchor="middle" data-name="Right">Right</text><text x="261" y="261" text-anchor="middle" data-name="atrium">atrium</text></g><g class="hk ch" data-k="la"><text x="441" y="245" text-anchor="middle" data-name="Left">Left</text><text x="441" y="261" text-anchor="middle" data-name="atrium">atrium</text></g><g class="hk ch" data-k="rv"><text x="282" y="368" text-anchor="middle" data-name="Right">Right</text><text x="282" y="384" text-anchor="middle" data-name="ventricle">ventricle</text></g><g class="hk ch" data-k="lv"><text x="416" y="368" text-anchor="middle" data-name="Left">Left</text><text x="416" y="384" text-anchor="middle" data-name="ventricle">ventricle</text></g><g class="hk" data-k="sa"><line class="ln" x1="198" y1="196" x2="224" y2="209"/><text class="t1" x="72" y="194" text-anchor="start" data-name="SA node (pacemaker)">SA node (pacemaker)</text></g><g class="hk" data-k="svc"><text class="t1" x="72" y="250" text-anchor="start" data-name="Superior vena cava">Superior vena cava</text></g><g class="hk" data-k="avn"><line class="ln" x1="126" y1="289" x2="302" y2="282"/><text class="t1" x="72" y="293" text-anchor="start" data-name="AV node">AV node</text></g><g class="hk" data-k="tri"><line class="ln" x1="206" y1="314" x2="232" y2="298"/><text class="t1" x="72" y="318" text-anchor="start" data-name="Tricuspid (AV) valve">Tricuspid (AV) valve</text></g><g class="hk" data-k="psl"><line class="ln" x1="176" y1="364" x2="318" y2="304"/><text class="t1" x="72" y="352" text-anchor="start" data-name="Pulmonary">Pulmonary</text><text class="t1" x="72" y="368" text-anchor="start" data-name="semilunar valve">semilunar valve</text></g><g class="hk" data-k="ivc"><text class="t1" x="72" y="452" text-anchor="start" data-name="Inferior">Inferior</text><text class="t1" x="72" y="468" text-anchor="start" data-name="vena cava">vena cava</text></g><g class="hk" data-k="pt"><text class="t1" x="170" y="136" text-anchor="start" data-name="Pulmonary trunk">Pulmonary trunk</text></g><g class="hk" data-k="pa"><text class="t1" x="138" y="112" text-anchor="end" data-name="Pulmonary">Pulmonary</text><text class="t1" x="138" y="128" text-anchor="end" data-name="artery">artery</text></g><g class="hk" data-k="aorta"><text class="t1" x="548" y="147" text-anchor="start" data-name="Aorta">Aorta</text></g><g class="hk" data-k="pv"><text class="t1" x="546" y="212" text-anchor="start" data-name="Pulmonary">Pulmonary</text><text class="t1" x="546" y="228" text-anchor="start" data-name="veins">veins</text></g><g class="hk" data-k="mit"><line class="ln" x1="508" y1="296" x2="468" y2="297"/><text class="t1" x="512" y="300" text-anchor="start" data-name="Bicuspid (mitral)">Bicuspid (mitral)</text><text class="t1" x="512" y="316" text-anchor="start" data-name="valve">valve</text></g><g class="hk" data-k="asl"><line class="ln" x1="508" y1="348" x2="384" y2="304"/><text class="t1" x="512" y="352" text-anchor="start" data-name="Aortic">Aortic</text><text class="t1" x="512" y="368" text-anchor="start" data-name="semilunar valve">semilunar valve</text></g><g class="hk" data-k="purk"><line class="ln" x1="508" y1="436" x2="474" y2="392"/><text class="t1" x="512" y="440" text-anchor="start" data-name="Purkinje fibres">Purkinje fibres</text></g><g class="hk" data-k="sep"><line class="ln" x1="296" y1="503" x2="344" y2="468"/><text class="t1" x="250" y="508" text-anchor="start" data-name="Septum">Septum</text></g><g class="hk" data-k="bund"><line class="ln" x1="400" y1="496" x2="354" y2="404"/><text class="t1" x="392" y="508" text-anchor="start" data-name="AV bundle">AV bundle</text></g>
+<text id="lubT" x="596" y="120" text-anchor="middle" style="font:800 30px Outfit,sans-serif;fill:var(--art)" opacity="0">LUB</text>
+<circle id="drop" r="11" fill="var(--ven)" stroke="var(--ink)" stroke-width="3" opacity="0" style="transition:transform .7s ease,opacity .3s,fill .4s"/>
+</svg></div>
+    <div class="hstat" id="hStat"></div>
+    <p id="hCap" class="info" style="margin-top:.7rem"></p>
+    <h3>Trace one drop of blood through the heart</h3>
+    <p class="hint">Follow the path from p. 243 one step at a time. This pauses the heartbeat.</p>
+    <div class="row" style="margin:.4rem 0"><button id="trPrev">← Back</button><button id="trNext" class="primary">Start tracing</button></div>
+    <p id="trCap" class="info"><b class="nm">Path of blood</b><span class="hint">Vena cavae → right atrium → tricuspid valve → right ventricle → pulmonary semilunar valve → pulmonary trunk → lungs → pulmonary veins → left atrium → bicuspid valve → left ventricle → aortic semilunar valve → aorta → body.</span></p>
+    <p class="callout"><b>Why is the left ventricle wall thicker?</b> The right ventricle only pumps blood a short distance to the lungs. The left ventricle pumps blood to the <b>whole body</b>, so it needs more muscle. Look at the wall around each ventricle in the diagram.</p>
+  </div>
+
+  <div class="panel" id="d-map">
+    <h2>Major blood vessels of the body</h2>
+    <p class="hint">Arteries in red, veins in blue. Tap any vessel or label for where it goes to and from and what it does. Quiz mode hides the names. Names follow textbook p. 247; check them against the list on the back of the worksheet.</p>
+    <div class="row" style="margin:.6rem 0"><button id="hideBtn" aria-pressed="false">Quiz mode: hide labels</button><button id="clearBtn">Show everything</button></div>
+    <div class="fig scroll"><svg id="map" class="map" viewBox="0 0 700 760" role="img" aria-label="Front view of the body with major arteries and veins" style="min-width:520px">
+      <ellipse cx="320" cy="70" rx="46" ry="54" class="sk"/><rect x="302" y="118" width="36" height="34" class="sk" stroke="none"/>
+      <path class="sk" d="M226 152 L150 300 L118 470 L140 474 L176 310 L232 200 Z"/><path class="sk" d="M414 152 L490 300 L522 470 L500 474 L464 310 L408 200 Z"/>
+      <path class="sk" d="M244 536 L320 536 L304 742 L264 742 Z"/><path class="sk" d="M320 536 L396 536 L376 742 L336 742 Z"/>
+      <path class="sk" d="M226 150 Q320 136 414 150 L400 540 L240 540 Z"/>
+      <g class="part" data-k="heart"><path d="M300 232 Q296 212 316 218 Q336 208 342 230 Q352 262 322 292 Q296 268 300 232 Z" fill="var(--tis)" stroke="var(--tisd)"/></g>
+      <g class="part" data-k="liver"><path d="M244 300 Q300 288 332 300 L322 330 Q284 352 250 344 Q238 322 244 300 Z" fill="var(--liver)" opacity=".85"/></g>
+      <g class="part" data-k="kidney"><ellipse cx="276" cy="420" rx="13" ry="20" fill="var(--tisd)" opacity=".75"/><ellipse cx="380" cy="420" rx="13" ry="20" fill="var(--tisd)" opacity=".75"/></g>
+      <g class="part" data-k="gut"><rect x="290" y="452" width="66" height="62" rx="22" fill="var(--gut)"/></g>
+      <g class="part" data-k="jugular"><path class="ven" stroke-width="5" d="M290 100 L298 200 M352 100 L344 196"/></g>
+      <g class="part" data-k="carotid"><path class="art" stroke-width="5" d="M326 214 L310 102 M342 200 L334 102"/></g>
+      <g class="part" data-k="subV"><path class="ven" stroke-width="5" d="M298 200 Q260 192 232 206 L182 300 L146 462"/></g>
+      <g class="part" data-k="svc"><path class="ven" stroke-width="7" d="M344 196 Q320 194 300 200 L304 236"/></g>
+      <g class="part" data-k="subA"><path class="art" stroke-width="5" d="M356 206 Q400 196 428 210 L470 300 L498 462"/></g>
+      <g class="part" data-k="ivc"><path class="ven" stroke-width="8" d="M306 288 L306 522"/></g>
+      <g class="part" data-k="hepV"><path class="ven" stroke-width="4" d="M284 306 L304 302 M288 326 L304 320"/></g>
+      <g class="part" data-k="portal"><path class="ven" stroke-width="5" d="M300 470 Q286 420 292 342"/></g>
+      <g class="part" data-k="aorta"><path class="art" stroke-width="8" d="M326 238 C324 198 362 190 360 224 L346 262 L346 522"/></g>
+      <g class="part" data-k="mes"><path class="art" stroke-width="4" d="M346 402 Q338 430 336 456"/></g>
+      <g class="part" data-k="renA"><path class="art" stroke-width="4" d="M346 418 L367 420"/></g>
+      <g class="part" data-k="renV"><path class="ven" stroke-width="4" d="M289 420 L306 420"/></g>
+      <g class="part" data-k="iliacA"><path class="art" stroke-width="6" d="M346 522 L372 564"/></g>
+      <g class="part" data-k="iliacV"><path class="ven" stroke-width="6" d="M306 522 L282 564"/></g>
+      <g class="part" data-k="femA"><path class="art" stroke-width="5" d="M372 564 L360 738"/></g>
+      <g class="part" data-k="femV"><path class="ven" stroke-width="5" d="M282 564 L284 738"/></g>
+      <g class="part" data-k="gsv"><path class="ven" stroke-width="3" d="M300 738 Q310 650 302 590 L288 568"/></g>
+      <text class="t2" x="322" y="258" text-anchor="middle" fill="var(--surface)">heart</text>
+      <text class="t2" x="262" y="328">liver</text>
+
+      <g class="lbl" data-k="jugular"><line class="ln" x1="164" y1="118" x2="290" y2="120"/><text class="t1" x="160" y="122" text-anchor="end" data-name="Internal jugular vein">Internal jugular vein</text></g>
+      <g class="lbl" data-k="svc"><line class="ln" x1="164" y1="206" x2="300" y2="214"/><text class="t1" x="160" y="210" text-anchor="end" data-name="Superior vena cava">Superior vena cava</text></g>
+      <g class="lbl" data-k="subV"><line class="ln" x1="164" y1="256" x2="206" y2="252"/><text class="t1" x="160" y="260" text-anchor="end" data-name="Subclavian vein">Subclavian vein</text></g>
+      <g class="lbl" data-k="hepV"><line class="ln" x1="164" y1="306" x2="246" y2="306"/><text class="t1" x="160" y="310" text-anchor="end" data-name="Hepatic veins">Hepatic veins</text></g>
+      <g class="lbl" data-k="ivc"><line class="ln" x1="164" y1="372" x2="306" y2="372"/><text class="t1" x="160" y="376" text-anchor="end" data-name="Inferior vena cava">Inferior vena cava</text></g>
+      <g class="lbl" data-k="renV"><line class="ln" x1="164" y1="420" x2="264" y2="420"/><text class="t1" x="160" y="424" text-anchor="end" data-name="Renal vein">Renal vein</text></g>
+      <g class="lbl" data-k="portal"><line class="ln" x1="164" y1="462" x2="296" y2="456"/><text class="t1" x="160" y="466" text-anchor="end" data-name="Hepatic portal vein">Hepatic portal vein</text></g>
+      <g class="lbl" data-k="iliacV"><line class="ln" x1="164" y1="556" x2="292" y2="548"/><text class="t1" x="160" y="560" text-anchor="end" data-name="Common iliac vein">Common iliac vein</text></g>
+      <g class="lbl" data-k="femV"><line class="ln" x1="164" y1="640" x2="282" y2="640"/><text class="t1" x="160" y="644" text-anchor="end" data-name="Femoral vein">Femoral vein</text></g>
+      <g class="lbl" data-k="gsv"><line class="ln" x1="164" y1="704" x2="302" y2="704"/><text class="t1" x="160" y="708" text-anchor="end" data-name="Great saphenous vein">Great saphenous vein</text></g>
+      <g class="lbl" data-k="carotid"><line class="ln" x1="541" y1="118" x2="336" y2="120"/><text class="t1" x="545" y="122" data-name="Common carotid artery">Common carotid artery</text></g>
+      <g class="lbl" data-k="aorta"><line class="ln" x1="541" y1="196" x2="362" y2="206"/><text class="t1" x="545" y="200" data-name="Aorta">Aorta</text></g>
+      <g class="lbl" data-k="subA"><line class="ln" x1="541" y1="272" x2="460" y2="282"/><text class="t1" x="545" y="276" data-name="Subclavian artery">Subclavian artery</text></g>
+      <g class="lbl" data-k="renA"><line class="ln" x1="541" y1="396" x2="366" y2="418"/><text class="t1" x="545" y="400" data-name="Renal artery">Renal artery</text></g>
+      <g class="lbl" data-k="mes"><line class="ln" x1="541" y1="446" x2="340" y2="436"/><text class="t1" x="545" y="450" data-name="Mesenteric artery">Mesenteric artery</text></g>
+      <g class="lbl" data-k="iliacA"><line class="ln" x1="541" y1="552" x2="362" y2="546"/><text class="t1" x="545" y="556" data-name="Common iliac artery">Common iliac artery</text></g>
+      <g class="lbl" data-k="femA"><line class="ln" x1="541" y1="650" x2="366" y2="650"/><text class="t1" x="545" y="654" data-name="Femoral artery">Femoral artery</text></g>
+    </svg></div>
+    <div class="info" id="mapInfo" aria-live="polite"></div>
+  </div>
+
+  <div class="panel" id="d-walls">
+    <h2>Artery vs vein vs capillary</h2>
+    <p class="hint">Cross-sections, drawn to show the differences. Tap a layer.</p>
+    <div class="fig scroll"><svg viewBox="0 0 640 270" role="img" aria-label="Cross-sections of an artery, a vein and a capillary" style="min-width:480px">
+      <g class="ly" data-w="ext"><circle cx="120" cy="115" r="80" fill="var(--wall)" stroke="var(--muted)"/></g>
+      <g class="ly" data-w="med"><circle cx="120" cy="115" r="66" fill="var(--art)" opacity=".75"/></g>
+      <g class="ly" data-w="int"><circle cx="120" cy="115" r="34" fill="var(--tis)" stroke="var(--tisd)" stroke-width="3"/></g>
+      <circle cx="120" cy="115" r="30" fill="var(--art-soft)"/>
+      <g class="ly" data-w="ext"><ellipse cx="335" cy="115" rx="88" ry="66" fill="var(--wall)" stroke="var(--muted)"/></g>
+      <g class="ly" data-w="med"><ellipse cx="335" cy="115" rx="76" ry="55" fill="var(--ven)" opacity=".6"/></g>
+      <g class="ly" data-w="int"><ellipse cx="335" cy="115" rx="68" ry="48" fill="var(--tis)" stroke="var(--tisd)" stroke-width="3"/></g>
+      <ellipse cx="335" cy="115" rx="64" ry="44" fill="var(--ven-soft)"/>
+      <g class="ly" data-w="valve"><path d="M285 100 Q318 118 335 140 M385 100 Q352 118 335 140" stroke="var(--ven)" stroke-width="4" fill="none"/></g>
+      <g class="ly" data-w="cap"><circle cx="545" cy="115" r="24" fill="var(--surface)" stroke="var(--tisd)" stroke-width="4"/><ellipse cx="545" cy="91" rx="6" ry="3" fill="var(--tisd)"/><circle cx="545" cy="118" r="11" fill="var(--art)"/></g>
+      <text class="t1" x="120" y="222" text-anchor="middle">Artery</text><text class="t2" x="120" y="240" text-anchor="middle">thick wall, small lumen</text>
+      <text class="t1" x="335" y="222" text-anchor="middle">Vein</text><text class="t2" x="335" y="240" text-anchor="middle">thin wall, big lumen, valves</text>
+      <text class="t1" x="545" y="222" text-anchor="middle">Capillary</text><text class="t2" x="545" y="240" text-anchor="middle">one cell thick</text>
+      <text class="t2" x="545" y="258" text-anchor="middle">(red blood cell inside)</text>
+    </svg></div>
+    <div class="info" id="wallInfo"></div>
+  </div>
+
+  <div class="panel" id="d-bed">
+    <h2>A capillary bed and its sphincters</h2>
+    <p class="hint">Blood arrives in the arteriole, trades gases and nutrients in the capillaries, and leaves in the venule. Close the precapillary sphincters and blood skips the bed.</p>
+    <div class="row" style="margin:.6rem 0"><button id="bedBtn" aria-pressed="false">Close the sphincters</button></div>
+    <div class="fig scroll"><svg id="bed" class="bed" viewBox="0 0 640 290" role="img" aria-label="Arteriole, capillary bed with precapillary sphincters, and venule" style="min-width:480px">
+      <defs><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="470" y2="0"><stop offset="0" stop-color="var(--art)"/><stop offset="1" stop-color="var(--ven)"/></linearGradient></defs>
+      <g fill="var(--tis)" opacity=".25"><circle cx="230" cy="60" r="22"/><circle cx="300" cy="50" r="22"/><circle cx="370" cy="60" r="22"/><circle cx="430" cy="56" r="20"/><circle cx="240" cy="230" r="22"/><circle cx="320" cy="238" r="22"/><circle cx="400" cy="232" r="22"/><circle cx="270" cy="146" r="16"/><circle cx="370" cy="146" r="16"/></g>
+      <path id="th" d="M150 145 L490 145" stroke="var(--muted)" stroke-width="7" fill="none" opacity=".5"/>
+      <g class="capv"><path id="c1" d="M150 145 C190 145 190 92 240 92 C300 92 340 104 400 92 C450 82 450 145 490 145" stroke="url(#rb)" stroke-width="6" fill="none"/>
+      <path id="c2" d="M150 145 C190 145 200 112 260 116 C320 120 380 112 440 120 C470 124 470 145 490 145" stroke="url(#rb)" stroke-width="6" fill="none"/>
+      <path id="c3" d="M150 145 C190 145 200 178 260 174 C320 170 380 178 440 170 C470 166 470 145 490 145" stroke="url(#rb)" stroke-width="6" fill="none"/>
+      <path id="c4" d="M150 145 C190 145 190 200 240 200 C300 200 340 188 400 200 C450 210 450 145 490 145" stroke="url(#rb)" stroke-width="6" fill="none"/></g>
+      <g fill="var(--wall)" stroke="var(--ink)" stroke-width="2"><circle class="ring" cx="186" cy="118" r="7"/><circle class="ring" cx="194" cy="130" r="6"/><circle class="ring" cx="194" cy="160" r="6"/><circle class="ring" cx="186" cy="174" r="7"/></g>
+      <path d="M20 145 L152 145" stroke="var(--art)" stroke-width="18" stroke-linecap="round"/>
+      <path d="M488 145 L620 145" stroke="var(--ven)" stroke-width="22" stroke-linecap="round"/>
+      <g class="capd" fill="var(--surface)" stroke="var(--ink)" stroke-width="1">
+        <circle r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3.4s" begin="-2s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3.1s" begin="-.5s" repeatCount="indefinite"><mpath href="#c4"/></animateMotion></circle></g>
+      <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1"><circle r="4"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#th"/></animateMotion></circle></g>
+      <text class="t1" x="40" y="128">Arteriole</text><text class="t1" x="520" y="128">Venule</text>
+      <text class="t1" x="205" y="22">Capillaries (one cell thick)</text>
+      <line class="ln" x1="150" y1="270" x2="186" y2="184"/><text class="t1" x="40" y="282">Precapillary sphincters</text>
+      <text class="t2" x="520" y="200">tissue cells</text><text class="t2" x="520" y="214">all around</text>
+    </svg></div>
+    <p id="bedCap" style="margin-top:.6rem">Sphincters <b>open</b>: blood flows through every capillary, giving O₂ and nutrients to the tissue cells and picking up CO₂ and wastes. The colour shifts from red to blue as it does.</p>
+  </div>
+
+  <div class="panel" id="d-arteriole">
+    <h2>Arterioles control blood pressure</h2>
+    <p class="hint">Drag the slider to tighten the circular smooth muscle in an arteriole's wall.</p>
+    <label for="cons" style="font-weight:700">Smooth muscle contraction</label>
+    <input type="range" id="cons" min="0" max="100" value="40">
+    <div class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="An arteriole narrowing as its muscle contracts">
+      <rect x="40" y="20" width="560" height="130" rx="20" fill="var(--wall)"/>
+      <g id="musc" fill="var(--art)" opacity=".55"></g>
+      <rect id="lum" x="40" y="55" width="560" height="60" fill="var(--art-soft)"/>
+      <g id="flowA"></g>
+    </svg></div>
+    <div class="row" style="justify-content:space-between"><b id="diaOut"></b><b id="bpOut"></b></div>
+    <div class="meter" aria-hidden="true"><i id="bpBar"></i></div>
+    <p class="callout"><b>Critical thinking:</b> arterioles <b>constricted</b> → smaller diameter → <b>blood pressure rises</b>. Arterioles <b>dilated</b> → larger diameter → <b>blood pressure falls</b>. The muscle is under <b>involuntary</b> control. Think of squeezing a garden hose.</p>
+  </div>
+
+  <div class="panel" id="d-valve">
+    <h2>How veins get blood back to the heart</h2>
+    <p class="hint">Fluid pressure in veins is almost zero, so blood is moved by <b>skeletal muscle contraction</b> and kept going the right way by <b>valves</b>.</p>
+    <div class="row" style="margin:.6rem 0"><button id="sqBtn" class="primary">Contract the leg muscles</button><button id="autoV" aria-pressed="false">Walk (auto)</button></div>
+    <div class="fig"><svg id="vv" class="vv" viewBox="0 0 640 300" role="img" aria-label="Vein with two valves squeezed by skeletal muscles">
+      <defs><marker id="au" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ven)"/></marker></defs>
+      <ellipse class="mus" cx="232" cy="155" rx="40" ry="70" fill="var(--tis)" stroke="var(--tisd)"/><ellipse class="mus" cx="408" cy="155" rx="40" ry="70" fill="var(--tis)" stroke="var(--tisd)"/>
+      <rect x="290" y="14" width="60" height="276" fill="var(--ven-soft)" stroke="var(--ven)" stroke-width="3"/>
+      <g class="up"><line class="flap fl" x1="292" y1="80" x2="320" y2="56" stroke="var(--ven)" stroke-width="5" stroke-linecap="round" style="transform-origin:292px 80px"/><line class="flap fr" x1="348" y1="80" x2="320" y2="56" stroke="var(--ven)" stroke-width="5" stroke-linecap="round" style="transform-origin:348px 80px"/></g>
+      <g class="lo"><line class="flap fl" x1="292" y1="240" x2="320" y2="216" stroke="var(--ven)" stroke-width="5" stroke-linecap="round" style="transform-origin:292px 240px"/><line class="flap fr" x1="348" y1="240" x2="320" y2="216" stroke="var(--ven)" stroke-width="5" stroke-linecap="round" style="transform-origin:348px 240px"/></g>
+      <g class="push"><line x1="320" y1="180" x2="320" y2="24" stroke="var(--ven)" stroke-width="4" marker-end="url(#au)"/></g>
+      <text class="t1" x="320" y="10" text-anchor="middle">to the heart ↑</text>
+      <text class="t1" x="440" y="70">Upper valve</text><line class="ln" x1="436" y1="66" x2="350" y2="72"/>
+      <text class="t1" x="440" y="236">Lower valve</text><line class="ln" x1="436" y1="232" x2="350" y2="232"/>
+      <text class="t1" x="40" y="150">Skeletal</text><text class="t1" x="40" y="166">muscle</text>
+    </svg></div>
+    <p id="vCap" style="margin-top:.6rem"><b>Muscles relaxed:</b> the upper valve is <b>closed</b>, so blood can't fall back down (no backflow). The lower valve is open and blood fills the section from below.</p>
+  </div>
+
+  <div class="panel" id="d-coronary">
+    <h2>Coronary arteries, heart attack and bypass</h2>
+    <p class="hint">The coronary arteries branch off the aorta right after the left ventricle and feed the heart muscle itself. They are part of the <b>systemic circuit</b>.</p>
+    <div class="row" style="margin:.6rem 0"><button id="blkBtn" aria-pressed="false">Block an artery</button><button id="byBtn" aria-pressed="false">Do a bypass</button></div>
+    <div class="fig"><svg id="cor" class="cor" viewBox="0 0 640 330" role="img" aria-label="Heart with coronary arteries, a blockage and a bypass graft">
+      <path d="M320 314 C220 262 180 196 196 132 C206 92 254 82 288 104 L352 104 C386 82 434 92 444 132 C460 196 420 262 320 314 Z" fill="var(--tis)" stroke="var(--tisd)" stroke-width="2"/>
+      <path class="deadz" d="M352 188 Q404 206 396 250 Q370 290 326 304 Q340 240 352 188 Z" fill="var(--tis)"/>
+      <path d="M302 106 L302 44 Q304 20 334 22 L392 22" stroke="var(--art)" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M346 106 L360 50" stroke="var(--ven)" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <g class="art" stroke-width="5"><path d="M300 110 Q246 122 230 172 Q226 222 282 268"/><path d="M308 110 Q340 112 352 128"/><path d="M352 128 Q348 160 346 176"/><path d="M352 128 Q404 132 424 172"/></g>
+      <path class="after art" stroke-width="5" d="M346 176 Q336 232 322 296"/>
+      <circle class="plq" cx="347" cy="176" r="9" fill="var(--plaque)" stroke="var(--ink)"/>
+      <path class="graft" d="M372 30 Q470 70 420 150 Q392 196 346 214" stroke="var(--ven)" stroke-width="6" fill="none" stroke-dasharray="10 6"/>
+      <text class="t1" x="400" y="16">Aorta</text>
+      <text class="t1" x="40" y="160">Right coronary</text><text class="t1" x="40" y="176">artery</text><line class="ln" x1="140" y1="168" x2="228" y2="176"/>
+      <text class="t1" x="470" y="230">Left coronary</text><text class="t1" x="470" y="246">artery branch</text><line class="ln" x1="466" y1="238" x2="342" y2="240"/>
+    </svg></div>
+    <p id="corCap" style="margin-top:.6rem">Healthy: O₂-rich blood flows from the aorta into the coronary arteries and through the heart muscle.</p>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section id="v-notes" hidden>
+  <div class="panel" id="n-gen"><h2>Blood vessels: the big picture</h2>
+    <p>Blood vessels are arranged so they continually carry blood <b>from the heart to the tissues</b>, then <b>return it to the heart</b>.</p>
+    <p><b>Five types, in order:</b> artery → arteriole → capillary (smallest) → venule → vein.</p></div>
+  <div class="panel" id="n-art"><h2>Arteries</h2><ul>
+    <li>Carry blood <b>away</b> from the heart.</li>
+    <li>Generally carry <b>oxygenated</b> blood, EXCEPT the <b>pulmonary artery</b>, which carries deoxygenated blood to the lungs.</li>
+    <li id="n-artwall"><b>Thick walls, 3 layers:</b> outer = <b>connective tissue</b>; middle (thick) = <b>elastic fibres and smooth muscle</b>; inner = <b>endothelium</b>.</li>
+    <li id="n-elastic">The <b>elastic</b> layer lets the artery <b>expand</b> when blood is pumped through, because of the <b>sudden increase in volume</b> with each heartbeat.</li>
+    <li id="n-own">Arterial walls are so thick they have their <b>own blood supply</b>.</li></ul></div>
+  <div class="panel" id="n-arteriole"><h2>Arterioles</h2><ul>
+    <li>Small arteries, barely visible to the naked eye.</li>
+    <li>Middle layer has <b>less elastic fibre</b> and consists mainly of <b>circular (smooth) muscle</b> under <b>involuntary</b> control.</li>
+    <li>Muscles <b>contract</b> → diameter <b>smaller</b>. Muscles <b>relax</b> → diameter <b>larger</b>.</li>
+    <li id="n-bp"><b>Critical thinking:</b> constricted arterioles → <b>blood pressure increases</b>; dilated arterioles → <b>blood pressure decreases</b>.</li></ul></div>
+  <div class="panel" id="n-cap"><h2>Capillaries</h2><ul>
+    <li>Microscopic vessels that are <b>one cell thick</b>.</li>
+    <li>Present all over the body as <b>beds and networks</b>.</li>
+    <li id="n-sph">Blood flow through them is <b>highly controlled</b>: <b>precapillary sphincters</b> between arterioles and capillary beds control blood flow into the whole bed.</li>
+    <li id="n-capfn">They <b>connect arterioles with venules</b> and allow <b>gas and nutrient exchange</b> between blood and cells.</li></ul></div>
+  <div class="panel" id="n-venule"><h2>Venules</h2><ul>
+    <li>Drain blood from the <b>capillaries</b>.</li><li>Small veins that carry blood <b>toward the heart</b>.</li>
+    <li>Have <b>valves</b> to prevent the <b>backflow</b> of blood.</li><li>3-layer vessel walls; they lead to the veins.</li></ul></div>
+  <div class="panel" id="n-vein"><h2>Veins</h2><ul>
+    <li>3 layers, like arteries, but <b>thinner walls</b>. Also contain <b>valves</b>.</li>
+    <li>Large vessels that carry blood <b>toward</b> the heart.</li>
+    <li>Usually carry <b>deoxygenated</b> blood, EXCEPT the <b>pulmonary vein</b>, which carries <b>oxygenated blood from the lungs</b>.</li>
+    <li id="n-res">Veins act as a <b>reservoir for blood</b>: more than 50% of the body's blood is in the veins.</li>
+    <li id="n-pump">Fluid pressure is <b>very low to none</b>, so flow does <b>not</b> depend on fluid pressure. Blood flows back via <b>skeletal muscle contraction</b> (not peristalsis), and valves stop backflow.</li></ul></div>
+  <div class="panel" id="n-coronary"><h2>Coronary arteries and veins</h2><ul>
+    <li>They <b>supply the heart</b> with blood (O₂ and nutrients) and remove wastes (CO₂).</li>
+    <li><b>Coronary arteries</b> branch off the <b>aorta</b> immediately after the <b>left ventricle</b>.</li>
+    <li id="n-sys">They belong to the <b>systemic circuit</b>.</li>
+    <li id="n-block">If blocked (cholesterol build-up), blood can't reach part of the heart, which <b>dies</b> unless the block is removed or bypassed: a <b>heart attack</b>, or <b>bypass surgery</b> using a vessel such as the <b>saphenous vein</b> or <b>internal mammary artery</b>.</li></ul></div>
+  <div class="panel" id="n-walls"><h2>Vessel walls (from the slide)</h2><div class="scroll"><table><thead><tr><th>Layer</th><th>Made of</th><th>Artery</th><th>Vein</th></tr></thead><tbody>
+    <tr id="w-int"><td><b>Tunica interna (intima)</b></td><td>Endothelium</td><td>Smooth lining</td><td>Has valves</td></tr>
+    <tr id="w-med"><td><b>Tunica media</b></td><td>Smooth muscle + elastic fibres</td><td>Thick</td><td>Thin</td></tr>
+    <tr id="w-ext"><td><b>Tunica externa (adventitia)</b></td><td>Connective tissue</td><td>Present</td><td>Present</td></tr></tbody></table></div></div>
+  <div class="panel" id="n-major"><h2>Major blood vessels: to, from and function</h2>
+    <p class="hint">Standard textbook content. The back of his worksheet lists which ones he must know; check the list matches.</p>
+    <div class="scroll"><table><thead><tr><th>Vessel</th><th>From → to</th><th>Function</th></tr></thead><tbody id="vesTable"></tbody></table></div></div>
+  <div class="panel" id="n-heart"><h2>The heart (textbook 13.2, pp. 242–244)</h2>
+    <ul><li id="n-hgen">Cone-shaped, muscular, about the size of a fist. Sits between the lungs behind the sternum, tilted so the <b>apex</b> (pointed end) points left.</li>
+    <li id="n-hlayers"><b>Myocardium</b> = the cardiac muscle (most of the heart). <b>Pericardium</b> = thick membranous sac around the heart that secretes lubricating liquid. <b>Endocardium</b> = lining inside (connective tissue + endothelium).</li>
+    <li id="n-hch"><b>Four chambers.</b> Two upper, thin-walled <b>atria</b> (with ear-like <b>auricles</b>) receive blood. Two lower, thick-walled <b>ventricles</b> pump blood out. The <b>septum</b> separates the right side from the left.</li>
+    <li id="n-hthick">The <b>left ventricle</b> has the thickest wall because it pumps blood to the whole body; the right ventricle only pumps to the lungs.</li></ul>
+    <h3 id="n-hval">The four valves</h3>
+    <div class="scroll"><table><thead><tr><th>Valve</th><th>Between</th><th>Notes</th></tr></thead><tbody>
+    <tr id="hv-tri"><td><b>Tricuspid</b> (right AV valve)</td><td>Right atrium → right ventricle</td><td>Three flaps (cusps)</td></tr>
+    <tr id="hv-mit"><td><b>Bicuspid / mitral</b> (left AV valve)</td><td>Left atrium → left ventricle</td><td>Two flaps</td></tr>
+    <tr id="hv-psl"><td><b>Pulmonary semilunar</b></td><td>Right ventricle → pulmonary trunk</td><td>Flaps shaped like half-moons</td></tr>
+    <tr id="hv-asl"><td><b>Aortic semilunar</b></td><td>Left ventricle → aorta</td><td>Flaps shaped like half-moons</td></tr></tbody></table></div>
+    <p id="n-hchord">The AV valves are held by strong fibrous strings, the <b>chordae tendineae</b>, attached to <b>papillary muscles</b> on the ventricle walls. They stop the valves from turning inside out when the ventricles contract. Valves direct blood flow and <b>prevent backward movement</b>.</p>
+    <h3 id="n-hpath">Passage of blood through the heart</h3>
+    <ol><li>The <b>superior and inferior vena cava</b> bring O₂-poor blood into the <b>right atrium</b>.</li><li>Right atrium → <b>tricuspid valve</b> → <b>right ventricle</b>.</li><li>Right ventricle → <b>pulmonary semilunar valve</b> → <b>pulmonary trunk</b>, which divides into two <b>pulmonary arteries</b> → lungs.</li><li>Four <b>pulmonary veins</b> bring O₂-rich blood into the <b>left atrium</b>.</li><li>Left atrium → <b>bicuspid (mitral) valve</b> → <b>left ventricle</b>.</li><li>Left ventricle → <b>aortic semilunar valve</b> → <b>aorta</b> → body.</li></ol>
+    <p id="n-hdouble">O₂-poor blood <b>never mixes</b> with O₂-rich blood. The heart is a <b>double pump</b>: the right side pumps to the lungs, the left side to the body. Blood pressure is <b>greatest in the aorta</b> and falls as the total cross-sectional area of arteries and then arterioles increases.</p>
+    <h3 id="n-hcyc">The heartbeat (cardiac cycle)</h3>
+    <p><b>Systole</b> = contraction, <b>diastole</b> = relaxation. About <b>70 beats per minute</b> (normal resting range 60–80); each beat lasts about <b>0.85 s</b>. The two atria contract together, then the two ventricles contract together, then all chambers relax.</p>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>Atria</th><th>Ventricles</th></tr></thead><tbody><tr><td>0.15 s</td><td>Systole</td><td>Diastole</td></tr><tr><td>0.30 s</td><td>Diastole</td><td>Systole</td></tr><tr><td>0.40 s</td><td>Diastole</td><td>Diastole</td></tr></tbody></table></div>
+    <p id="n-hsound"><b>“Lub”</b> (longer, lower): the <b>AV valves close</b> as the ventricles contract. <b>“Dup”</b> (shorter, sharper): the <b>semilunar valves close</b> because of back pressure of blood in the arteries. A <b>heart murmur</b> is a slushing sound after the lub, often from leaky valves letting blood back into the atria (e.g. after <b>rheumatic fever</b>, especially the bicuspid valve). Faulty valves can be surgically corrected.</p>
+    <h3 id="n-hcond">Intrinsic control: the conduction system</h3>
+    <ul><li><b>Nodal tissue</b> has both muscular and nervous characteristics.</li>
+    <li>The <b>SA (sinoatrial) node</b>, in the upper back wall of the right atrium, is the <b>pacemaker</b>. It sends out an impulse every 0.85 s, so the <b>atria contract</b>.</li>
+    <li>The <b>AV (atrioventricular) node</b>, at the base of the right atrium near the septum, adds a <b>slight delay</b> so the atria finish contracting first.</li>
+    <li>The signal then travels down the two branches of the <b>AV bundle</b> to the <b>Purkinje fibres</b>, and the <b>ventricles contract</b>.</li>
+    <li id="n-hpace">If the SA node fails, the AV node takes over but the heart beats slower (<b>40–60 bpm</b>). An <b>artificial pacemaker</b> can be implanted to stimulate the heart every 0.85 s.</li></ul>
+  </div>
+</section>
+
+<!-- ================= EXAM ================= -->
+<section id="v-exam" hidden>
+  <div class="panel"><h2>Practice exam</h2><p class="hint">Part A is marked for you. Part B: write or say your answer first, then reveal the model answer and mark yourself. Part C: label the body diagram.</p></div>
+  <div class="panel"><h2>Part A: Multiple choice</h2><div id="examA"></div></div>
+  <div class="panel"><h2>Part B: Short answer</h2><div id="examB"></div><p class="hint" id="bScore" style="margin-top:.6rem"></p></div>
+  <div class="panel"><h2>Part C: Label the diagram</h2><p>Open the body map in quiz mode, tap each vessel, name it and say where it goes to and from, then check.</p><button class="primary" id="goLabel">Start labelling</button></div>
+</section>
+
+<section id="v-cards" hidden>
+  <div class="panel"><h2>Flashcards</h2><p class="hint">Say the answer before you flip.</p>
+  <button id="card" style="width:100%;min-height:200px;text-align:left;font-weight:400;display:grid;align-content:center;gap:.5rem;margin:.8rem 0"></button>
+  <div class="row"><button id="prevC">◀ Back</button><button id="nextC" class="primary">Next ▶</button><button id="cardSrc" class="srcbtn" hidden>Show me where this is →</button><span class="hint" id="cStat" style="margin-left:auto"></span></div></div>
+</section>
+<section id="v-mixups" hidden>
+  <div class="panel"><h2>Mix-ups</h2><p class="hint">Pairs students confuse. Pick the one that fits.</p><div id="mixBox" style="margin-top:.6rem"></div></div>
+</section>
+</main>
+</div>
+<button id="backBtn" class="backbtn" hidden>← Back to where I was</button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---- vessel data ---- */
+const V={
+ heart:["Heart","Pumps blood. Right side → lungs (pulmonary circuit); left side → body (systemic circuit).",""],
+ liver:["Liver","Receives the hepatic portal vein; its blood leaves through the hepatic veins into the inferior vena cava.",""],
+ kidney:["Kidneys","Filter the blood: renal artery in, renal vein out.",""],
+ gut:["Intestines","Supplied by the mesenteric arteries; drained by the hepatic portal vein to the liver.",""],
+ jugular:["Internal jugular vein","Head and brain → joins the subclavian vein → superior vena cava","Drains O₂-poor blood from the brain, face and neck. Lies beside the carotid artery."],
+ carotid:["Common carotid artery","Aorta (arch) → head and brain","Supplies O₂-rich blood to the brain and head. You feel your pulse here in the neck."],
+ subV:["Subclavian vein","Arm and shoulder → superior vena cava","Returns O₂-poor blood from the arm; the jugular vein joins it."],
+ subA:["Subclavian artery","Aorta (arch) → arm and shoulder","Supplies O₂-rich blood to the arm."],
+ svc:["Superior vena cava","Head, neck and arms (upper body) → right atrium","Returns O₂-poor blood from above the heart."],
+ aorta:["Aorta","Left ventricle → the whole body","Largest artery. Carries O₂-rich blood out of the heart; the coronary arteries branch off it first, then it arches and runs down the body."],
+ ivc:["Inferior vena cava","Lower body (legs, abdomen, kidneys, liver) → right atrium","Largest vein. Returns O₂-poor blood from below the heart."],
+ hepV:["Hepatic veins","Liver → inferior vena cava","Carry blood out of the liver after it has processed it."],
+ portal:["Hepatic portal vein","Intestines (digestive tract) → liver","Carries nutrient-rich blood to the liver first, so it can store nutrients and remove toxins before the blood reaches the rest of the body."],
+ mes:["Mesenteric artery","Aorta → intestines","Supplies the intestines with O₂-rich blood."],
+ renA:["Renal artery","Aorta → kidneys","Brings blood to the kidneys to be filtered."],
+ renV:["Renal vein","Kidneys → inferior vena cava","Returns filtered blood (wastes removed) to the body."],
+ iliacA:["Common iliac artery","Aorta (splits in two) → pelvis and legs","Supplies the lower body and legs."],
+ iliacV:["Common iliac vein","Pelvis and legs → inferior vena cava","Returns blood from the legs and pelvis."],
+ femA:["Femoral artery","Iliac artery → thigh and leg","Main artery of the leg."],
+ femV:["Femoral vein","Leg → iliac vein","Main deep vein of the leg; the great saphenous vein joins it."],
+ gsv:["Great saphenous vein","Foot, up the inner leg → femoral vein","Longest vein in the body, near the surface. Often removed and used as the graft in coronary bypass surgery."]};
+$("vesTable").innerHTML=["aorta","carotid","subA","mes","renA","iliacA","femA","svc","ivc","jugular","subV","hepV","portal","renV","iliacV","femV","gsv"].map(k=>`<tr id="v-${k}"><td><b>${V[k][0]}</b></td><td>${V[k][1]}</td><td>${V[k][2]}</td></tr>`).join("")+
+ `<tr id="v-pa"><td><b>Pulmonary artery</b></td><td>Right ventricle → lungs</td><td>The only artery carrying O₂-poor blood.</td></tr><tr id="v-pv"><td><b>Pulmonary veins</b></td><td>Lungs → left atrium</td><td>The only veins carrying O₂-rich blood.</td></tr><tr id="v-cor"><td><b>Coronary arteries</b></td><td>Aorta (just after the left ventricle) → heart muscle</td><td>Feed the heart itself; blocked = heart attack.</td></tr>`;
+
+/* ---- body map ---- */
+const map=$("map");let hide=false;
+function mapShow(k){map.classList.add("focus");map.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("on",e.dataset.k===k));
+  const [n,ft,f]=V[k],html=`<b class="nm">${n}</b>${f?`<b>From → to:</b> ${ft}<br><b>Function:</b> ${f}`:ft}`;
+  if(hide&&f){$("mapInfo").innerHTML=`<b class="nm">Which vessel is this?</b><p class="hint">Name it and say where it goes from and to, then check.</p><button class="primary" id="rev">Check answer</button>`;$("rev").onclick=()=>$("mapInfo").innerHTML=html}else $("mapInfo").innerHTML=html}
+function mapClear(){map.classList.remove("focus");map.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));$("mapInfo").innerHTML=`<b class="nm">Tap a vessel</b><span class="hint">Trace the blood: aorta down to the legs, then back up the veins to the vena cavae.</span>`}
+map.querySelectorAll("[data-k]").forEach(e=>e.addEventListener("click",()=>mapShow(e.dataset.k)));
+function setHide(on){hide=on;$("hideBtn").setAttribute("aria-pressed",on);map.querySelectorAll(".lbl text").forEach(t=>t.textContent=on?"?":t.dataset.name);mapClear()}
+$("hideBtn").onclick=()=>setHide(!hide);$("clearBtn").onclick=mapClear;mapClear();
+
+/* ---- walls ---- */
+const W={ext:["Tunica externa (outer)","Connective tissue. Holds the vessel in place. Present in arteries and veins."],med:["Tunica media (middle)","Smooth muscle and elastic fibres. THICK in arteries (they stretch with each heartbeat and have their own blood supply); THIN in veins."],int:["Tunica interna (inner)","Endothelium: a smooth lining so blood flows easily."],valve:["Valve","Flaps of the inner lining in veins and venules. They let blood go toward the heart and stop backflow."],cap:["Capillary","Only one layer of endothelium, one cell thick, so gases and nutrients diffuse straight through. Red blood cells pass in single file."]};
+document.querySelectorAll("#d-walls .ly").forEach(e=>e.addEventListener("click",()=>{const [n,t]=W[e.dataset.w];$("wallInfo").innerHTML=`<b class="nm">${n}</b>${t}`}));
+$("wallInfo").innerHTML=`<b class="nm">Tap a layer</b><span class="hint">Outer = connective tissue, middle = smooth muscle + elastic, inner = endothelium.</span>`;
+
+/* ---- capillary bed ---- */
+$("bedBtn").onclick=e=>{const on=!$("bed").classList.contains("shut");$("bed").classList.toggle("shut",on);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Open the sphincters":"Close the sphincters";
+  $("bedCap").innerHTML=on?"Sphincters <b>closed</b>: blood skips the bed through the direct channel, and these tissue cells get little blood. The body does this to send blood where it's needed most, such as to working muscles during exercise.":"Sphincters <b>open</b>: blood flows through every capillary, giving O₂ and nutrients to the tissue cells and picking up CO₂ and wastes. The colour shifts from red to blue as it does."};
+
+/* ---- arteriole ---- */
+const musc=$("musc");musc.innerHTML=Array.from({length:14},(_,i)=>`<rect x="${56+i*39}" y="22" width="14" height="126" rx="6"/>`).join("");
+function cons(){const c=+$("cons").value,h=Math.round(84-c*0.66),y=85-h/2;$("lum").setAttribute("height",h);$("lum").setAttribute("y",y);
+  const bp=Math.round(30+c*0.7);$("bpBar").style.width=bp+"%";
+  $("diaOut").textContent=c>65?"Diameter: small (constricted)":c<30?"Diameter: large (dilated)":"Diameter: medium";
+  $("bpOut").textContent=c>65?"Blood pressure: HIGH ↑":c<30?"Blood pressure: LOW ↓":"Blood pressure: normal"}
+$("cons").oninput=cons;cons();
+
+/* ---- vein valves ---- */
+function setSq(on){$("vv").classList.toggle("sq",on);$("sqBtn").textContent=on?"Relax the leg muscles":"Contract the leg muscles";
+  $("vCap").innerHTML=on?"<b>Muscles contract:</b> they squeeze the vein. The <b>upper valve opens</b> and blood is pushed up toward the heart. The <b>lower valve closes</b> so blood can't be squeezed back down.":"<b>Muscles relaxed:</b> the upper valve is <b>closed</b>, so blood can't fall back down (no backflow). The lower valve is open and blood fills the section from below."}
+let sq=false,vt=null;$("sqBtn").onclick=()=>{sq=!sq;setSq(sq)};
+$("autoV").onclick=e=>{if(vt){clearInterval(vt);vt=null;e.currentTarget.setAttribute("aria-pressed",false)}else{vt=setInterval(()=>{sq=!sq;setSq(sq)},1400);e.currentTarget.setAttribute("aria-pressed",true)}};
+
+/* ---- coronary ---- */
+function corCap(){const c=$("cor"),b=c.classList.contains("block"),y=c.classList.contains("by");
+  $("corCap").innerHTML=!b?(y?"A bypass graft is in place, but nothing is blocked yet.":"Healthy: O₂-rich blood flows from the aorta into the coronary arteries and through the heart muscle."):y?"<b>Bypass:</b> a vessel taken from elsewhere (often the <b>great saphenous vein</b> from the leg, or the internal mammary artery) is attached from the aorta to below the block. Blood goes around it and the heart muscle is saved.":"<b>Blocked:</b> cholesterol build-up (yellow) stops blood in this branch. The heart muscle it supplies gets no O₂ and starts to die (grey): a <b>heart attack</b>. It dies unless the block is removed or bypassed."}
+$("blkBtn").onclick=e=>{const on=!$("cor").classList.contains("block");$("cor").classList.toggle("block",on);e.currentTarget.setAttribute("aria-pressed",on);corCap()};
+$("byBtn").onclick=e=>{const on=!$("cor").classList.contains("by");$("cor").classList.toggle("by",on);e.currentTarget.setAttribute("aria-pressed",on);corCap()};
+
+/* ---- heartbeat ---- */
+(function(){
+const T=0.85,hs=$("hs"),NS="http://www.w3.org/2000/svg";
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const phase=t=>t<0.15?0:t<0.45?1:2;
+function vols(t){let v,a;
+  if(t<0.15){const u=t/0.15;v=.72+.28*sm(u);a=.9-.55*sm(u)}
+  else if(t<0.45){v=t<.17?1:1-.62*sm((t-.17)/.28);a=.35+.5*((t-.15)/.30)}
+  else{const u=(t-.45)/.40;v=.38+.34*(1-(1-u)*(1-u));a=.85+.05*u}
+  return [a,v]}
+const avT=t=>(t<0.15||t>=0.47)?1:0,slT=t=>(t>=0.17&&t<0.45)?1:0;
+let av=1,sl=0;
+const G={RA:[261,245],LA:[441,245],RV:[277,372],LV:[419,375]};
+function setCh(n,vol,sc){const [cx,cy]=G[n];$("g"+n).setAttribute("transform",`translate(${cx} ${cy}) scale(${sc.toFixed(3)}) translate(${-cx} ${-cy})`);
+  const f=$("f"+n),y=+f.dataset.y,h=+f.dataset.h,fh=h*vol;f.setAttribute("y",(y+h-fh).toFixed(1));f.setAttribute("height",fh.toFixed(1))}
+const rot=(id,a,x,y)=>$(id).setAttribute("transform",`rotate(${a.toFixed(1)} ${x} ${y})`);
+
+/* blood particles */
+const flows=[["pSVC",()=>"var(--ven)",()=>260],["pIVC",()=>"var(--ven)",()=>260],["pPV",()=>"var(--art)",()=>260],
+ ["pLung",u=>u<.5?"var(--ven)":"var(--art)",()=>300],["pBody",u=>u<.5?"var(--art)":"var(--ven)",()=>300],
+ ["pPT",()=>"var(--ven)",t=>slT(t)?1100:110],["pAo",()=>"var(--art)",t=>slT(t)?1100:110],
+ ["pRAV",()=>"var(--ven)",t=>t<.15?520:220,()=>av>.5],["pLAV",()=>"var(--art)",t=>t<.15?520:220,()=>av>.5],
+ ["pROut",()=>"var(--ven)",()=>700,()=>sl>.5],["pLOut",()=>"var(--art)",()=>700,()=>sl>.5]];
+const P=flows.map(([id,col,sp,vis])=>{const el=$(id),len=el.getTotalLength(),n=Math.max(3,Math.round(len/26));
+  const dots=Array.from({length:n},(_,i)=>{const c=document.createElementNS(NS,"circle");c.setAttribute("r","3.6");$("parts").append(c);return {c,u:i/n}});
+  return {el,len,col,sp,vis,dots}});
+function moveParts(t,dt){P.forEach(p=>{const show=!p.vis||p.vis(),s=p.sp(t);p.dots.forEach(d=>{d.u=(d.u+s*dt/p.len)%1;
+  const pt=p.el.getPointAtLength(d.u*p.len);d.c.setAttribute("cx",pt.x.toFixed(1));d.c.setAttribute("cy",pt.y.toFixed(1));d.c.setAttribute("fill",p.col(d.u));d.c.setAttribute("opacity",show?1:0)})})}
+
+/* electrical signal */
+const win=(t,a,b)=>t>=a&&t<b;
+const cws=[...hs.querySelectorAll(".cw")];
+function cond(t){[["cSA",win(t,0,.07)],["cAV",win(t,.06,.16)],["cBund",win(t,.13,.2)],["cPurk",win(t,.16,.25)]].forEach(([id,o])=>{const e=$(id);
+    e.setAttribute("stroke",o?"var(--plaque)":"var(--muted)");e.setAttribute("stroke-opacity",o?1:.45);if(e.tagName==="circle")e.setAttribute("fill",o?"var(--plaque)":"none")});
+  cws.forEach((e,i)=>{const o=i<2?win(t,.01,.12):win(t,.17,.27);e.setAttribute("stroke",o?"var(--plaque)":"var(--tisd)");e.setAttribute("stroke-width",o?4:1.5)})}
+
+const PH=[["Atrial systole (0.15 s)","The <b>SA node fires</b> (yellow) and both <b>atria contract</b> at the same time, squeezing their last blood down through the open <b>tricuspid and bicuspid valves</b> to top up the ventricles. The semilunar valves stay closed."],
+ ["Ventricular systole (0.30 s)","The signal is delayed at the <b>AV node</b>, then travels down the <b>AV bundle</b> to the <b>Purkinje fibres</b>. Both <b>ventricles contract</b>. Pressure slams the AV valves shut: <b>“LUB”</b>. The <b>semilunar valves open</b> and blood is pumped into the <b>pulmonary trunk</b> (to the lungs) and the <b>aorta</b> (to the body). Meanwhile the relaxed atria start refilling."],
+ ["Diastole: everything relaxes (0.40 s)","All four chambers relax. Blood in the arteries pushes back and snaps the <b>semilunar valves shut</b>: <b>“DUP”</b>. The AV valves open, and blood from the <b>venae cavae</b> and <b>pulmonary veins</b> flows into the atria and on into the ventricles, which fill up for the next beat."]];
+function status(ph){const st=[["Atria",ph===0?"Contracting (systole)":"Relaxed (diastole)",null],["Ventricles",ph===1?"Contracting (systole)":"Relaxed (diastole)",null],
+   ["AV valves (tricuspid, bicuspid)",ph===1?"Closed":"Open",ph!==1],["Semilunar valves",ph===1?"Open":"Closed",ph===1],["You hear",ph===1?"“Lub” as this starts":ph===2?"“Dup” as this starts":"Nothing",null]];
+  $("hStat").innerHTML=st.map(([k,v,o])=>`<div><b>${k}</b><span class="${o===null?"":o?"open":"shut"}">${v}</span></div>`).join("");
+  $("hCap").innerHTML=`<b class="nm">${PH[ph][0]}</b>${PH[ph][1]}`}
+
+let t=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,speed=4,last=null,flash=0,vis=true,lastPh=-1;
+function render(dt,snap){const [a,v]=vols(t);
+  if(snap){av=avT(t);sl=slT(t)}else{const k=Math.min(1,dt*45);av+=(avT(t)-av)*k;sl+=(slT(t)-sl)*k}
+  setCh("RA",a,.86+.14*a);setCh("LA",a,.86+.14*a);setCh("RV",v,.84+.16*v);setCh("LV",v,.84+.16*v);
+  const A=70*av,S=70*sl;rot("vT1",A,226,295);rot("vT2",-A,299,295);rot("vM1",A,400,295);rot("vM2",-A,472,295);
+  rot("vP1",-S,317,302);rot("vP2",S,335,302);rot("vA1",-S,367,302);rot("vA2",S,385,302);
+  cond(t);moveParts(t,dt);$("hPH").style.left=`calc(${(t/T*100).toFixed(2)}% - 1px)`;
+  const ph=phase(t);if(ph!==lastPh){lastPh=ph;status(ph)}}
+const cross=(p,n,x)=>p<=n?(p<x&&n>=x):(p<x||n>=x);
+function beat(w){$("lubT").textContent=w;flash=1;if(snd)tone(w)}
+function loop(now){requestAnimationFrame(loop);if(last===null)last=now;const rdt=Math.min(.05,(now-last)/1000);last=now;
+  if(flash>0){flash=Math.max(0,flash-rdt*(playing?1.6*Math.min(1,4/speed+.25):.8));$("lubT").setAttribute("opacity",flash.toFixed(2))}
+  if(!playing||!vis)return;const dt=rdt/speed,prev=t;t=(t+dt)%T;
+  if(cross(prev,t,.15))beat("LUB");if(cross(prev,t,.45))beat("DUP");render(dt,false)}
+function playBtn(){$("hPlay").textContent=playing?"Pause":"Play"}
+$("hPlay").onclick=()=>{playing=!playing;playBtn();if(playing&&ti>=0){ti=-1;trShow()}};
+document.querySelectorAll("#d-heart [data-sp]").forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;document.querySelectorAll("#d-heart [data-sp]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!playing){playing=true;playBtn();if(ti>=0){ti=-1;trShow()}}});
+$("hStep").onclick=()=>{playing=false;playBtn();const ph=phase(t);t=[0,.15,.45][(ph+1)%3]+.03;if(ph===0)beat("LUB");if(ph===1)beat("DUP");render(0,true)};
+
+/* sound */
+let snd=false,ac=null;
+$("hSnd").onclick=e=>{snd=!snd;e.currentTarget.setAttribute("aria-pressed",snd);e.currentTarget.textContent=snd?"Sound: on":"Sound: off";
+  if(snd&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(x){}}if(ac&&ac.state==="suspended")ac.resume()};
+function tone(w){if(!ac)return;try{const lub=w==="LUB",o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime,d=lub?.17:.1;o.type="triangle";
+  o.frequency.setValueAtTime(lub?90:130,n);o.frequency.exponentialRampToValueAtTime(lub?50:80,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(lub?.7:.5,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);
+  o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.02)}catch(x){}}
+
+/* quiz labels */
+let hh=false;
+$("hHide").onclick=e=>{hh=!hh;e.currentTarget.setAttribute("aria-pressed",hh);e.currentTarget.textContent=hh?"Show labels":"Quiz: hide labels";
+  hs.querySelectorAll(".hk").forEach(g=>g.querySelectorAll("text").forEach((x,i)=>x.textContent=hh?(i?"":"?"):x.dataset.name))};
+hs.querySelectorAll(".hk").forEach(g=>g.addEventListener("click",()=>{if(!hh)return;const tx=[...g.querySelectorAll("text")],shown=tx[0].textContent!=="?";tx.forEach((x,i)=>x.textContent=shown?(i?"":"?"):x.dataset.name)}));
+
+/* trace one drop */
+const TR=[["svc ivc",150,225,"ven","Superior and inferior vena cava","O₂-poor blood from the body enters the heart: the superior vena cava brings it from the upper body, the inferior vena cava from the lower body."],
+ ["ra",261,245,"ven","Right atrium","Receives the O₂-poor blood."],
+ ["tri",262,296,"ven","Tricuspid valve (right AV valve)","Opens so the right atrium can send blood down into the right ventricle. Three flaps (cusps)."],
+ ["rv",277,372,"ven","Right ventricle","Contracts to pump the blood up and out toward the lungs."],
+ ["psl",326,302,"ven","Pulmonary semilunar valve","Opens to let blood out of the right ventricle, then closes so it can't flow back."],
+ ["pt",326,210,"ven","Pulmonary trunk","Divides into two pulmonary arteries. They are the only arteries that carry O₂-poor blood."],
+ ["pa",150,125,"ven","Pulmonary arteries","Carry the blood to the lungs."],
+ ["",340,95,"art","Lungs","In the pulmonary capillaries CO₂ leaves the blood and O₂ enters. The blood is now O₂-rich (red)."],
+ ["pv",530,180,"art","Pulmonary veins","Four pulmonary veins carry O₂-rich blood back to the heart. They are the only veins that carry O₂-rich blood."],
+ ["la",441,245,"art","Left atrium","Receives the O₂-rich blood from the lungs."],
+ ["mit",437,296,"art","Bicuspid (mitral) valve","The left AV valve (two flaps) opens so blood moves down into the left ventricle."],
+ ["lv",419,375,"art","Left ventricle","The thickest-walled chamber contracts hard to pump blood to the whole body."],
+ ["asl",376,302,"art","Aortic semilunar valve","Opens to let blood into the aorta, then closes to stop backflow."],
+ ["aorta",520,160,"art","Aorta","The largest artery carries O₂-rich blood to the body. The coronary arteries branch off it first."],
+ ["",360,545,"art","Body tissues","In the systemic capillaries O₂ leaves the blood and CO₂ enters. The blood turns O₂-poor and returns to the venae cavae, and the trip starts again."]];
+let ti=-1;
+function trShow(){const dr=$("drop");hs.querySelectorAll(".hk.on").forEach(g=>g.classList.remove("on"));
+  if(ti<0){dr.setAttribute("opacity",0);$("trNext").textContent="Start tracing";$("trCap").innerHTML=`<b class="nm">Path of blood</b><span class="hint">Venae cavae → right atrium → tricuspid valve → right ventricle → pulmonary semilunar valve → pulmonary trunk → lungs → pulmonary veins → left atrium → bicuspid valve → left ventricle → aortic semilunar valve → aorta → body.</span>`;return}
+  const [k,x,y,c,n,txt]=TR[ti];dr.setAttribute("opacity",1);dr.style.transform=`translate(${x}px,${y}px)`;dr.setAttribute("fill",`var(--${c})`);
+  k.split(" ").filter(Boolean).forEach(kk=>hs.querySelectorAll(`.hk[data-k="${kk}"]`).forEach(g=>g.classList.add("on")));
+  $("trCap").innerHTML=`<b class="nm">Step ${ti+1} of ${TR.length}: ${n}</b>${txt}`;$("trNext").textContent=ti<TR.length-1?"Next step →":"Start again"}
+$("drop").style.transform="translate(150px,225px)";
+$("trNext").onclick=()=>{playing=false;playBtn();ti=ti<TR.length-1?ti+1:0;trShow()};
+$("trPrev").onclick=()=>{if(ti>0){ti--;trShow()}else{ti=-1;trShow()}};
+
+try{new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hs)}catch(e){}
+playBtn();render(0,true);requestAnimationFrame(loop);
+})();
+
+/* ---- locator ---- */
+let backHash=null,backY=0;
+function goTo(id){const el=$(id);if(!el)return;backHash=location.hash||"#diagrams";backY=scrollY;location.hash=el.closest("section").id.slice(2);
+  setTimeout(()=>{document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"});$("backBtn").hidden=false},80)}
+$("backBtn").onclick=()=>{$("backBtn").hidden=true;document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));if(backHash!==location.hash){location.hash=backHash;setTimeout(()=>scrollTo(0,backY),80)}else scrollTo(0,backY)};
+
+/* ---- Part A ---- */
+const Q=(q,o,e,r)=>({q,o,e,r});
+const A=[
+Q("Which vessels carry blood away from the heart?",["Arteries","Veins","Venules","Capillaries"],"Arteries = away; veins = toward.","n-art"),
+Q("Which artery carries deoxygenated blood?",["Pulmonary artery","Aorta","Carotid artery","Renal artery"],"It takes O₂-poor blood from the right ventricle to the lungs.","n-art"),
+Q("The pulmonary vein carries:",["Oxygenated blood from the lungs to the heart","Deoxygenated blood to the lungs","Blood from the legs","Blood to the brain"],"The exception among veins.","n-vein"),
+Q("The three layers of an artery wall, from outside in, are:",["Connective tissue, elastic fibres + smooth muscle, endothelium","Endothelium, connective tissue, cartilage","Smooth muscle, endothelium, bone","Elastic fibres, valves, connective tissue"],"Tunica externa, media, interna.","n-artwall"),
+Q("Why does an artery's middle layer contain elastic fibres?",["So it can expand with the sudden increase in blood volume at each heartbeat","So it can make blood cells","To hold valves","To let gases diffuse out"],"Elastic walls stretch, then recoil.","n-elastic"),
+Q("Why do arterial walls have their own blood supply?",["They are too thick to be nourished by diffusion from the blood inside","They have no cells","They carry no oxygen","They are made of cartilage"],"Thick walls need their own small vessels.","n-own"),
+Q("The middle layer of an arteriole is mainly:",["Circular smooth muscle under involuntary control","Skeletal muscle under voluntary control","Cardiac muscle","Elastic cartilage"],"Arterioles have less elastic fibre than arteries.","n-arteriole"),
+Q("When arterioles constrict, blood pressure:",["Increases","Decreases","Stays the same","Drops to zero"],"Smaller diameter = more resistance = higher pressure.","n-bp"),
+Q("Capillary walls are:",["One cell thick","Three layers thick","Made of smooth muscle","Lined with valves"],"Thin walls allow exchange.","n-cap"),
+Q("What controls blood flow into a capillary bed?",["Precapillary sphincters","Valves","The pulmonary artery","Cartilage rings"],"Rings of muscle between arterioles and the capillary bed.","n-sph"),
+Q("The main function of capillaries is to:",["Exchange gases and nutrients between blood and cells","Store blood","Pump blood","Carry blood to the lungs only"],"They connect arterioles with venules.","n-capfn"),
+Q("Venules drain blood from the:",["Capillaries","Arteries","Heart","Aorta"],"Then lead into veins.","n-venule"),
+Q("Valves in veins and venules:",["Prevent the backflow of blood","Push blood forward by contracting","Make blood cells","Control blood pressure in arteries"],"Valves are flaps, not muscles.","n-venule"),
+Q("How does blood in the leg veins get back to the heart?",["Skeletal muscle contraction squeezes the veins; valves stop backflow","High fluid pressure from the heart","Peristalsis","Gravity"],"Fluid pressure in veins is very low to none.","n-pump"),
+Q("More than 50% of the body's blood is found in the:",["Veins","Arteries","Capillaries","Heart"],"Veins act as a blood reservoir.","n-res"),
+Q("Compared with arteries, veins have:",["Thinner walls, a larger lumen and valves","Thicker walls and no valves","Higher pressure","No middle layer"],"Same three layers, thinner media.","n-walls"),
+Q("The coronary arteries branch off the:",["Aorta, immediately after the left ventricle","Pulmonary artery","Superior vena cava","Right atrium"],"They feed the heart muscle.","n-coronary"),
+Q("Which circuit do the coronary arteries belong to?",["Systemic circuit","Pulmonary circuit","Hepatic portal circuit","Lymphatic system"],"They carry O₂-rich blood from the aorta to a body tissue: heart muscle.","n-sys"),
+Q("A blocked coronary artery can cause:",["A heart attack","A stroke in the leg","Varicose veins","Low blood pressure in the lungs"],"The heart muscle beyond the block dies.","n-block"),
+Q("Which vein is often used as the graft in bypass surgery?",["Great saphenous vein","Jugular vein","Renal vein","Hepatic vein"],"Long, superficial vein of the leg.","v-gsv"),
+Q("The hepatic portal vein carries blood from the:",["Intestines to the liver","Liver to the heart","Kidneys to the liver","Heart to the intestines"],"Nutrients go to the liver first.","v-portal"),
+Q("The renal artery carries blood:",["From the aorta to the kidneys","From the kidneys to the vena cava","From the heart to the lungs","From the liver to the kidneys"],"Renal vein carries it back out.","v-renA"),
+Q("The carotid arteries supply the:",["Head and brain","Arms","Kidneys","Legs"],"Jugular veins drain the same area.","v-carotid"),
+Q("The superior vena cava returns blood from the:",["Head, neck and arms to the right atrium","Legs to the left atrium","Lungs to the left atrium","Liver to the heart"],"The inferior vena cava drains the lower body.","v-svc"),
+Q("Which is the correct order of vessels away from the heart and back?",["Artery → arteriole → capillary → venule → vein","Artery → venule → capillary → arteriole → vein","Vein → capillary → artery","Capillary → artery → vein"],"Five types.","n-gen"),
+Q("The tunica interna of a vessel is made of:",["Endothelium","Smooth muscle","Connective tissue","Cartilage"],"A smooth lining.","w-int"),
+Q("Which chamber receives blood from the superior and inferior vena cava?",["Right atrium","Left atrium","Right ventricle","Left ventricle"],"Both venae cavae bring O₂-poor blood into the right atrium.","n-hpath"),
+Q("The valve between the left atrium and the left ventricle is the:",["Bicuspid (mitral) valve","Tricuspid valve","Aortic semilunar valve","Pulmonary semilunar valve"],"Left AV valve = bicuspid = mitral (two flaps). Right AV valve = tricuspid (three flaps).","hv-mit"),
+Q("Which chamber has the thickest wall, and why?",["Left ventricle: it pumps blood to the whole body","Right ventricle: it pumps blood to the lungs","Left atrium: it receives blood from the lungs","Right atrium: it holds the SA node"],"The left side is the stronger pump, so blood pressure is greatest in the aorta.","n-hthick"),
+Q("The “lub” sound is caused by:",["The AV valves closing as the ventricles contract","The semilunar valves closing","The atria contracting","Blood entering the aorta"],"Lub = AV valves close. Dup = semilunar valves close from back pressure in the arteries.","n-hsound"),
+Q("Which structure is the pacemaker of the heart?",["SA node","AV node","Purkinje fibres","Chordae tendineae"],"The SA node, in the upper wall of the right atrium, starts each beat every 0.85 s.","n-hcond"),
+Q("Why is there a slight delay at the AV node?",["So the atria finish contracting before the ventricles contract","So the semilunar valves can open","To slow the heart to 40 bpm","So blood can reach the lungs"],"Atria first, then ventricles.","n-hcond"),
+Q("During ventricular systole:",["AV valves are closed and semilunar valves are open","AV valves are open and semilunar valves are closed","All four valves are open","All four valves are closed the whole time"],"Ventricles squeeze: AV valves shut (lub) so blood can't go back to the atria, and blood is pushed out through the open semilunar valves.","d-heart"),
+Q("What do the chordae tendineae do?",["Hold the AV valves so they don't turn inside out","Carry the electrical signal to the ventricles","Separate the right and left sides","Supply blood to the heart muscle"],"They attach the AV valves to the papillary muscles.","n-hchord"),
+Q("Systole and diastole mean:",["Contraction and relaxation","Relaxation and contraction","Atria and ventricles","Lub and dup"],"Systole = contraction, diastole = relaxation.","n-hcyc"),
+Q("Blood leaving the right ventricle passes through which valve?",["Pulmonary semilunar valve","Aortic semilunar valve","Tricuspid valve","Bicuspid valve"],"Right ventricle → pulmonary semilunar valve → pulmonary trunk → lungs.","hv-psl"),
+Q("If the SA node fails, the heart:",["Still beats, but slower (40–60 bpm), driven by the AV node","Stops completely","Beats faster","Only the atria contract"],"An artificial pacemaker can fix this.","n-hpace")];
+(function(){let i=0,score=0,order=shuffle(A),missed=[];const el=$("examA");
+ function show(){if(i>=order.length){el.innerHTML=`<p style="font-size:22px;font-weight:700;margin:0">${score} / ${order.length}</p>${missed.length?`<ol style="padding-left:1.2rem">${missed.map((q,j)=>`<li style="margin:.4rem 0">${q.q}<br><span class="hint">Answer: <b>${q.o[0]}</b>. ${q.e}</span><br><button class="srcbtn" data-j="${j}">Show me where this is →</button></li>`).join("")}</ol>`:"<p>Perfect score.</p>"}<button class="primary" id="redoA">Try again</button>`;
+   el.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>goTo(missed[+b.dataset.j].r));$("redoA").onclick=()=>{i=0;score=0;missed=[];order=shuffle(A);show()};return}
+  const q=order[i],opts=shuffle(q.o.map((t,k)=>({t,ok:!k})));
+  el.innerHTML=`<p class="hint">Question ${i+1} of ${order.length} · Score ${score}</p><p style="font-weight:700;font-size:18px">${q.q}</p><div style="display:grid;gap:8px" id="ops"></div><div id="fb"></div>`;
+  opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.t;b.style.cssText="text-align:left;font-weight:400";b.onclick=()=>{
+    $("ops").querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(opts[k].ok){x.style.background="var(--good-soft)";x.style.borderColor="var(--good)"}});
+    if(o.ok)score++;else{b.style.background="var(--bad-soft)";b.style.borderColor="var(--bad)";missed.push(q)}
+    $("fb").innerHTML=`<p style="border-left:4px solid ${o.ok?"var(--good)":"var(--bad)"};padding:.4rem .8rem;background:var(--bg)"><b>${o.ok?"Correct.":"Answer: "+q.o[0]}</b> ${q.e}</p><div class="row"><button class="primary" id="nx">${i+1<order.length?"Next":"See results"}</button><button class="srcbtn" id="src">Show me where this is →</button></div>`;
+    $("nx").onclick=()=>{i++;show()};$("src").onclick=()=>goTo(q.r)};$("ops").append(b)})}
+ show()})();
+
+/* ---- Part B ---- */
+const B=[
+["Give three differences between the structure of an artery and a vein.","Arteries have <b>thick walls</b> with a thick middle layer of <b>elastic fibres and smooth muscle</b>; veins have <b>thinner walls</b>. Veins have <b>valves</b>; arteries don't. Veins have a <b>larger lumen</b> and hold more than 50% of the blood. Arteries carry blood <b>away</b> under high pressure; veins carry it <b>toward</b> the heart under very low pressure.","n-walls"],
+["What happens to blood pressure when arterioles are constricted, and when they are dilated? Explain.","Arterioles have circular smooth muscle under involuntary control. When it <b>contracts</b>, the diameter gets <b>smaller</b>, so the same blood is pushed through a narrower tube and <b>blood pressure rises</b>. When it <b>relaxes</b>, the arterioles <b>dilate</b>, the diameter gets <b>larger</b>, and <b>blood pressure falls</b>.","n-bp"],
+["Explain how blood returns to the heart from the legs, even though pressure in veins is very low.","When <b>skeletal muscles contract</b> (walking), they squeeze the veins and push blood upward. <b>Valves</b> open toward the heart and close behind the blood to <b>prevent backflow</b>. Blood flow in veins does not depend on fluid pressure, and it is not peristalsis.","n-pump"],
+["Relate the structure of a capillary to its function.","Capillaries are <b>one cell thick</b>, so O₂, CO₂, nutrients and wastes can <b>diffuse</b> easily between the blood and the tissue cells. They form <b>beds and networks</b> all over the body, so every cell is close to one.","n-capfn"],
+["What do precapillary sphincters do? Give an example of when they would be useful.","They are rings of muscle between arterioles and capillary beds that <b>open or close to control blood flow</b> into the bed. Example: during exercise, sphincters in working muscles open and others (such as in the digestive tract) close, so blood goes where it is needed most.","n-sph"],
+["Why do arteries need elastic fibres?","Each heartbeat pushes a <b>sudden increase in blood volume</b> into the arteries. The elastic fibres let the artery <b>expand</b> without bursting, then recoil to keep the blood moving.","n-elastic"],
+["Name the two exceptions to the rule that arteries carry oxygenated blood and veins carry deoxygenated blood.","The <b>pulmonary artery</b> carries <b>deoxygenated</b> blood from the heart to the lungs. The <b>pulmonary vein</b> carries <b>oxygenated</b> blood from the lungs back to the heart. Vessels are named by direction: arteries go away from the heart, veins go toward it.","n-art"],
+["Which circulatory circuit do the coronary arteries belong to? What happens if one is blocked, and how is it treated?","The <b>systemic circuit</b>: they branch off the <b>aorta</b> right after the left ventricle and supply the heart muscle. If one is blocked (cholesterol build-up), the heart tissue beyond it gets no O₂ and <b>dies</b>, causing a <b>heart attack</b>. Treatment: remove the block or do <b>bypass surgery</b>, attaching a vessel such as the <b>great saphenous vein</b> to carry blood around it.","n-block"],
+["Trace a red blood cell from the aorta to the leg and back to the heart.","Aorta → <b>common iliac artery</b> → <b>femoral artery</b> → arterioles → <b>capillaries</b> in the leg (gas exchange) → venules → <b>femoral vein</b> → <b>common iliac vein</b> → <b>inferior vena cava</b> → right atrium.","n-major"],
+["Why does blood from the intestines go to the liver before returning to the heart?","The <b>hepatic portal vein</b> carries nutrient-rich blood from the intestines to the <b>liver</b>, which stores nutrients and removes toxins before the blood reaches the rest of the body. It then leaves through the <b>hepatic veins</b> into the inferior vena cava.","v-portal"],
+["Trace the path of blood through the heart, starting at the vena cavae. Name every chamber and valve.","Superior/inferior <b>vena cava</b> → <b>right atrium</b> → <b>tricuspid valve</b> → <b>right ventricle</b> → <b>pulmonary semilunar valve</b> → <b>pulmonary trunk</b> → pulmonary arteries → <b>lungs</b> → <b>pulmonary veins</b> → <b>left atrium</b> → <b>bicuspid (mitral) valve</b> → <b>left ventricle</b> → <b>aortic semilunar valve</b> → <b>aorta</b> → body.","n-hpath"],
+["Describe one heartbeat (the cardiac cycle) and explain the “lub-dup” sound.","Each beat lasts about 0.85 s. <b>Atria contract</b> together (0.15 s) and top up the ventricles. Then the <b>ventricles contract</b> (0.30 s): the AV valves close (<b>“lub”</b>) and blood is pumped out through the semilunar valves into the pulmonary trunk and aorta. Then <b>all chambers relax</b> (0.40 s): back pressure closes the semilunar valves (<b>“dup”</b>) and the heart fills again.","n-hcyc"],
+["Explain how the heartbeat is controlled by the heart's conduction system.","The <b>SA node</b> (pacemaker, upper wall of the right atrium) fires an impulse that makes the <b>atria contract</b>. The impulse reaches the <b>AV node</b>, which <b>delays</b> it slightly so the atria finish. It then travels down the <b>AV bundle</b> to the <b>Purkinje fibres</b>, which make the <b>ventricles contract</b>.","n-hcond"]];
+let bRight=new Set();
+$("examB").innerHTML=B.map((b,i)=>`<details style="border-bottom:1px solid var(--line);padding:.6rem 0"><summary style="cursor:pointer"><b>${i+1}. ${b[0]}</b></summary><p style="background:var(--bg);padding:.6rem .8rem;border-radius:8px">${b[1]}</p><div class="row"><button data-b="${i}" aria-pressed="false">I got this right</button><button class="srcbtn" data-r="${b[2]}">Show me where this is →</button></div></details>`).join("");
+$("examB").querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{const i=+x.dataset.b;bRight.has(i)?bRight.delete(i):bRight.add(i);x.setAttribute("aria-pressed",bRight.has(i));$("bScore").textContent=`Self-marked: ${bRight.size} / ${B.length}`});
+$("examB").querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>goTo(x.dataset.r));
+$("bScore").textContent=`Self-marked: 0 / ${B.length}`;
+$("goLabel").onclick=()=>{location.hash="diagrams";setHide(true);setTimeout(()=>$("d-map").scrollIntoView({behavior:"smooth"}),80)};
+
+/* ---- flashcards ---- */
+const C=[["Arteries","Carry blood away from the heart; thick 3-layer walls; usually O₂-rich.","n-art"],["Arterioles","Small arteries; mostly circular smooth muscle (involuntary); control blood pressure.","n-arteriole"],["Capillaries","One cell thick; beds and networks; gas and nutrient exchange; connect arterioles to venules.","n-cap"],["Venules","Drain capillaries; carry blood toward the heart; have valves.","n-venule"],["Veins","Carry blood toward the heart; thinner walls; valves; >50% of blood; very low pressure.","n-vein"],
+["Pulmonary artery","Right ventricle → lungs; carries DEoxygenated blood.","v-pa"],["Pulmonary vein","Lungs → left atrium; carries oxygenated blood.","v-pv"],["Tunica externa","Outer layer: connective tissue.","w-ext"],["Tunica media","Middle layer: smooth muscle + elastic fibres; thick in arteries.","w-med"],["Tunica interna","Inner layer: endothelium.","w-int"],
+["Why arteries are elastic","To expand with the sudden increase in volume at each heartbeat.","n-elastic"],["Own blood supply","Arterial walls are so thick they need their own blood vessels.","n-own"],["Arterioles constricted","Diameter smaller → blood pressure UP.","n-bp"],["Arterioles dilated","Diameter larger → blood pressure DOWN.","n-bp"],["Precapillary sphincters","Muscle rings that control blood flow into a capillary bed.","n-sph"],
+["Valves","Prevent backflow in veins and venules.","n-venule"],["How venous blood moves","Skeletal muscle contraction + valves (not fluid pressure, not peristalsis).","n-pump"],["Blood reservoir","Veins: more than 50% of the body's blood.","n-res"],["Coronary arteries","Branch off the aorta right after the left ventricle; supply the heart muscle; systemic circuit.","n-coronary"],["Heart attack","Coronary artery blocked → heart muscle beyond it dies.","n-block"],["Bypass surgery","A graft (great saphenous vein or internal mammary artery) carries blood around a blocked coronary artery.","n-block"],
+["Right atrium","Receives O₂-poor blood from the superior and inferior vena cava.","n-hpath"],["Left atrium","Receives O₂-rich blood from the four pulmonary veins.","n-hpath"],["Right ventricle","Pumps blood through the pulmonary semilunar valve to the lungs.","n-hpath"],["Left ventricle","Thickest wall; pumps blood through the aortic semilunar valve into the aorta and to the whole body.","n-hthick"],["Tricuspid valve","Right AV valve (3 flaps): right atrium → right ventricle.","hv-tri"],["Bicuspid (mitral) valve","Left AV valve (2 flaps): left atrium → left ventricle.","hv-mit"],["Semilunar valves","Pulmonary (RV → pulmonary trunk) and aortic (LV → aorta); half-moon flaps.","hv-psl"],["Chordae tendineae","Fibrous strings from AV valves to papillary muscles; stop the valves turning inside out.","n-hchord"],["Septum","Wall separating the right side of the heart from the left.","n-hch"],["Systole / diastole","Contraction / relaxation.","n-hcyc"],["Cardiac cycle","One heartbeat, about 0.85 s: atria contract 0.15 s, ventricles 0.30 s, all relax 0.40 s. About 70 bpm.","n-hcyc"],["Lub / dup","Lub = AV valves close. Dup = semilunar valves close.","n-hsound"],["Heart murmur","Slushing sound after the lub from leaky valves (e.g. after rheumatic fever).","n-hsound"],["SA node","Pacemaker in the upper wall of the right atrium; starts each beat; atria contract.","n-hcond"],["AV node","Base of the right atrium near the septum; slight delay so atria finish first.","n-hcond"],["AV bundle and Purkinje fibres","Carry the signal down the septum and through the ventricle walls so the ventricles contract.","n-hcond"],["Myocardium / pericardium / endocardium","Heart muscle / protective sac with lubricating fluid / inner lining.","n-hlayers"],
+...Object.keys(V).filter(k=>V[k][2]).map(k=>[V[k][0],V[k][1]+". "+V[k][2],"v-"+k])];
+let ci=0,cf=false,cdeck=shuffle(C);
+function drawC(){const c=cdeck[ci];$("card").innerHTML=cf?`<span class="hint">Answer</span><b style="font-size:20px">${c[0]}</b><span>${c[1]}</span>`:`<span class="hint">Tap to flip</span><b style="font-family:Outfit,sans-serif;font-size:26px">${c[0]}</b>`;$("cStat").textContent=`${ci+1} / ${cdeck.length}`;$("cardSrc").hidden=!cf;$("cardSrc").onclick=()=>goTo(c[2])}
+$("card").onclick=()=>{cf=!cf;drawC()};$("nextC").onclick=()=>{ci=(ci+1)%cdeck.length;cf=false;drawC()};$("prevC").onclick=()=>{ci=(ci-1+cdeck.length)%cdeck.length;cf=false;drawC()};drawC();
+
+/* ---- mix-ups ---- */
+const M=[["Away from the heart","Arteries","Veins","n-art"],["Toward the heart","Veins","Arteries","n-vein"],["Carries O₂-poor blood to the lungs","Pulmonary artery","Pulmonary vein","v-pa"],["Carries O₂-rich blood from the lungs","Pulmonary vein","Pulmonary artery","v-pv"],["One cell thick","Capillary","Arteriole","n-cap"],["Controls blood pressure","Arteriole","Venule","n-arteriole"],["Has valves","Vein","Artery","n-vein"],["Thick elastic middle layer","Artery","Vein","n-artwall"],["Constricted arteriole","Blood pressure up","Blood pressure down","n-bp"],["Moves venous blood","Skeletal muscle contraction","Peristalsis","n-pump"],["Inner layer","Endothelium","Connective tissue","w-int"],["Outer layer","Connective tissue","Endothelium","w-ext"],["Coronary arteries' circuit","Systemic","Pulmonary","n-sys"],["Head and brain IN","Carotid artery","Jugular vein","v-carotid"],["Head and brain OUT","Jugular vein","Carotid artery","v-jugular"],["Upper body → heart","Superior vena cava","Inferior vena cava","v-svc"],["Lower body → heart","Inferior vena cava","Superior vena cava","v-ivc"],["Intestines → liver","Hepatic portal vein","Hepatic vein","v-portal"],["Liver → vena cava","Hepatic vein","Hepatic portal vein","v-hepV"],["Aorta → kidneys","Renal artery","Renal vein","v-renA"],["Right AV valve","Tricuspid","Bicuspid","hv-tri"],["Left AV valve","Bicuspid (mitral)","Tricuspid","hv-mit"],["“Lub”","AV valves close","Semilunar valves close","n-hsound"],["“Dup”","Semilunar valves close","AV valves close","n-hsound"],["Pacemaker","SA node","AV node","n-hcond"],["Delays the signal","AV node","SA node","n-hcond"],["Thickest wall","Left ventricle","Right ventricle","n-hthick"],["Contraction","Systole","Diastole","n-hcyc"],["Receives blood from the venae cavae","Right atrium","Left atrium","n-hpath"]];
+let mo=shuffle(M),mi=0,ms=0;
+function mixShow(){const box=$("mixBox");if(mi>=mo.length){box.innerHTML=`<p style="font-size:22px;font-weight:700">${ms} / ${mo.length}</p><button class="primary" id="mAgain">Go again</button>`;$("mAgain").onclick=()=>{mo=shuffle(M);mi=0;ms=0;mixShow()};return}
+  const [c,a,b,r]=mo[mi];box.innerHTML=`<p class="hint">${mi+1} of ${mo.length} · Score ${ms}</p><p style="font-weight:700;font-size:19px">${c}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="pr"></div><div id="mfb"></div>`;
+  shuffle([a,b]).forEach(t=>{const x=document.createElement("button");x.textContent=t;x.onclick=()=>{$("pr").querySelectorAll("button").forEach(y=>{y.disabled=true;if(y.textContent===a){y.style.background="var(--good-soft)";y.style.borderColor="var(--good)"}});if(t===a)ms++;else{x.style.background="var(--bad-soft)";x.style.borderColor="var(--bad)"}
+    $("mfb").innerHTML=`<div class="row" style="margin-top:.8rem"><button class="primary" id="mn">Next</button><button class="srcbtn" id="ms">Show me where this is →</button></div>`;$("mn").onclick=()=>{mi++;mixShow()};$("ms").onclick=()=>goTo(r)};$("pr").append(x)})}
+mixShow();
+
+/* ---- routing ---- */
+const VIEWS=["diagrams","notes","exam","cards","mixups"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"diagrams";VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body></html>
