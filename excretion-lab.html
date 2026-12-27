@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excretion Lab</title>
+<meta name="claude:search" content="An interactive study site for the urinary system and excretion. It has an animated nephron that makes urine from moving molecules, hormone and blood pH scenarios, tappable labelled diagrams of the kidney and urinary system, notes, a practice exam, flashcards and a mix-ups drill. Like a biology revision website or an interactive textbook chapter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: clear, encouraging study coach. IDEA: a working kidney on the bench.
+   PICTURE: a full-body vessel map plus working models (capillary bed, valves, coronary bypass).
+   COLOUR/TYPE: artery red + vein blue on warm white; Outfit headings, Atkinson Hyperlegible body.
+   LAYOUT: one 860px study column, sticky mode tabs, one model per panel. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f7f4f1,#16110f);--surface:light-dark(#ffffff,#211a17);--ink:light-dark(#22191a,#f1e9e5);--muted:light-dark(#6a5d5a,#b3a6a1);--line:light-dark(#e6ddd8,#3a302c);
+ --art:light-dark(#b8322a,#f07a6e);--art-soft:light-dark(#f9e1de,#46211d);--ven:light-dark(#2f5ea8,#8fb4ee);--ven-soft:light-dark(#e2ebf8,#1d2a40);
+ --good:light-dark(#1f7a4d,#6fd39c);--good-soft:light-dark(#e1f2e8,#173326);--bad:light-dark(#b3261e,#f2948c);--bad-soft:light-dark(#fbe5e3,#3a1e1c);
+ --skin:light-dark(#f1e3d8,#3a2f29);--tis:light-dark(#e7a39d,#8a4a4c);--tisd:light-dark(#a8474e,#e7a3a6);--liver:light-dark(#9a5a3c,#8a5a43);--gut:light-dark(#efc9b8,#6d4a40);--wall:light-dark(#e8d3b5,#6a5843);--plaque:light-dark(#e6c34a,#c9a83a);--dead:light-dark(#6b5b55,#4a3f3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding:0 max(16px,env(safe-area-inset-right)) 4rem max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4rem}
+h1{font-size:clamp(32px,6vw,46px);font-weight:700}h2{font-size:22px;font-weight:600}h3{font-size:17px;font-weight:600;margin-top:1rem}
+.wrap{max-width:860px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<style>
+header{padding:2rem 0 1rem}.lede{color:var(--muted);margin:0;max-width:62ch}
+.eyebrow{font-size:14px;color:var(--muted);margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:15px;padding:.5rem .85rem;border-radius:999px;border:1px solid transparent;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--surface);border-color:var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--ven);outline-offset:2px}
+section{display:grid;gap:1rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.panel p{margin:.35rem 0;max-width:68ch}.panel ul,.panel ol{margin:.35rem 0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hint{color:var(--muted);font-size:15px;margin:0}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.55rem .9rem;min-height:44px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fig svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700}
+.info{background:var(--bg);border-radius:12px;padding:.8rem 1rem;margin-top:.8rem;min-height:4.5rem}
+.info b.nm{font-family:Outfit,sans-serif;font-size:19px;display:block;margin-bottom:.2rem}
+.callout{border-left:4px solid var(--art);background:var(--art-soft);padding:.6rem .8rem;margin:.6rem 0}
+.callout.v{border-color:var(--ven);background:var(--ven-soft)}
+.t1{fill:var(--ink);font:700 13px "Atkinson Hyperlegible",sans-serif}.t2{fill:var(--muted);font:12px "Atkinson Hyperlegible",sans-serif}
+.ln{stroke:var(--muted);stroke-width:1;fill:none}
+.sk{fill:var(--skin);stroke:var(--muted);stroke-width:1}
+.art{stroke:var(--art);fill:none;stroke-linecap:round;stroke-linejoin:round}.ven{stroke:var(--ven);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.part,.lbl,.ly{cursor:pointer;transition:opacity .25s}
+.map.focus .part:not(.on){opacity:.22}.map.focus .lbl:not(.on){opacity:.35}
+.lbl.on text{fill:var(--art)}.lbl.on line{stroke:var(--art);stroke-width:2}
+.hl{outline:3px solid var(--art);outline-offset:4px;border-radius:8px;background:var(--art-soft)}
+tr.hl{outline:none}tr.hl>td{background:var(--art-soft)}tr.hl>td:first-child{box-shadow:inset 5px 0 0 var(--art)}
+.srcbtn{font-size:15px;color:var(--art);border-color:var(--art)}
+.backbtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (max-width:600px){table{font-size:13px}}
+</style>
+<header>
+  <p class="eyebrow">Anatomy &amp; Physiology 12 · Chapter 16: Urinary system and excretion</p>
+  <h1>Excretion Lab</h1>
+  <p class="lede">The urinary system, the kidney, and a working nephron that makes urine in front of you. Change the hormones and blood pH and watch the urine change, then test yourself.</p>
+</header>
+<nav aria-label="Study modes"><div class="tabs">
+  <a href="#diagrams">Diagrams</a><a href="#notes">Notes</a><a href="#exam">Practice exam</a><a href="#cards">Flashcards</a><a href="#mixups">Mix-ups</a>
+</div></nav>
+
+<main>
+<style>
+:root{--cor:light-dark(#efc6b6,#5e3a33);--med:light-dark(#d9948a,#7a3f3a);--tub:light-dark(#fbeccb,#4a3d22);--tubd:light-dark(#c9982f,#d9b45a);--uri:light-dark(#d4a514,#e6c34a);--uri-soft:light-dark(#fbf0c4,#4a4020);--ptc:light-dark(#9b4f8f,#d08ac6);--kid:light-dark(#a8474e,#c8686e)}
+.lbl text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.map.focus .part:not(.on){opacity:.2}.map.focus .lbl:not(.on){opacity:.3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:.5rem 0}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid var(--line)}
+.meter{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;border:1px solid var(--line)}.meter i{display:block;height:100%}
+.bars{display:grid;gap:6px;margin-top:.4rem}.bars div{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;font-size:14px}.bars .meter i{transition:width .5s}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg b{font-size:14px;color:var(--muted);margin-right:2px}
+.chain{display:grid;gap:6px;padding:0;margin:.5rem 0;list-style:none;counter-reset:c}.chain li{counter-increment:c;background:var(--bg);border-radius:10px;padding:.5rem .8rem .5rem 2.4rem;position:relative}.chain li::before{content:counter(c);position:absolute;left:.8rem;top:.5rem;font-weight:700;color:var(--art)}
+.std{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:.3rem .6rem;display:inline-block;margin:.2rem 0}
+</style>
+
+<!-- ================= DIAGRAMS ================= -->
+<section id="v-diagrams">
+  <div class="panel" id="d-neph">
+    <h2>The nephron at work: watch urine being made</h2>
+    <p class="hint">Based on Fig. 16.4. Each dot is a molecule. Blood comes up the renal artery; small molecules are pushed out of the glomerulus into the capsule (the filtrate), useful ones are taken back into the peritubular capillaries, and what is left flows down the collecting duct as urine. Tap any part for its name and job.</p>
+    <div class="legend" id="nLegend"></div>
+    <div class="row" style="margin:.4rem 0"><button id="nPlay" class="primary">Pause</button><button id="nSlow" aria-pressed="false">Slow motion</button><button id="nHide" aria-pressed="false">Quiz: hide labels</button><button id="nClear">Show everything</button></div>
+    <div class="seg" style="margin:.4rem 0"><b>Focus on a step:</b><button data-st="0">1 Filtration</button><button data-st="1">2 Reabsorption</button><button data-st="2">3 Loop of the nephron</button><button data-st="3">4 Secretion</button><button data-st="4">5 Collecting duct</button></div>
+    <div class="fig scroll"><svg id="neph" class="map" viewBox="0 0 700 625" role="img" aria-label="A nephron with its blood supply, with molecules flowing through it" style="min-width:560px">
+      <rect x="0" y="0" width="700" height="300" fill="var(--cor)" opacity=".55"/><rect x="0" y="300" width="700" height="305" fill="var(--med)" opacity=".45"/>
+      <text class="t2" x="692" y="18" text-anchor="end">RENAL CORTEX</text><text class="t2" x="692" y="318" text-anchor="end">RENAL MEDULLA</text>
+      <g class="part" data-k="renA"><path d="M60 605 L60 160 Q60 130 100 128" stroke="var(--art)" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+      <g class="part" data-k="aff"><path d="M100 128 L150 118" stroke="var(--art)" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+      <g class="part" data-k="ptc"><path id="bPTC" d="M240 45 C300 30 360 50 400 90 C440 130 500 120 520 150 C540 190 470 280 400 290 L400 520 Q360 585 320 520 L320 300 C320 280 260 290 230 250 C200 215 160 230 120 260" stroke="var(--ptc)" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <g class="part" data-k="renV"><path d="M120 260 Q100 275 100 300 L100 605" stroke="var(--ven)" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+      <g class="part" data-k="cd"><path d="M580 120 L580 605" stroke="var(--tubd)" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M580 120 L580 605" stroke="var(--tub)" stroke-width="15" fill="none" stroke-linecap="round"/></g>
+      <g id="tubes"></g>
+      <g class="part" data-k="capsule"><circle cx="170" cy="110" r="33" fill="var(--tub)" stroke="var(--tubd)" stroke-width="6"/></g>
+      <g class="part" data-k="glom" fill="var(--art)" opacity=".9"><circle cx="160" cy="104" r="7"/><circle cx="172" cy="98" r="7"/><circle cx="182" cy="108" r="7"/><circle cx="166" cy="118" r="7"/><circle cx="178" cy="121" r="6"/><circle cx="154" cy="117" r="5"/></g>
+      <g class="part" data-k="eff"><path d="M188 100 Q195 70 215 52 Q228 44 240 45" stroke="var(--art)" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <g id="nParts" pointer-events="none"></g>
+      <g id="nLabs"></g>
+      <text class="t2" x="580" y="620" text-anchor="middle">↓ to renal pelvis</text>
+    </svg></div>
+    <div class="info" id="nInfo"></div>
+    <div class="row" style="align-items:flex-start;gap:16px;margin-top:.6rem">
+      <div style="flex:1 1 260px"><b>Urine coming out (last 12 s)</b><div class="bars" id="uBars"></div><p class="hint" id="uNote" style="margin-top:.4rem"></p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="d-horm">
+    <h2>Hormones and blood pH: change the body, watch the kidney respond</h2>
+    <p class="hint">Pick a situation. The nephron above changes to match it; scroll up to watch the urine meter. <span class="std">Hormones and pH are standard textbook content (Mader 16.4). Check against his notes from Jan 8.</span></p>
+    <div class="seg" style="margin:.6rem 0"><button data-sc="normal" aria-pressed="true">Normal</button><button data-sc="dehyd">Dehydrated</button><button data-sc="water">Drank lots of water</button><button data-sc="alcohol">Alcohol or caffeine</button><button data-sc="lowbp">Low blood pressure</button><button data-sc="salty">Salty food / high blood volume</button><button data-sc="acid">Blood too acidic</button><button data-sc="base">Blood too basic</button><button data-sc="diab">Diabetes</button></div>
+    <div class="row" style="margin:.4rem 0;font-size:14px;gap:14px" id="hState"></div>
+    <div id="hChain"></div>
+  </div>
+
+  <div class="panel" id="d-sys">
+    <h2>The urinary system</h2>
+    <p class="hint">Front view, so the body's right side is on your left. Tap any organ or label. Urine path: kidney → ureter → urinary bladder → urethra.</p>
+    <div class="row" style="margin:.6rem 0"><button id="sHide" aria-pressed="false">Quiz: hide labels</button><button id="sClear">Show everything</button></div>
+    <div class="fig scroll"><svg id="sys" class="map" viewBox="0 0 640 520" role="img" aria-label="Urinary system: kidneys, ureters, bladder, urethra and their blood vessels" style="min-width:480px">
+      <path class="sk" d="M190 15 Q320 0 450 15 L478 512 L162 512 Z"/>
+      <g class="part" data-k="renA"><path d="M340 202 L244 202 M340 186 L398 186" stroke="var(--art)" stroke-width="7" stroke-linecap="round"/></g>
+      <g class="part" data-k="ivc"><path d="M300 15 L300 350 L255 430" stroke="var(--ven)" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="part" data-k="aorta"><path d="M340 15 L340 350 L385 430" stroke="var(--art)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="part" data-k="renV"><path d="M244 190 L300 190 M398 174 L300 174" stroke="var(--ven)" stroke-width="7" stroke-linecap="round"/></g>
+      <g class="part" data-k="kidney" fill="var(--kid)" stroke="var(--tisd)" stroke-width="2"><path id="kidL" d="M215 140 C170 140 165 200 172 230 C180 262 235 270 252 240 C262 222 238 212 240 196 C242 180 262 172 252 155 C245 145 232 140 215 140 Z"/><use href="#kidL" transform="translate(640 -15) scale(-1 1)"/></g>
+      <g class="part" data-k="ureter"><path d="M238 216 C250 280 270 340 290 400 M402 201 C390 280 370 340 350 400" stroke="var(--uri)" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+      <g class="part" data-k="bladder"><path d="M283 398 Q320 384 357 398 Q376 440 346 466 L294 466 Q264 440 283 398 Z" fill="var(--uri-soft)" stroke="var(--uri)" stroke-width="3"/></g>
+      <g class="part" data-k="urethra"><path d="M320 466 L320 506" stroke="var(--uri)" stroke-width="7" stroke-linecap="round"/></g>
+      <g id="sLabs"></g>
+    </svg></div>
+    <div class="info" id="sInfo"></div>
+  </div>
+
+  <div class="panel" id="d-kid">
+    <h2>Inside the kidney (Fig. 16.3)</h2>
+    <p class="hint">A kidney sliced lengthwise. Three regions: renal cortex (outer), renal medulla (the cone-shaped renal pyramids), renal pelvis (central cavity joined to the ureter). The close-up shows where a nephron sits.</p>
+    <div class="row" style="margin:.6rem 0"><button id="kHide" aria-pressed="false">Quiz: hide labels</button><button id="kClear">Show everything</button></div>
+    <div class="fig scroll"><svg id="kid" class="map" viewBox="0 0 640 480" role="img" aria-label="Longitudinal section of a kidney with cortex, pyramids, pelvis, ureter and a nephron close-up" style="min-width:480px">
+      <g transform="translate(40 0)">
+        <g class="part" data-k="cortex"><path d="M250 40 C130 40 90 140 95 230 C100 330 160 420 260 420 C330 420 370 380 375 330 C378 300 340 280 340 230 C340 180 378 160 375 130 C370 80 330 40 250 40 Z" fill="var(--cor)" stroke="var(--tisd)" stroke-width="3"/></g>
+        <g class="part" data-k="medulla" id="pyrs" fill="var(--med)" stroke="var(--tisd)" stroke-width="1"></g>
+        <g class="part" data-k="pelvis"><path d="M378 206 Q330 202 302 172 L288 180 Q306 204 282 226 Q300 248 288 272 L302 282 Q330 256 378 254 Z" fill="var(--uri-soft)" stroke="var(--uri)" stroke-width="3"/></g>
+        <g class="part" data-k="ureter"><path d="M372 248 C395 300 400 360 405 460" stroke="var(--uri)" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+        <g class="part" data-k="renA"><path d="M372 212 L470 212" stroke="var(--art)" stroke-width="10" stroke-linecap="round"/></g>
+        <g class="part" data-k="renV"><path d="M374 232 L470 232" stroke="var(--ven)" stroke-width="10" stroke-linecap="round"/></g>
+      </g>
+      <g>
+        <rect x="520" y="270" width="112" height="70" fill="var(--cor)" stroke="var(--tisd)"/><rect x="520" y="340" width="112" height="110" fill="var(--med)" stroke="var(--tisd)"/>
+        <text class="t2" x="524" y="263">Close-up</text><text class="t2" x="526" y="286" style="font-size:11px">cortex</text><text class="t2" x="526" y="446" style="font-size:11px">medulla</text>
+        <g class="part" data-k="nephron" fill="none" stroke="var(--tubd)" stroke-width="5" stroke-linecap="round"><circle cx="546" cy="300" r="8"/><path d="M554 300 C572 294 566 314 560 322 C552 334 572 338 568 346 L568 420 Q574 434 580 420 L580 350 C580 336 600 332 596 316 C592 302 606 298 612 302"/></g>
+        <g class="part" data-k="cd"><path d="M616 280 L616 450" stroke="var(--tubd)" stroke-width="7" stroke-linecap="round"/></g>
+      </g>
+      <g id="kLabs"></g>
+    </svg></div>
+    <div class="info" id="kInfo"></div>
+  </div>
+
+  <div class="panel" id="d-pct">
+    <h2>Why the proximal convoluted tubule is built the way it is (Fig. 16.5)</h2>
+    <p class="hint">Structure suits function: <b>microvilli</b> (a brush border) give a huge surface area for reabsorption, and many <b>mitochondria</b> supply ATP for <b>active transport</b> of molecules from the lumen back into the peritubular capillary.</p>
+    <div class="fig"><svg viewBox="0 0 640 300" role="img" aria-label="Cell of the proximal convoluted tubule moving molecules from the lumen to a capillary">
+      <rect x="0" y="0" width="140" height="300" fill="var(--ven-soft)"/><text class="t1" x="70" y="150" text-anchor="middle">Lumen</text><text class="t2" x="70" y="168" text-anchor="middle">(filtrate)</text>
+      <rect x="160" y="20" width="320" height="260" rx="18" fill="var(--tub)" stroke="var(--tubd)" stroke-width="2"/>
+      <g fill="var(--tub)" stroke="var(--tubd)" stroke-width="1.5" id="mv"></g>
+      <ellipse cx="380" cy="190" rx="34" ry="26" fill="light-dark(#c8b6e6,#5a4a7a)" stroke="var(--muted)"/><text class="t2" x="380" y="194" text-anchor="middle">nucleus</text>
+      <g fill="light-dark(#f2b48a,#8a5a3a)" stroke="var(--muted)"><ellipse cx="250" cy="70" rx="22" ry="10"/><ellipse cx="300" cy="230" rx="22" ry="10"/><ellipse cx="420" cy="80" rx="22" ry="10"/><ellipse cx="240" cy="200" rx="22" ry="10"/><ellipse cx="330" cy="120" rx="22" ry="10"/></g>
+      <rect x="520" y="0" width="120" height="300" fill="var(--art-soft)"/><path d="M548 0 V300 M612 0 V300" stroke="var(--ptc)" stroke-width="3"/><text class="t1" x="580" y="140" text-anchor="middle">Peritubular</text><text class="t1" x="580" y="156" text-anchor="middle">capillary</text>
+      <path id="mvA" d="M60 60 L520 70 L600 90" fill="none"/><path id="mvB" d="M60 140 L520 150 L600 175" fill="none"/><path id="mvC" d="M60 230 L520 235 L600 255" fill="none"/>
+      <circle r="6" fill="#e0a800"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#mvA"/></animateMotion></circle>
+      <circle r="5" fill="#3c9b4a"><animateMotion dur="4s" begin="1.3s" repeatCount="indefinite"><mpath href="#mvB"/></animateMotion></circle>
+      <circle r="5" fill="var(--muted)"><animateMotion dur="4s" begin="2.6s" repeatCount="indefinite"><mpath href="#mvC"/></animateMotion></circle>
+      <text class="t1" x="200" y="16">Microvilli (brush border)</text><text class="t1" x="430" y="58">Mitochondrion</text><line class="ln" x1="428" y1="62" x2="424" y2="72"/>
+    </svg></div>
+    <p class="hint">Yellow = glucose, green = amino acids, grey = salt, all actively transported back into the blood.</p>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section id="v-notes" hidden>
+  <div class="panel" id="n-exc"><h2>Excretion and the urinary system</h2>
+    <p class="std">The intro section (16.1) wasn't in the photos; this is the standard content. Check against his Jan 4 notes.</p>
+    <p id="n-excdef"><b>Excretion</b> = removing <b>metabolic wastes</b> from the body. (Getting rid of undigested food is <i>defecation</i>, not excretion.)</p>
+    <ul><li id="n-wastes"><b>Nitrogenous wastes:</b> <b>urea</b> (made in the <b>liver</b> from the breakdown of amino acids), <b>uric acid</b> (from breakdown of nucleotides; builds up in gout), <b>creatinine</b> (from muscle metabolism).</li>
+    <li id="n-other">Other excretory organs: <b>lungs</b> (CO₂), <b>skin</b> (sweat: water, salt, a little urea), <b>liver</b> (bile pigments, out with feces).</li>
+    <li id="n-fn"><b>Jobs of the kidneys:</b> excrete wastes; keep the <b>water–salt balance</b> (which controls blood volume and blood pressure); keep <b>blood pH</b> steady; secrete hormones (<b>renin</b> for blood pressure, <b>erythropoietin</b> to make red blood cells); activate vitamin D.</li></ul>
+    <div class="scroll"><table id="n-organs"><thead><tr><th>Organ</th><th>Job</th></tr></thead><tbody>
+    <tr id="o-kidney"><td><b>Kidneys</b></td><td>Bean-shaped, fist-sized, on either side of the spine at the back of the abdomen, just below the diaphragm. Make urine.</td></tr>
+    <tr id="o-ureter"><td><b>Ureters</b></td><td>Muscular tubes; <b>peristalsis</b> carries urine from the kidneys to the bladder.</td></tr>
+    <tr id="o-bladder"><td><b>Urinary bladder</b></td><td>Stretchy muscular sac that <b>stores</b> urine. Stretch receptors trigger the urge to urinate.</td></tr>
+    <tr id="o-urethra"><td><b>Urethra</b></td><td>Carries urine from the bladder <b>out of the body</b>. Shorter in females; in males it also carries semen.</td></tr></tbody></table></div></div>
+
+  <div class="panel" id="n-uti"><h2>Health focus: urinary tract infections (p. 304)</h2>
+    <ul><li>UTIs are <b>50 times more common in women</b>: the female urethra is <b>shorter</b> and its opening is closer to the anus, so bacteria from the bowel reach the bladder more easily.</li>
+    <li>Names by location: <b>urethritis</b> (urethra), <b>cystitis</b> (bladder), <b>pyelonephritis</b> (kidneys).</li>
+    <li>Usual cause: <b><i>E. coli</i></b>, a normal bacterium of the large intestine. Curable with <b>antibiotics</b>, but reinfection is possible.</li>
+    <li>Symptoms: painful, burning urination; frequent urge but hard to start; sometimes chills, fever, nausea.</li>
+    <li>Prevention: drink 2–2.5 L of fluid a day (mostly water); cranberry juice stops bacteria sticking to the bladder wall; wipe front to back; urinate before and after sex; loose cotton clothing.</li>
+    <li>In males, the <b>prostate</b> surrounds the urethra below the bladder; infection is <b>prostatitis</b>.</li></ul></div>
+
+  <div class="panel" id="n-kid"><h2>Kidney structure (16.2)</h2>
+    <ul><li id="n-cortex"><b>Renal cortex:</b> outer, granulated layer that dips down between the pyramids.</li>
+    <li id="n-medulla"><b>Renal medulla:</b> striated (lined) inner layer made of cone-shaped <b>renal pyramids</b>.</li>
+    <li id="n-pelvis"><b>Renal pelvis:</b> central cavity, continuous with the <b>ureter</b>.</li>
+    <li id="n-blood">The <b>renal artery</b> brings blood in and branches into smaller arteries and arterioles; venules join to form the <b>renal vein</b>.</li>
+    <li id="n-million">Microscopically, each kidney has over <b>one million nephrons</b> (renal tubules). Nephrons make urine; several nephrons empty into one <b>collecting duct</b>, and collecting ducts empty into the renal pelvis.</li></ul></div>
+
+  <div class="panel" id="n-neph"><h2>Anatomy of a nephron (pp. 306–307)</h2>
+    <h3 id="n-nblood">Blood supply of a nephron</h3>
+    <p>Renal artery → <b>afferent arteriole</b> → <b>glomerulus</b> (a knot of capillaries inside the glomerular capsule) → <b>efferent arteriole</b> → <b>peritubular capillary network</b> (surrounds the rest of the nephron) → venule → renal vein.</p>
+    <p id="n-bp" class="callout">Blood pressure is <b>higher in the glomerulus</b> because the efferent arteriole is <b>narrower</b> than the afferent arteriole. Blood squeezes in faster than it can leave, and that pressure pushes the filtrate out.</p>
+    <div class="scroll"><table><thead><tr><th>Part</th><th>Structure</th><th>Job</th></tr></thead><tbody>
+    <tr id="p-capsule"><td><b>Glomerular (Bowman's) capsule</b></td><td>Cup at the closed end of the nephron. Outer layer: squamous epithelial cells. Inner layer: <b>podocytes</b> whose long processes cling to the glomerulus and leave <b>pores</b>.</td><td><b>Glomerular filtration</b>: small molecules pass from the glomerulus into the capsule, making a <b>filtrate</b> of blood.</td></tr>
+    <tr id="p-pct"><td><b>Proximal convoluted tubule</b> (near the capsule)</td><td>Cuboidal cells with ~1 µm <b>microvilli</b> forming a <b>brush border</b>; <b>many mitochondria</b>.</td><td><b>Tubular reabsorption</b>: brush border = big surface area; mitochondria = energy for <b>active transport</b> back into the peritubular capillaries.</td></tr>
+    <tr id="p-loop"><td><b>Loop of the nephron</b> (loop of Henle)</td><td>U-turn lined with simple squamous epithelium; dips into the medulla.</td><td><b>Descending limb</b> lets <b>water</b> leave; <b>ascending limb</b> pushes out <b>salt (NaCl)</b>. This helps the nephron and collecting duct reabsorb water.</td></tr>
+    <tr id="p-dct"><td><b>Distal convoluted tubule</b></td><td>Many mitochondria, <b>no microvilli</b>.</td><td><b>Tubular secretion</b>: actively moves molecules <b>from the blood into the tubule</b>.</td></tr>
+    <tr id="p-cd"><td><b>Collecting duct</b></td><td>Several DCTs empty into one; located in the medulla, giving the pyramids their lined look.</td><td>Carries urine to the renal pelvis; water reabsorbed here (controlled by ADH).</td></tr></tbody></table></div>
+    <p id="n-where">The glomerular capsule and both convoluted tubules are always in the <b>cortex</b>; the loop dips into the <b>medulla</b> (a few nephrons have very long loops); collecting ducts are in the medulla.</p>
+    <p class="callout v">Key idea: <b>each part of a nephron is anatomically suited to its specific function in urine formation.</b></p></div>
+
+  <div class="panel" id="n-urine"><h2>Urine formation: three steps</h2>
+    <p class="std">Standard content (Mader 16.3); the pages after 307 weren't in the photos.</p>
+    <ol><li id="n-filt"><b>Glomerular filtration</b> (glomerulus → capsule): blood pressure pushes water and <b>small molecules</b> into the capsule. Filtered: water, glucose, amino acids, salts, urea, uric acid, creatinine. <b>Not</b> filtered: <b>blood cells, platelets and plasma proteins</b> (too big). About 180 L of filtrate a day, but only ~1.5 L of urine.</li>
+    <li id="n-reab"><b>Tubular reabsorption</b> (mainly the PCT): useful substances move <b>from the filtrate back into the blood</b> of the peritubular capillaries. Glucose and amino acids: all of them, by active transport. Na⁺ actively, Cl⁻ follows, water follows by <b>osmosis</b>. Some urea is reabsorbed too.</li>
+    <li id="n-secr"><b>Tubular secretion</b> (mainly the DCT): substances move <b>from the blood into the tubule</b>: <b>H⁺</b>, K⁺, creatinine, histamine and drugs such as penicillin.</li></ol>
+    <p id="n-gluc"><b>Glucose in urine</b> means there is more glucose in the filtrate than the carriers can reabsorb, as in <b>diabetes mellitus</b>. Water follows the glucose, so there is lots of urine and thirst. <b>Protein or blood cells in urine</b> mean the glomerulus is damaged.</p></div>
+
+  <div class="panel" id="n-horm"><h2>Hormones: water–salt balance</h2>
+    <p class="std">Standard content (Mader 16.4). Check against his Jan 8 notes.</p>
+    <ul><li id="n-adh"><b>ADH (antidiuretic hormone)</b>, from the <b>posterior pituitary</b> when the blood is too concentrated (dehydration). Makes the DCT and <b>collecting duct more permeable to water</b> → more water reabsorbed → <b>less, more concentrated urine</b>. No ADH → lots of dilute urine.</li>
+    <li id="n-alc"><b>Alcohol</b> (and caffeine) <b>inhibits ADH</b> → more urine → dehydration. Drugs that increase urine are <b>diuretics</b>.</li>
+    <li id="n-aldo"><b>Aldosterone</b>, from the <b>adrenal cortex</b>. Makes the DCT <b>reabsorb Na⁺</b> (and secrete K⁺); water follows by osmosis → blood volume and <b>blood pressure rise</b>.</li>
+    <li id="n-renin"><b>Renin</b>: released by the kidney (juxtaglomerular apparatus) when blood pressure or volume is <b>low</b>. Renin → angiotensin → aldosterone released.</li>
+    <li id="n-anh"><b>ANH (atrial natriuretic hormone)</b>, from the heart's <b>atria</b> when blood volume is <b>high</b> (stretched atria). Blocks renin and aldosterone → more Na⁺ and water lost in urine → blood pressure falls. This links to the high-salt diet lesson.</li></ul></div>
+
+  <div class="panel" id="n-ph"><h2>Blood pH</h2>
+    <p class="std">Standard content. Check against his Jan 8 notes.</p>
+    <ul><li>Normal blood pH is about <b>7.4</b>. Buffers in the blood and breathing (removing CO₂) help, but the <b>kidneys</b> are the slowest and most powerful control.</li>
+    <li id="n-acid">Blood <b>too acidic</b>: the tubule <b>secretes more H⁺</b> into the urine and <b>reabsorbs more bicarbonate (HCO₃⁻)</b> into the blood. Ammonia in the tubule buffers the H⁺. Urine becomes more acidic; blood pH goes back up.</li>
+    <li id="n-base">Blood <b>too basic</b>: <b>less H⁺ secreted</b>, <b>less bicarbonate reabsorbed</b> (more lost in urine); blood pH goes back down.</li></ul></div>
+
+  <div class="panel" id="n-dis"><h2>When kidneys fail</h2>
+    <p class="std">Standard content.</p>
+    <p>Wastes build up in the blood (uremia), and water–salt and pH balance fail. Treatments: <b>hemodialysis</b> (an artificial kidney machine: blood passes along a semipermeable membrane and wastes diffuse into dialysis fluid), <b>peritoneal dialysis</b>, or a <b>kidney transplant</b>.</p></div>
+</section>
+
+<!-- ================= EXAM ================= -->
+<section id="v-exam" hidden>
+  <div class="panel"><h2>Practice exam</h2><p class="hint">Part A is marked for you. Part B: say or write your answer first, then reveal the model answer and mark yourself. Part C: label the diagrams.</p></div>
+  <div class="panel"><h2>Part A: Multiple choice</h2><div id="examA"></div></div>
+  <div class="panel"><h2>Part B: Short answer</h2><div id="examB"></div><p class="hint" id="bScore" style="margin-top:.6rem"></p></div>
+  <div class="panel"><h2>Part C: Label the diagrams</h2><p>Each diagram opens in quiz mode. Tap each "?", name the part and say its job, then check.</p><div class="row"><button class="primary" data-go="d-neph">Label the nephron</button><button data-go="d-kid">Label the kidney</button><button data-go="d-sys">Label the urinary system</button></div></div>
+</section>
+
+<section id="v-cards" hidden>
+  <div class="panel"><h2>Flashcards</h2><p class="hint">Say the answer before you flip.</p>
+  <button id="card" style="width:100%;min-height:200px;text-align:left;font-weight:400;display:grid;align-content:center;gap:.5rem;margin:.8rem 0"></button>
+  <div class="row"><button id="prevC">◀ Back</button><button id="nextC" class="primary">Next ▶</button><button id="cardSrc" class="srcbtn" hidden>Show me where this is →</button><span class="hint" id="cStat" style="margin-left:auto"></span></div></div>
+</section>
+<section id="v-mixups" hidden>
+  <div class="panel"><h2>Mix-ups</h2><p class="hint">Pairs students confuse. Pick the one that fits.</p><div id="mixBox" style="margin-top:.6rem"></div></div>
+</section>
+</main>
+</div>
+<button id="backBtn" class="backbtn" hidden>← Back to where I was</button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NS="http://www.w3.org/2000/svg";
+/* ---- labelled diagrams ---- */
+function labs(gid,L){$(gid).innerHTML=L.map(([k,lines,x,y,a,ld])=>`<g class="lbl" data-k="${k}">${ld?`<line class="ln" x1="${ld[0]}" y1="${ld[1]}" x2="${ld[2]}" y2="${ld[3]}"/>`:""}${lines.map((t,i)=>`<text class="t1" x="${x}" y="${y+i*16}" text-anchor="${a||"start"}" data-name="${t}" data-i="${i}">${t}</text>`).join("")}</g>`).join("")}
+const DG={};
+function diagram(id,svg,info,hideB,clearB,D,empty){const s=$(svg);let hide=false;
+  function show(k){if(!D[k])return;s.classList.add("focus");s.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("on",e.dataset.k===k));
+    const html=`<b class="nm">${D[k][0]}</b>${D[k][1]}`;
+    if(hide){$(info).innerHTML=`<b class="nm">What is this?</b><p class="hint">Name it and say its job, then check.</p><button class="primary">Check answer</button>`;$(info).querySelector("button").onclick=()=>$(info).innerHTML=html}else $(info).innerHTML=html}
+  function clear(){s.classList.remove("focus");s.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));$(info).innerHTML=`<b class="nm">Tap a part</b><span class="hint">${empty}</span>`}
+  function focus(keys,html){s.classList.add("focus");s.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("on",keys.includes(e.dataset.k)));$(info).innerHTML=html}
+  s.querySelectorAll("[data-k]").forEach(e=>e.addEventListener("click",()=>show(e.dataset.k)));
+  function setHide(on){hide=on;$(hideB).setAttribute("aria-pressed",on);$(hideB).textContent=on?"Show labels":"Quiz: hide labels";s.querySelectorAll(".lbl text").forEach(t=>t.textContent=on?(t.dataset.i==="0"?"?":""):t.dataset.name);clear()}
+  $(hideB).onclick=()=>setHide(!hide);$(clearB).onclick=clear;clear();DG[id]={setHide,focus,clear}}
+
+/* urinary system */
+labs("sLabs",[["kidney",["Kidney"],40,150,"start",[88,146,172,180]],["renV",["Renal vein"],120,105,"start",[180,110,272,188]],["renA",["Renal artery"],352,108,"start",[370,112,368,184]],
+ ["ivc",["Inferior vena cava"],40,330,"start",[160,326,294,320]],["aorta",["Aorta"],470,330,"start",[466,326,346,320]],["ureter",["Ureter"],40,290,"start",[86,286,256,300]],
+ ["bladder",["Urinary bladder"],440,440,"start",[436,436,362,436]],["urethra",["Urethra"],440,500,"start",[436,496,326,496]]]);
+diagram("d-sys","sys","sInfo","sHide","sClear",{
+ kidney:["Kidneys","Filter the blood and make urine; keep the water–salt balance and blood pH. Bean-shaped, about the size of a fist, at the back of the abdomen on either side of the spine."],
+ renA:["Renal arteries","Aorta → kidneys. Bring blood (with its wastes) to be filtered."],renV:["Renal veins","Kidneys → inferior vena cava. Carry cleaned blood away."],
+ aorta:["Aorta","Main artery; the renal arteries branch off it."],ivc:["Inferior vena cava","Main vein of the lower body; the renal veins drain into it."],
+ ureter:["Ureters","Muscular tubes. <b>Peristalsis</b> carries urine from each kidney to the bladder."],bladder:["Urinary bladder","Stretchy muscular sac that <b>stores</b> urine. Stretch receptors signal when it is full."],
+ urethra:["Urethra","Carries urine from the bladder <b>out of the body</b>. Shorter in females, one reason UTIs are 50× more common in women."]},"Follow the urine: kidney → ureter → bladder → urethra.");
+
+/* kidney section */
+(function(){const P=[[[332,170],[265,78],[310,66]],[[322,195],[200,115],[240,88]],[[318,220],[170,185],[175,145]],[[318,242],[170,265],[168,225]],[[323,264],[195,330],[180,295]],[[332,286],[260,382],[218,362]]];
+ $("pyrs").innerHTML=P.map(([a,b,c])=>{const mx=(b[0]+c[0])/2-(a[0]-(b[0]+c[0])/2)*.12,my=(b[1]+c[1])/2-(a[1]-(b[1]+c[1])/2)*.12;
+  const st=[.25,.5,.75].map(f=>{const bx=b[0]+(c[0]-b[0])*f,by=b[1]+(c[1]-b[1])*f;return `M${a[0]} ${a[1]} L${bx.toFixed(0)} ${by.toFixed(0)}`}).join(" ");
+  return `<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]} Q${mx.toFixed(0)} ${my.toFixed(0)} ${c[0]} ${c[1]} Z"/><path d="${st}" stroke="var(--tisd)" stroke-opacity=".5" fill="none"/>`}).join("")})();
+labs("kLabs",[["cortex",["Renal cortex"],4,60,"start",[88,58,210,80]],["medulla",["Renal pyramid"],4,175,"start",[100,171,218,178]],["medulla",["Renal medulla","(all the pyramids)"],4,300,"start",[112,296,205,312]],
+ ["pelvis",["Renal pelvis"],430,150,"start",[440,155,360,222]],["ureter",["Ureter"],458,404,"start",null],["renA",["Renal artery"],516,216,"start",null],["renV",["Renal vein"],516,238,"start",null],
+ ["nephron",["Nephron"],468,474,"start",[500,462,566,400]],["cd",["Collecting duct"],636,474,"end",[616,462,616,452]]]);
+diagram("d-kid","kid","kInfo","kHide","kClear",{
+ cortex:["Renal cortex","Outer, <b>granulated</b> layer that dips down between the pyramids. Contains the glomerular capsules and convoluted tubules of the nephrons."],
+ medulla:["Renal medulla (renal pyramids)","Inner, <b>striated (lined)</b> layer made of cone-shaped <b>renal pyramids</b>. The loops of the nephrons and the collecting ducts are here, giving the lined look."],
+ pelvis:["Renal pelvis","Central cavity that collects urine from the collecting ducts. It is continuous with the <b>ureter</b>."],
+ ureter:["Ureter","Carries urine from the renal pelvis to the bladder."],renA:["Renal artery","Brings blood in; branches into smaller arteries and arterioles."],renV:["Renal vein","Venules join to form it; carries blood out."],
+ nephron:["Nephron","The microscopic unit that makes urine. Over <b>one million</b> per kidney. Starts in the cortex, its loop dips into the medulla."],
+ cd:["Collecting duct","Several nephrons empty into one; collecting ducts empty into the renal pelvis."]},"Three regions: cortex, medulla, pelvis.");
+
+/* PCT microvilli */
+$("mv").innerHTML=Array.from({length:17},(_,i)=>`<rect x="138" y="${26+i*15}" width="26" height="8" rx="4"/>`).join("");
+
+/* ---- nephron ---- */
+const S=["M200 110 C240 80 260 140 290 110 S330 70 350 110 S330 160 300 170 S270 200 300 230 S350 230 340 262","M340 262 L340 520","M340 520 Q360 572 380 520","M380 520 L380 290","M380 290 C380 260 420 250 420 220 S380 180 420 160 S470 150 480 190 S540 220 580 200","M580 200 L580 605"];
+const SK=["pct","desc","loop","asc","dct"];
+$("tubes").innerHTML=S.slice(0,5).map((d,i)=>`<g class="part" data-k="${SK[i]}"><path d="${d}" stroke="var(--tubd)" stroke-width="20" fill="none" stroke-linecap="round"/><path d="${d}" stroke="var(--tub)" stroke-width="12" fill="none" stroke-linecap="round"/></g>`).join("");
+labs("nLabs",[["capsule",["Glomerular capsule"],8,30,"start",[128,34,152,80]],["glom",["Glomerulus"],8,62,"start",[80,60,158,102]],["eff",["Efferent arteriole"],8,92,"start",[124,90,206,60]],
+ ["aff",["Afferent","arteriole"],112,168,"start",[132,156,124,125]],["pct",["Proximal convoluted tubule"],250,22,"start",[300,26,292,104]],["dct",["Distal convoluted tubule"],430,62,"start",[480,66,468,178]],
+ ["cd",["Collecting","duct"],598,360,"start",null],["desc",["Descending","limb"],238,420,"start",[306,412,334,412]],["asc",["Ascending","limb"],425,420,"start",[422,416,388,416]],
+ ["loop",["Loop of the nephron"],420,578,"start",[418,573,372,553]],["ptc",["Peritubular capillary","network"],425,330,"start",[423,326,404,318]],["renA",["Renal artery"],8,620,"start",null],["renV",["Renal vein"],108,620,"start",null]]);
+const ND={renA:["Renal artery","Brings blood (with its wastes) into the kidney; branches into afferent arterioles."],
+ aff:["Afferent arteriole","Carries blood <b>into</b> the glomerulus. It is <b>wider</b> than the efferent arteriole."],
+ glom:["Glomerulus","Knot of capillaries inside the glomerular capsule. Blood pressure here pushes water and small molecules out: <b>glomerular filtration</b>."],
+ capsule:["Glomerular (Bowman's) capsule","Cup-shaped start of the nephron. Its inner layer of <b>podocytes</b> leaves pores, so small molecules pass in and form the <b>filtrate</b>. Blood cells and proteins stay in the blood."],
+ eff:["Efferent arteriole","Carries blood <b>out</b> of the glomerulus. <b>Narrower</b> than the afferent arteriole, so blood pressure in the glomerulus stays high."],
+ pct:["Proximal convoluted tubule","Nearest the capsule. <b>Microvilli</b> (brush border) and <b>many mitochondria</b>. <b>Tubular reabsorption</b>: all glucose and amino acids, most water and salt go back into the blood."],
+ desc:["Descending limb","Part of the loop of the nephron. Lets <b>water leave</b> by osmosis into the salty medulla."],
+ loop:["Loop of the nephron (loop of Henle)","U-turn in the medulla. Descending limb loses water; ascending limb pumps out salt. Helps the kidney reabsorb water and make concentrated urine."],
+ asc:["Ascending limb","Part of the loop. <b>Pushes salt (NaCl) out</b> into the medulla; does not let water out."],
+ dct:["Distal convoluted tubule","Many mitochondria, no microvilli. <b>Tubular secretion</b>: H⁺, K⁺ and drugs move from the blood <b>into</b> the tubule. Aldosterone makes it reabsorb more Na⁺."],
+ cd:["Collecting duct","Several nephrons drain into it; carries urine to the renal pelvis. <b>ADH</b> makes it reabsorb more water."],
+ ptc:["Peritubular capillary network","Capillaries wrapped around the tubule (from the efferent arteriole). Take back reabsorbed substances; give up secreted ones."],
+ renV:["Venule → renal vein","Cleaned blood leaves the kidney toward the inferior vena cava."]};
+diagram("d-neph","neph","nInfo","nHide","nClear",ND,"Or pick a step above to see what happens there.");
+const STG=[[["aff","glom","capsule","eff"],"1. Glomerular filtration","Blood pressure in the glomerulus (high, because the efferent arteriole is narrower) pushes water, glucose, amino acids, salts and urea through the pores into the glomerular capsule. This liquid is the <b>filtrate</b>. Red blood cells and plasma proteins (big red and purple dots) are too big, so they stay in the blood and leave by the efferent arteriole."],
+ [["pct","ptc"],"2. Tubular reabsorption (PCT)","Watch the yellow glucose and green amino acids: <b>all</b> of them leave the tubule here and go back into the peritubular capillary, along with most of the water and salt. Microvilli give surface area; mitochondria power the active transport."],
+ [["desc","loop","asc"],"3. Loop of the nephron","Descending limb: <b>water</b> leaves by osmosis into the salty medulla. Ascending limb: <b>salt</b> (NaCl) is pumped out, which keeps the medulla salty so water can be drawn out of the collecting duct later."],
+ [["dct","ptc"],"4. Tubular secretion (DCT)","Pink H⁺ (and K⁺ and drugs such as penicillin) move the other way: from the blood <b>into</b> the tubule, to leave in urine. Aldosterone makes the DCT reabsorb more salt."],
+ [["cd"],"5. Collecting duct","Urine from several nephrons flows down to the renal pelvis. <b>ADH</b> decides how much water is taken back here: lots of ADH → small amount of concentrated urine. Brown urea mostly stays: it is the main waste in urine."]];
+document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const [k,n,t]=STG[+b.dataset.st];DG["d-neph"].focus(k,`<b class="nm">${n}</b>${t}`)});
+
+const TY={w:["Water","var(--ven)",2.6],s:["Salt (Na⁺, Cl⁻)","#8f8f8f",2.8],g:["Glucose","#e0a800",3.3],a:["Amino acids","#3c9b4a",3],u:["Urea","#8a5a2b",3.1],h:["H⁺ (acid)","#d6336c",2.9],r:["Red blood cell","var(--art)",4.8],p:["Plasma protein","#7b4fc9",3.7]};
+$("nLegend").innerHTML=Object.values(TY).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+const meas=d=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");$("nParts").append(p);return {p,len:p.getTotalLength()}};
+const TS=S.map(meas),BS=["M60 605 L60 160 Q60 130 100 128 L150 118","M150 118 C165 100 185 125 188 100 Q195 70 215 52 Q228 44 240 45",$("bPTC").getAttribute("d"),"M120 260 Q100 275 100 300 L100 605"].map(meas);
+const BPTS=Array.from({length:260},(_,i)=>{const l=BS[2].len*i/259,q=BS[2].p.getPointAtLength(l);return {x:q.x,y:q.y,l}});
+const nearB=(x,y)=>{let b=BPTS[0],d=1e9;for(const q of BPTS){const e=(q.x-x)**2+(q.y-y)**2;if(e<d){d=e;b=q}}return b};
+const H={adh:.5,aldo:.4,ph:"normal",diab:false};
+function fate(t){const r=Math.random(),f=(a,b)=>a+(b-a)*Math.random();
+  if(t==="g")return H.diab&&Math.random()<.6?null:{s:0,f:f(.15,.85)};
+  if(t==="a")return {s:0,f:f(.15,.85)};
+  if(t==="w"){if(r<.62)return {s:0,f:f(.1,.95)};if(r<.8)return {s:1,f:f(.1,.95)};return {late:5}}
+  if(t==="s"){if(r<.62)return {s:0,f:f(.1,.95)};if(r<.86)return {s:3,f:f(.05,.95)};return {late:4}}
+  if(t==="u"){if(r<.35)return {s:0,f:f(.1,.95)};if(r<.45)return {s:5,f:f(.05,.6)};return null}
+  return null}
+let PT=[],clock=0,spF=0,spB=0,spH=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,slow=false,vis=true,last=null,URN=[];
+function mk(t){const c=document.createElementNS(NS,"circle");c.setAttribute("r",TY[t][2]);c.setAttribute("fill",TY[t][1]);if(t==="s")c.setAttribute("stroke","var(--ink)"),c.setAttribute("stroke-width",".6");$("nParts").append(c);return c}
+function hop(p,x0,y0,x1,y1,then){p.m="h";p.h={x0,y0,x1,y1,k:0,then}}
+function spawnF(){const r=Math.random(),W=H.diab?[["w",.42],["s",.17],["g",.22],["a",.06],["u",.13]]:[["w",.5],["s",.2],["g",.1],["a",.07],["u",.13]];let acc=0,t="w";for(const [k,w] of W){acc+=w;if(r<acc){t=k;break}}
+  const p={t,c:mk(t),fate:fate(t)};hop(p,150+Math.random()*30,100+Math.random()*20,200,110,()=>{p.m="t";p.s=0;p.l=0});PT.push(p)}
+function spawnB(){const t=Math.random()<.7?"r":"p";PT.push({t,c:mk(t),m:"b",s:0,l:0})}
+function spawnH(){const p={t:"h",c:mk("h")},l=TS[4].len*(.15+.7*Math.random()),q=TS[4].p.getPointAtLength(l),b=nearB(q.x,q.y);hop(p,b.x,b.y,q.x,q.y,()=>{p.m="t";p.s=4;p.l=l});PT.push(p)}
+function step(dt){clock+=dt;const vT=58,vB=110;
+  spF+=dt*10;while(spF>1){spF--;spawnF()}spB+=dt*3;while(spB>1){spB--;spawnB()}spH+=dt*({normal:.7,acid:2.6,base:.15}[H.ph]);while(spH>1){spH--;spawnH()}
+  PT=PT.filter(p=>{let x,y;
+   if(p.m==="h"){p.h.k+=dt/.55;const k=Math.min(1,p.h.k);x=p.h.x0+(p.h.x1-p.h.x0)*k;y=p.h.y0+(p.h.y1-p.h.y0)*k;if(p.h.k>=1){const th=p.h.then;p.h=null;th()}}
+   else if(p.m==="t"){p.l+=vT*dt*(p.s===5?1.9:p.s===0?1:1.4);if(p.fate&&p.fate.s===p.s&&p.l>=p.fate.f*TS[p.s].len){const q=TS[p.s].p.getPointAtLength(p.l),b=nearB(q.x,q.y);p.fate=null;hop(p,q.x,q.y,b.x,b.y,()=>{p.m="b";p.s=2;p.l=b.l});x=q.x;y=q.y}
+    else{while(p.l>=TS[p.s].len){p.l-=TS[p.s].len;p.s++;if(p.s>5){URN.push([clock,p.t]);p.c.remove();return false}if(p.fate&&p.fate.late===p.s){const pr=p.s===5?H.adh:H.aldo;p.fate=Math.random()<pr?{s:p.s,f:.05+.6*Math.random()}:null}}const q=TS[p.s].p.getPointAtLength(p.l);x=q.x;y=q.y}}
+   else{p.l+=vB*dt;while(p.l>=BS[p.s].len){p.l-=BS[p.s].len;p.s++;if(p.s===1&&p.t!=="r"&&p.t!=="p"){}if(p.s>3){p.c.remove();return false}}const q=BS[p.s].p.getPointAtLength(p.l);x=q.x;y=q.y}
+   p.c.setAttribute("cx",x.toFixed(1));p.c.setAttribute("cy",y.toFixed(1));return true});
+  URN=URN.filter(u=>clock-u[0]<12)}
+function bars(){const n=k=>URN.filter(u=>u[1]===k).length,R=[["w","Water",16],["s","Salt",8],["u","Urea",14],["g","Glucose",10],["h","H⁺",30]];
+  $("uBars").innerHTML=R.map(([k,nm,mx])=>`<div><span>${nm}</span><span class="meter"><i style="width:${Math.min(100,n(k)/mx*100)}%;background:${TY[k][1]}"></i></span><b>${n(k)}</b></div>`).join("");
+  const w=n("w"),conc=(n("s")+n("u"))/Math.max(1,w);let t=w>9?"Lots of <b>dilute</b>, pale urine.":w<3?"A <b>small amount</b> of <b>concentrated</b>, dark urine.":"A normal amount of urine.";
+  if(n("g")>0)t+=" <b>Glucose in the urine</b>: a sign of diabetes.";if(H.ph==="acid")t+=" Urine is more <b>acidic</b> (more H⁺).";if(H.ph==="base")t+=" Very little H⁺ in the urine.";$("uNote").innerHTML=t}
+function loop(now){requestAnimationFrame(loop);if(last===null)last=now;let rdt=Math.min(.05,(now-last)/1000);last=now;if(!playing||$("v-diagrams").hidden)return;step(rdt*(slow?.35:1))}
+let bt=setInterval(()=>{if(playing&&!$("v-diagrams").hidden)bars()},500);
+$("nPlay").onclick=()=>{playing=!playing;$("nPlay").textContent=playing?"Pause":"Play"};
+$("nSlow").onclick=e=>{slow=!slow;e.currentTarget.setAttribute("aria-pressed",slow)};
+
+for(let i=0;i<1000;i++)step(.05);bars();if(!playing)$("nPlay").textContent="Play";requestAnimationFrame(loop);
+
+/* ---- scenarios ---- */
+const SC={normal:[{adh:.5,aldo:.4,ph:"normal",diab:false},["Blood water, salt and pH are normal.","ADH and aldosterone are at normal levels.","About 1.5 L of urine a day, mostly water with urea and salts."]],
+ dehyd:[{adh:.93,aldo:.5,ph:"normal",diab:false},["You sweat and don't drink, so the blood becomes too concentrated.","The hypothalamus detects it and the <b>posterior pituitary</b> releases <b>ADH</b>.","ADH makes the DCT and <b>collecting duct</b> more permeable to water.","More water is reabsorbed into the blood (fewer blue dots reach the bottom).","Result: a <b>small volume of concentrated, dark urine</b>; blood volume is kept up."]],
+ water:[{adh:.04,aldo:.3,ph:"normal",diab:false},["Drinking lots of water dilutes the blood.","ADH release stops.","The collecting duct takes back very little water.","Result: <b>lots of dilute, pale urine</b>."]],
+ alcohol:[{adh:.04,aldo:.4,ph:"normal",diab:false},["Alcohol (and caffeine) <b>inhibits ADH</b>.","Less water is reabsorbed in the collecting duct.","Lots of urine even though you are not overhydrated, so you become <b>dehydrated</b> (part of a hangover).","Anything that increases urine output is a <b>diuretic</b>."]],
+ lowbp:[{adh:.7,aldo:.97,ph:"normal",diab:false},["Blood pressure or volume drops (e.g. blood loss, very little salt).","The kidney releases <b>renin</b>, which leads to angiotensin and then <b>aldosterone</b> from the <b>adrenal cortex</b>.","Aldosterone makes the DCT <b>reabsorb more Na⁺</b> (and secrete K⁺).","Water follows the salt back into the blood by osmosis.","Blood volume and <b>blood pressure rise</b>. Less salt in the urine."]],
+ salty:[{adh:.4,aldo:.02,ph:"normal",diab:false},["Salty food raises blood volume: water follows salt into the blood (osmosis).","The stretched heart <b>atria</b> release <b>ANH</b>.","ANH blocks renin and aldosterone.","Less Na⁺ is reabsorbed, so more salt and water leave in urine (watch the salt bar).","Blood volume and <b>blood pressure fall</b> back toward normal."]],
+ acid:[{adh:.5,aldo:.4,ph:"acid",diab:false},["Blood becomes too acidic (more H⁺), e.g. after hard exercise.","Tubule cells <b>secrete more H⁺</b> into the filtrate (pink dots).","They also <b>reabsorb more bicarbonate (HCO₃⁻)</b>, a base, back into the blood.","Ammonia in the tubule buffers the H⁺ so it can leave in urine.","Urine becomes more acidic; blood pH rises back toward <b>7.4</b>."]],
+ base:[{adh:.5,aldo:.4,ph:"base",diab:false},["Blood becomes too basic (too few H⁺).","Tubule cells secrete <b>less H⁺</b>.","<b>Less bicarbonate</b> is reabsorbed, so more base is lost in urine.","Blood pH falls back toward <b>7.4</b>."]],
+ diab:[{adh:.3,aldo:.4,ph:"normal",diab:true},["In diabetes mellitus there is too much glucose in the blood, so too much in the filtrate.","The PCT's carriers can't reabsorb it all.","<b>Glucose appears in the urine</b> (yellow dots reaching the bottom; give it about 20 seconds).","Water follows the glucose, so there is lots of urine and the person is very thirsty."]]};
+function setSc(k){Object.assign(H,SC[k][0]);document.querySelectorAll("[data-sc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sc===k));
+  const lv=v=>v>.75?"high":v<.15?"low":"normal";
+  $("hState").innerHTML=`<span class="std">ADH: <b>${lv(H.adh)}</b></span><span class="std">Aldosterone: <b>${lv(H.aldo)}</b></span><span class="std">Blood pH: <b>${{normal:"normal (7.4)",acid:"too acidic",base:"too basic"}[H.ph]}</b></span><span class="std">Diabetes: <b>${H.diab?"yes":"no"}</b></span>`;
+  $("hChain").innerHTML=`<ol class="chain">${SC[k][1].map(x=>`<li>${x}</li>`).join("")}</ol><button class="srcbtn" id="seeN">Watch it in the nephron ↑</button>`;$("seeN").onclick=()=>$("d-neph").scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>setSc(b.dataset.sc));setSc("normal");
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash="diagrams";const d=DG[b.dataset.go];setTimeout(()=>{d.setHide(true);$(b.dataset.go).scrollIntoView({behavior:"smooth"})},80)});
+
+/* ---- locator ---- */
+let backHash=null,backY=0;
+function goTo(id){const el=$(id);if(!el)return;backHash=location.hash||"#diagrams";backY=scrollY;location.hash=el.closest("section").id.slice(2);
+  setTimeout(()=>{document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"});$("backBtn").hidden=false},80)}
+$("backBtn").onclick=()=>{$("backBtn").hidden=true;document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));if(backHash!==location.hash){location.hash=backHash;setTimeout(()=>scrollTo(0,backY),80)}else scrollTo(0,backY)};
+
+/* ---- Part A ---- */
+const Q=(q,o,e,r)=>({q,o,e,r});
+const A=[
+Q("Excretion is the removal of:",["Metabolic wastes from the body","Undigested food","Only carbon dioxide","Bile from the gallbladder"],"Getting rid of undigested food is defecation, not excretion.","n-excdef"),
+Q("Urea is made in the:",["Liver, from the breakdown of amino acids","Kidneys, from glucose","Bladder, from salts","Lungs, from CO₂"],"The kidneys remove it; the liver makes it.","n-wastes"),
+Q("The correct path of urine is:",["Kidney → ureter → urinary bladder → urethra","Kidney → urethra → bladder → ureter","Bladder → kidney → ureter → urethra","Kidney → bladder → ureter → urethra"],"Ureter before bladder; urethra last.","n-organs"),
+Q("Urine moves down the ureters mainly by:",["Peristalsis","Cilia","Skeletal muscle","Blood pressure"],"Waves of smooth muscle contraction.","o-ureter"),
+Q("Which organ stores urine?",["Urinary bladder","Ureter","Urethra","Renal pelvis"],"The bladder stretches as it fills.","o-bladder"),
+Q("Why are urinary tract infections about 50 times more common in women?",["The female urethra is shorter and its opening is close to the anus","Women have more kidneys","Women's ureters are longer","Women make more urine"],"Bacteria from the bowel reach the bladder more easily.","n-uti"),
+Q("An infection of the urinary bladder is called:",["Cystitis","Urethritis","Pyelonephritis","Prostatitis"],"Urethritis = urethra; pyelonephritis = kidneys.","n-uti"),
+Q("The usual cause of a urinary tract infection is:",["E. coli bacteria from the large intestine","A virus","Kidney stones","Too much water"],"Being bacterial, it is curable with antibiotics.","n-uti"),
+Q("The outer, granulated region of the kidney is the:",["Renal cortex","Renal medulla","Renal pelvis","Renal pyramid"],"The cortex dips down between the pyramids.","n-cortex"),
+Q("Renal pyramids make up the:",["Renal medulla","Renal cortex","Renal pelvis","Ureter"],"Cone-shaped, striated tissue.","n-medulla"),
+Q("The renal pelvis is continuous with the:",["Ureter","Urethra","Renal artery","Glomerulus"],"Central cavity of the kidney.","n-pelvis"),
+Q("About how many nephrons does each kidney contain?",["Over one million","About 100","About 10,000","Exactly two"],"Nephrons are microscopic.","n-million"),
+Q("Blood enters the glomerulus through the:",["Afferent arteriole","Efferent arteriole","Renal vein","Peritubular capillary"],"Afferent = arrives.","n-nblood"),
+Q("Why is blood pressure high in the glomerulus?",["The efferent arteriole is narrower than the afferent arteriole","The heart is next to the kidney","The capsule pumps blood","The afferent arteriole is narrower than the efferent"],"Blood gets in faster than it can leave.","n-bp"),
+Q("The correct order of blood flow in a nephron is:",["Afferent arteriole → glomerulus → efferent arteriole → peritubular capillaries","Efferent arteriole → glomerulus → afferent arteriole → renal vein","Glomerulus → afferent arteriole → peritubular capillaries → efferent arteriole","Renal vein → glomerulus → renal artery"],"Then venule → renal vein.","n-nblood"),
+Q("The cells of the inner layer of the glomerular capsule are:",["Podocytes","Cuboidal cells with microvilli","Ciliated columnar cells","Smooth muscle cells"],"Their processes leave pores for filtration.","p-capsule"),
+Q("Which would normally NOT be found in the filtrate?",["Red blood cells and plasma proteins","Glucose","Urea","Water and salts"],"Too big to pass the glomerular pores.","n-filt"),
+Q("The brush border of the proximal convoluted tubule is made of:",["Microvilli that increase surface area for reabsorption","Cilia that sweep urine along","Podocytes that filter blood","Smooth muscle that pumps filtrate"],"About 1 µm long and tightly packed.","p-pct"),
+Q("PCT cells have many mitochondria because:",["They need energy for active transport","They make urea","They store glucose","They filter blood cells"],"Reabsorption of glucose and Na⁺ uses ATP.","p-pct"),
+Q("Where is glucose normally reabsorbed?",["Proximal convoluted tubule","Collecting duct","Ascending limb","Urinary bladder"],"All of it, normally.","n-reab"),
+Q("The descending limb of the loop of the nephron:",["Lets water leave","Pumps salt out","Secretes H⁺","Filters blood"],"Water leaves by osmosis into the salty medulla.","p-loop"),
+Q("The ascending limb of the loop of the nephron:",["Pushes salt (NaCl) out","Lets water leave","Reabsorbs glucose","Collects urine from many nephrons"],"It keeps the medulla salty.","p-loop"),
+Q("Tubular secretion happens mainly in the:",["Distal convoluted tubule","Glomerulus","Renal pelvis","Ureter"],"DCT cells have many mitochondria but no microvilli.","p-dct"),
+Q("Tubular secretion moves substances:",["From the blood into the tubule","From the tubule into the blood","From the capsule into the glomerulus","From the bladder into the kidney"],"Opposite direction to reabsorption.","n-secr"),
+Q("Which substance is secreted into the tubule?",["H⁺ (and drugs such as penicillin)","Glucose","Amino acids","Plasma proteins"],"Also K⁺, creatinine and histamine.","n-secr"),
+Q("Which parts of the nephron are always in the renal cortex?",["Glomerular capsule and convoluted tubules","Loop of the nephron","Collecting ducts","Renal pelvis"],"The loop dips into the medulla.","n-where"),
+Q("What gives the renal pyramids their lined appearance?",["Collecting ducts","Glomeruli","Renal arteries","Podocytes"],"Collecting ducts run through the medulla.","p-cd"),
+Q("ADH is released by the:",["Posterior pituitary","Adrenal cortex","Kidney","Heart atria"],"When the blood is too concentrated.","n-adh"),
+Q("ADH causes:",["More water reabsorbed, so a small amount of concentrated urine","Less water reabsorbed, so lots of dilute urine","More glucose in urine","More H⁺ secreted"],"It makes the collecting duct permeable to water.","n-adh"),
+Q("Why does drinking alcohol increase urine output?",["It inhibits ADH","It increases aldosterone","It blocks the ureters","It raises blood glucose"],"Less ADH = less water reabsorbed.","n-alc"),
+Q("Aldosterone:",["Increases Na⁺ reabsorption in the DCT, raising blood pressure","Increases water loss","Lowers blood pressure","Is made by the posterior pituitary"],"Water follows the salt.","n-aldo"),
+Q("Renin is released when:",["Blood pressure or volume is low","Blood pressure is high","You drink lots of water","Blood is too basic"],"Renin leads to aldosterone release.","n-renin"),
+Q("ANH (atrial natriuretic hormone):",["Comes from the heart's atria and makes the kidneys excrete more Na⁺, lowering blood pressure","Comes from the kidney and raises blood pressure","Increases ADH","Causes glucose to appear in urine"],"Released when blood volume stretches the atria.","n-anh"),
+Q("When blood is too acidic, the kidneys:",["Secrete more H⁺ and reabsorb more bicarbonate","Secrete less H⁺ and reabsorb less bicarbonate","Reabsorb more H⁺","Stop making urine"],"Urine becomes more acidic.","n-acid"),
+Q("Glucose in the urine is a sign of:",["Diabetes mellitus","A urinary tract infection","Dehydration","High ADH"],"More glucose in the filtrate than carriers can reabsorb.","n-gluc"),
+Q("Protein in the urine suggests that:",["The glomerulus is damaged","The person drank lots of water","ADH is high","The bladder is full"],"Proteins are normally too big to be filtered.","n-gluc")];
+/* ---- Part B ---- */
+const B=[
+["Name the three regions of the kidney and describe each.","<b>Renal cortex</b>: outer, granulated layer that dips between the pyramids. <b>Renal medulla</b>: inner, striated layer of cone-shaped <b>renal pyramids</b>. <b>Renal pelvis</b>: central cavity that collects urine and is continuous with the <b>ureter</b>.","n-kid"],
+["Trace blood through a nephron from the renal artery to the renal vein.","Renal artery → <b>afferent arteriole</b> → <b>glomerulus</b> (inside the glomerular capsule) → <b>efferent arteriole</b> → <b>peritubular capillary network</b> → venule → <b>renal vein</b>.","n-nblood"],
+["Trace the filtrate from where it forms to the renal pelvis, naming every part.","<b>Glomerular capsule</b> → <b>proximal convoluted tubule</b> → <b>descending limb</b> → loop → <b>ascending limb</b> (loop of the nephron) → <b>distal convoluted tubule</b> → <b>collecting duct</b> → renal pelvis.","p-capsule"],
+["Why is blood pressure high in the glomerulus, and why does that matter?","The <b>efferent arteriole is narrower</b> than the afferent arteriole, so blood enters faster than it leaves. The high pressure <b>pushes water and small molecules out</b> of the glomerulus into the capsule: glomerular filtration.","n-bp"],
+["Describe the three steps of urine formation: where each happens and which way substances move.","<b>Glomerular filtration</b> (glomerulus → capsule): water and small molecules leave the blood; cells and proteins stay. <b>Tubular reabsorption</b> (mainly PCT): glucose, amino acids, most water and salt move from the filtrate <b>back into the blood</b>. <b>Tubular secretion</b> (mainly DCT): H⁺, K⁺ and drugs move from the blood <b>into the tubule</b>.","n-urine"],
+["Explain how the structure of the proximal convoluted tubule suits its function.","Its cuboidal cells have <b>microvilli</b> (a brush border) that greatly <b>increase the surface area</b> for reabsorption, and <b>many mitochondria</b> that supply <b>ATP for active transport</b> of molecules back into the peritubular capillaries.","p-pct"],
+["A person is dehydrated. Explain how ADH helps.","Concentrated blood → the <b>posterior pituitary</b> releases <b>ADH</b> → the DCT and <b>collecting duct</b> become more permeable to water → <b>more water reabsorbed</b> into the blood → a <b>small amount of concentrated urine</b> and blood volume is maintained.","n-adh"],
+["Blood pressure drops. How do the kidneys and hormones raise it again?","The kidney releases <b>renin</b> → angiotensin → <b>aldosterone</b> from the <b>adrenal cortex</b> → the DCT <b>reabsorbs more Na⁺</b> → water follows by <b>osmosis</b> → blood volume and blood pressure rise.","n-aldo"],
+["How do the kidneys correct blood that is too acidic?","Tubule cells <b>secrete more H⁺</b> into the filtrate (buffered by ammonia) and <b>reabsorb more bicarbonate</b> into the blood, so blood pH rises back to about 7.4 and the urine becomes more acidic.","n-acid"],
+["Why are UTIs more common in women? Name the infection by location.","The female urethra is <b>shorter</b> and opens close to the anus, so <b>E. coli</b> from the bowel reaches the bladder easily. Urethra = <b>urethritis</b>; bladder = <b>cystitis</b>; kidneys = <b>pyelonephritis</b>.","n-uti"],
+["Why does a person with untreated diabetes have glucose in their urine and urinate a lot?","Blood glucose is so high that the filtrate holds more glucose than the PCT's carriers can reabsorb, so some stays in the urine. <b>Water follows the glucose</b> by osmosis, so urine volume is large and the person is thirsty.","n-gluc"]];
+/* ---- flashcards ---- */
+const C=[["Excretion","Removal of metabolic wastes (urea, uric acid, creatinine, CO₂) from the body.","n-excdef"],["Urea","Main nitrogenous waste; made in the liver from amino acids.","n-wastes"],["Ureter","Carries urine from kidney to bladder by peristalsis.","o-ureter"],["Urethra","Carries urine from the bladder out of the body.","o-urethra"],["Urinary bladder","Stores urine.","o-bladder"],
+["Renal cortex","Outer, granulated region of the kidney.","n-cortex"],["Renal medulla","Inner, striated region made of renal pyramids.","n-medulla"],["Renal pelvis","Central cavity continuous with the ureter.","n-pelvis"],["Nephron","Microscopic urine-making unit; over 1 million per kidney.","n-million"],
+["Afferent arteriole","Brings blood into the glomerulus; wider.","n-nblood"],["Efferent arteriole","Takes blood out of the glomerulus; narrower, so glomerular blood pressure is high.","n-bp"],["Glomerulus","Knot of capillaries inside the glomerular capsule; filtration happens here.","n-nblood"],
+["Glomerular (Bowman's) capsule","Cup at the start of the nephron; podocytes with pores; collects the filtrate.","p-capsule"],["Podocytes","Inner capsule cells whose processes cling to the glomerulus and leave pores.","p-capsule"],["Peritubular capillary network","Capillaries around the tubule; receive reabsorbed substances.","n-nblood"],
+["Proximal convoluted tubule","Microvilli (brush border) + many mitochondria; reabsorption.","p-pct"],["Loop of the nephron","Descending limb loses water; ascending limb pumps out salt.","p-loop"],["Distal convoluted tubule","Many mitochondria, no microvilli; tubular secretion.","p-dct"],["Collecting duct","Receives urine from several nephrons; carries it to the renal pelvis.","p-cd"],
+["Glomerular filtration","Blood pressure pushes water and small molecules from the glomerulus into the capsule.","n-filt"],["Tubular reabsorption","Useful substances move from the filtrate back into the blood (mainly PCT).","n-reab"],["Tubular secretion","Substances move from the blood into the tubule (mainly DCT): H⁺, K⁺, drugs.","n-secr"],
+["Filtrate","Water, glucose, amino acids, salts, urea. NOT blood cells or plasma proteins.","n-filt"],["ADH","Posterior pituitary; more water reabsorbed in the collecting duct; less, concentrated urine.","n-adh"],["Aldosterone","Adrenal cortex; more Na⁺ reabsorbed in the DCT; raises blood pressure.","n-aldo"],
+["Renin","Released by the kidney when blood pressure is low; leads to aldosterone.","n-renin"],["ANH","From the atria when blood volume is high; more Na⁺ excreted; lowers blood pressure.","n-anh"],["Diuretic","Anything that increases urine output (e.g. alcohol, caffeine).","n-alc"],
+["Blood too acidic","Kidneys secrete more H⁺ and reabsorb more bicarbonate.","n-acid"],["Glucose in urine","Diabetes mellitus.","n-gluc"],["Cystitis","Bladder infection.","n-uti"],["Pyelonephritis","Kidney infection.","n-uti"],["Urethritis","Infection confined to the urethra.","n-uti"],
+["Dialysis","Artificial filtering of the blood when the kidneys fail.","n-dis"]];
+/* ---- mix-ups ---- */
+const M=[["Carries urine from the kidney to the bladder","Ureter","Urethra","o-ureter"],["Carries urine out of the body","Urethra","Ureter","o-urethra"],["Into the glomerulus","Afferent arteriole","Efferent arteriole","n-nblood"],["Out of the glomerulus (narrower)","Efferent arteriole","Afferent arteriole","n-bp"],
+["Outer region of the kidney","Renal cortex","Renal medulla","n-cortex"],["Renal pyramids","Renal medulla","Renal cortex","n-medulla"],["Has a brush border of microvilli","Proximal convoluted tubule","Distal convoluted tubule","p-pct"],["Main site of tubular secretion","Distal convoluted tubule","Proximal convoluted tubule","p-dct"],
+["Filtrate back into the blood","Reabsorption","Secretion","n-reab"],["Blood into the tubule","Secretion","Reabsorption","n-secr"],["Lets water leave","Descending limb","Ascending limb","p-loop"],["Pumps salt out","Ascending limb","Descending limb","p-loop"],
+["Made by the posterior pituitary","ADH","Aldosterone","n-adh"],["Made by the adrenal cortex","Aldosterone","ADH","n-aldo"],["Makes the kidney keep more water","ADH","ANH","n-adh"],["Makes the kidney lose more salt","ANH","Aldosterone","n-anh"],
+["Dehydrated: urine is","Small amount, concentrated","Large amount, dilute","n-adh"],["Blood too acidic: kidneys","Secrete more H⁺","Secrete less H⁺","n-acid"],["Bladder infection","Cystitis","Pyelonephritis","n-uti"],["Made in the liver","Urea","Urine","n-wastes"]];
+
+(function(){let i=0,score=0,order=shuffle(A),missed=[];const el=$("examA");
+ function show(){if(i>=order.length){el.innerHTML=`<p style="font-size:22px;font-weight:700;margin:0">${score} / ${order.length}</p>${missed.length?`<ol style="padding-left:1.2rem">${missed.map((q,j)=>`<li style="margin:.4rem 0">${q.q}<br><span class="hint">Answer: <b>${q.o[0]}</b>. ${q.e}</span><br><button class="srcbtn" data-j="${j}">Show me where this is →</button></li>`).join("")}</ol>`:"<p>Perfect score.</p>"}<button class="primary" id="redoA">Try again</button>`;
+   el.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>goTo(missed[+b.dataset.j].r));$("redoA").onclick=()=>{i=0;score=0;missed=[];order=shuffle(A);show()};return}
+  const q=order[i],opts=shuffle(q.o.map((t,k)=>({t,ok:!k})));
+  el.innerHTML=`<p class="hint">Question ${i+1} of ${order.length} · Score ${score}</p><p style="font-weight:700;font-size:18px">${q.q}</p><div style="display:grid;gap:8px" id="ops"></div><div id="fb"></div>`;
+  opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.t;b.style.cssText="text-align:left;font-weight:400";b.onclick=()=>{
+    $("ops").querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(opts[k].ok){x.style.background="var(--good-soft)";x.style.borderColor="var(--good)"}});
+    if(o.ok)score++;else{b.style.background="var(--bad-soft)";b.style.borderColor="var(--bad)";missed.push(q)}
+    $("fb").innerHTML=`<p style="border-left:4px solid ${o.ok?"var(--good)":"var(--bad)"};padding:.4rem .8rem;background:var(--bg)"><b>${o.ok?"Correct.":"Answer: "+q.o[0]}</b> ${q.e}</p><div class="row"><button class="primary" id="nx">${i+1<order.length?"Next":"See results"}</button><button class="srcbtn" id="src">Show me where this is →</button></div>`;
+    $("nx").onclick=()=>{i++;show()};$("src").onclick=()=>goTo(q.r)};$("ops").append(b)})}
+ show()})();
+
+let bRight=new Set();
+$("examB").innerHTML=B.map((b,i)=>`<details style="border-bottom:1px solid var(--line);padding:.6rem 0"><summary style="cursor:pointer"><b>${i+1}. ${b[0]}</b></summary><p style="background:var(--bg);padding:.6rem .8rem;border-radius:8px">${b[1]}</p><div class="row"><button data-b="${i}" aria-pressed="false">I got this right</button><button class="srcbtn" data-r="${b[2]}">Show me where this is →</button></div></details>`).join("");
+$("examB").querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{const i=+x.dataset.b;bRight.has(i)?bRight.delete(i):bRight.add(i);x.setAttribute("aria-pressed",bRight.has(i));$("bScore").textContent=`Self-marked: ${bRight.size} / ${B.length}`});
+$("examB").querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>goTo(x.dataset.r));
+$("bScore").textContent=`Self-marked: 0 / ${B.length}`;
+let ci=0,cf=false,cdeck=shuffle(C);
+function drawC(){const c=cdeck[ci];$("card").innerHTML=cf?`<span class="hint">Answer</span><b style="font-size:20px">${c[0]}</b><span>${c[1]}</span>`:`<span class="hint">Tap to flip</span><b style="font-family:Outfit,sans-serif;font-size:26px">${c[0]}</b>`;$("cStat").textContent=`${ci+1} / ${cdeck.length}`;$("cardSrc").hidden=!cf;$("cardSrc").onclick=()=>goTo(c[2])}
+$("card").onclick=()=>{cf=!cf;drawC()};$("nextC").onclick=()=>{ci=(ci+1)%cdeck.length;cf=false;drawC()};$("prevC").onclick=()=>{ci=(ci-1+cdeck.length)%cdeck.length;cf=false;drawC()};drawC();
+let mo=shuffle(M),mi=0,ms=0;
+function mixShow(){const box=$("mixBox");if(mi>=mo.length){box.innerHTML=`<p style="font-size:22px;font-weight:700">${ms} / ${mo.length}</p><button class="primary" id="mAgain">Go again</button>`;$("mAgain").onclick=()=>{mo=shuffle(M);mi=0;ms=0;mixShow()};return}
+  const [c,a,b,r]=mo[mi];box.innerHTML=`<p class="hint">${mi+1} of ${mo.length} · Score ${ms}</p><p style="font-weight:700;font-size:19px">${c}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="pr"></div><div id="mfb"></div>`;
+  shuffle([a,b]).forEach(t=>{const x=document.createElement("button");x.textContent=t;x.onclick=()=>{$("pr").querySelectorAll("button").forEach(y=>{y.disabled=true;if(y.textContent===a){y.style.background="var(--good-soft)";y.style.borderColor="var(--good)"}});if(t===a)ms++;else{x.style.background="var(--bad-soft)";x.style.borderColor="var(--bad)"}
+    $("mfb").innerHTML=`<div class="row" style="margin-top:.8rem"><button class="primary" id="mn">Next</button><button class="srcbtn" id="ms">Show me where this is →</button></div>`;$("mn").onclick=()=>{mi++;mixShow()};$("ms").onclick=()=>goTo(r)};$("pr").append(x)})}
+mixShow();
+/* ---- routing ---- */
+const VIEWS=["diagrams","notes","exam","cards","mixups"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"diagrams";VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body></html>
